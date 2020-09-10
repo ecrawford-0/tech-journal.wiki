@@ -7,7 +7,7 @@ In the lab I configured 2 machines, wks01 and fw01. wks01 is the client machine 
 **Virtual Machine Interface Configuration**
 | Virtual machine name  | Network Adapter 1 |   Network Adapter 2 |  IP address | DNS server address | 
 | --------------------  | ----------------- | ------------------  | ----------- | -----------------  |
-|      wk01             |                   |                     | 10.05.100   | 10.0.5.2           |
+|      wk01             |   LAN                | N/A                    | 10.05.100   | 10.0.5.2           |
 |      fw01             |   WAN             |      LAN            |  n/a        | n/a                |
 ## 
 
