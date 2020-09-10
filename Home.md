@@ -1,3 +1,5 @@
 Welcome to my tech journal. This is where I keep documentation and notes for some of my classes. Along with any interesting research. 
 
 * [[SYS 255]]
+ 
+  * ➡️  [Week 1](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-1) ⬅️ 
