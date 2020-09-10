@@ -36,5 +36,20 @@ Stands for Wide Area Network and is a collection of LANs or local area networks.
 The upstream gateway is the gateway for the default gateway. When setting up a default gateway there are other gateways which have differing priorities ranging from 0-255. When a gateway is marked as the upstream gateway it is given higher priority, although several gateways can receive the upstream gateway flag.    
 [source](https://docs.opnsense.org/manual/gateways.html)
 
+***
+Sources:
 
- 
+_Gateways— OPNsense Documentation_. https://docs.opnsense.org/manual/gateways.html. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Accessed 10 Sept. 2020.
+
+_General Information — Comparison to Commercial Alternatives | PfSense Documentation_. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://docs.netgate.com/pfsense/en/latest/general/comparison-to-commercial-alternatives.html. Accessed 10 Sept. 2020.
+
+“What Is a WAN? Wide-Area Network.” _Cisco_, &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://www.cisco.com/c/en/us/products/switches/what-is-a-wan-wide-area-network.html.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Accessed 10 Sept. 2020.
+
+_What Is PfSense - Introduction to Open Source Router/Firewall Operating System_. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://teklager.se/en/pfsense-introduction-open-source-router-firewall/. Accessed 10 Sept. 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2020.
+
+
+
