@@ -18,15 +18,18 @@ In the lab I configured 2 machines, wks01 and fw01. wks01 is the client machine 
 |  LAN   |  em1                |  no                    |  10.0.5.2/24    |  24          |       n/a             |no                        |  no| no |
 ## 
 
-
-** fw01 gui configuration **
+**fw01 gui configuration** 
 | Hostname        | Domain              | Primary DNS | block private networksfrom entering via WAN? | 
 | --------------  | ------------------  | ----------- | -------|
 | f1-emilycrawford| emilycrawford.local |   8.8.8.8   | no |
  
 ## Interesting tech terms and more:
-pfsense: 
+pfsense:
+
+**INSERT RESEARCH**
+
 WAN:
+**INSERT RESEARCH**
 
 
  
