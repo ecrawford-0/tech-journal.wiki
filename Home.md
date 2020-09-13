@@ -2,4 +2,6 @@ Welcome to my tech journal. This is where I keep documentation and notes for som
 
 * [[SYS 255]]
  
-  * ➡️  [Week 1](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-1) ⬅️ 
+  *  [Week 1](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-1) 
+
+  * ➡️  [Week 2]() ⬅️ 
