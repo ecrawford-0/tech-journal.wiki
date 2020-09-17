@@ -16,7 +16,34 @@ In the lab the computer ad01 was configured as the server which would run Active
 ***
 ## Interesting tech terms and more:
 
-DNS forests:
+**Active Directory Domain Services:** Active directory is a hierarchical structure that stores info on objects on the network. **FINISH THIS** \([ianfoulds](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview)\).
+
+
+**DNS forests**: In active directory there are domain trees and forests. A domain tree is a collection of one or more domains that share a common namespace such as .edu. So playing.cards.edu and cards.edu would be part of the cards.edu domain tree. A DNS forest is a collection of one or more DNS trees. The trees in the forest do not need to share a common namespace and there can be the cards.edu tree along with the branch.com tree. DNS forests are named after the first tree created, meaning if cards.edu was the first tree, then the entire forest will be called the card.edu forest. Another important fact about DNS forests is that all domains in a forest trust each other in terms of authentication and authorization\([Liu](https://learning.oreilly.com/library/view/dns-on-windows/0596005628/ch08s01s01.html)\).
+
+**Forward Lookup Zone vs Reverse Lookup Zone:** In the DNS server on Windows there are two zones the forward lookup zone and reverse lookup zones. The forward lookup zone is most common and translates a hostname into an ip address. On the other hand the Reverse Lookup Zone translates an ip address into a hostname\([Saputra](mustbegeek.com/understanding-forward-and-reverse-lookup-zones-in-dns)\). 
+
+
+
+***
 
 Sources:
+
+ianfoulds. _Active Directory Domain Services Overview._
+            
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview. Accessed 14 Sept. 2020.
+
+Liu,Cricket. _8.1.1. Domains, Domain Trees, and Forests - DNS on Windows Server 2003, 3rd_ 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_Edition [Book]._ 
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Accessed 17 Sept. 2020.
+
+Saputra, Arranda. “Understanding Forward and Reverse Lookup Zones in DNS.”_MustBeGeek_
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10 Fed. 2019,
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://www.mustbegeek.com/understanding-forward-and-reverse-lookup-zones-in-dns/.
+
+
 
