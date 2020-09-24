@@ -10,7 +10,9 @@ In this week the main focus was on Linux and setting up a CentOS machine to the 
 
 
 
-The very first step to add dhcp to the local network was to change its network from the SYS-255 WAN to the local. Next dhcp01 can be booted up, but it doesn't even have an ip address. To configure the ip address, gateway, dns, subnet mask, and search domain, I used the nmtui gui. Below are the steps taken to add a static ip on CentOS:
+The very first step to add dhcp to the local network was to change its network from the SYS-255 WAN to the local. Next dhcp01 can be booted up, but it doesn't even have an ip address. To configure the ip address, gateway, dns, subnet mask, and search domain, I used the nmtui gui. 
+
+**Below are the steps taken to add a static ip on CentOS:**
 
 1. On the CentOS box login and type `nmtui`. To navigate nmtui, use the arrow keys and tab.
 2. Select "edit a connection", select desired connection. 
