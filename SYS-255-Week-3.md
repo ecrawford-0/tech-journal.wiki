@@ -9,7 +9,6 @@ In this week the main focus was on Linux and setting up a CentOS machine to the 
 |     dhcp01              |   LAN             | 10.0.5.3    |  10.0.5.2  |  10.0.5.5    | 255.255.255.0 | dchp01-emily | 
 
 
-### Part 1: configuring dhcp01 ###
 
 The very first step to add dhcp to the local network was to change its network from the SYS-255 WAN to the local. Next dhcp01 can be booted up, but it doesn't even have an ip address. To configure the ip address, gateway, dns, subnet mask, and search domain, I used the nmtui gui. Below are the steps taken to add a static ip on CentOS:
 
@@ -25,16 +24,26 @@ The very first step to add dhcp to the local network was to change its network f
 10. Select "Quit"
 11. enter command `systemctl restart network`
 
+Next a privileged user is added and the command to do is as follows: 
+`usermod -aG wheel DESIRED_USER`
 
+At this point dhcp01 should be able to ping any address outside the network ie google.com, ad01, and fw01. Although wks01 can't ping dhcp01 just by its name as it requires and A record and PTR record added for dhcp01. This is configured via computer ad01 using the DNS manager in the Server Manager application. 
 
-### Part 2: remote access into dhcp01 ###
+After wks01 can gain remote access to dhcp01 using ssh. To ssh into dhcp01 run the command `ssh DOMAIN_NAME@dhcp01-NAME`, in my case I ran the command `ssh emily@dhcp01-emily`. Once connected commands can be executed.  
 
+*** 
+## Useful Linux commands 
 
+`rm`: This command is useful for deleting a single folder, although adding the `-rf` wil force Linux to recursively delete all directories and files of a given path, ex: `rm -rf ~/Desktop/delete_me`. In the command executed it will delete everything inside the delete_me folder including the folder itself.
 
+`tar`: This is a very versatile command and can be used to compress and uncompress a file/directory. The syntax to compress a file would be: `tar -cf compressed_file.tar inputted_file`. The command will create a file called compressed_file.tar which will be placed in the current directory. 
 
-***
-## Interesting tech terms and more:
+`file`: This command gives information on what file type something is. An example would look like this: file archive.tar   
 
+`mv`: This command is used to move a file from one location to another or rename a file. To move a file the command would look like this: `mv ~/Desktop/folder1/file1.txt ~/Desktop/folder2/` . To rename a file the syntax would look like this: `~/Desktop/folder1/file1.txt ~/Desktop/folder1/rename.txt` 
 
-Sources:
+`lsblk`: This command lists all connected devices such as hard drives along with the virtual loop back devices.  
+
+'w' This is a simple command which lists the users currently logged into the machine  
+
 
