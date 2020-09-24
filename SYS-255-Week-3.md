@@ -22,7 +22,7 @@ The very first step to add dhcp to the local network was to change its network f
 8. Scroll to bottom and select "OK" 
 9. Select "Back"
 10. Select "Quit"
-11. enter command `systemctl restart network`
+11. Enter command `systemctl restart network`
 
 Next a privileged user is added and the command to do is as follows: 
 `usermod -aG wheel DESIRED_USER`
@@ -38,12 +38,12 @@ After wks01 can gain remote access to dhcp01 using ssh. To ssh into dhcp01 run t
 
 `tar`: This is a very versatile command and can be used to compress and uncompress a file/directory. The syntax to compress a file would be: `tar -cf compressed_file.tar inputted_file`. The command will create a file called compressed_file.tar which will be placed in the current directory. 
 
-`file`: This command gives information on what file type something is. An example would look like this: file archive.tar   
+`file`: This command gives information on what file type something is. An example would look like this: `file archive.tar` and the output would be `archive.tar: POSIX tar archive (GNU)`   
 
 `mv`: This command is used to move a file from one location to another or rename a file. To move a file the command would look like this: `mv ~/Desktop/folder1/file1.txt ~/Desktop/folder2/` . To rename a file the syntax would look like this: `~/Desktop/folder1/file1.txt ~/Desktop/folder1/rename.txt` 
 
 `lsblk`: This command lists all connected devices such as hard drives along with the virtual loop back devices.  
 
-'w' This is a simple command which lists the users currently logged into the machine  
+`w` This is a simple command which lists the users currently logged into the machine  
 
 
