@@ -1,3 +1,14 @@
+# Overview:
+
+## Lab notes:
+
+
+
+*** 
+
+
+
+
 Securing SSH
 1. On ad01 machine log into through PuTTY
 2. login 
