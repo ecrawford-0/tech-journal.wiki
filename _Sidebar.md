@@ -5,3 +5,4 @@
    * [Week 1](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-1)
    * [Week 2](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-2)
    * [Week 3](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-3)
+   * [Week 4](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-4)
