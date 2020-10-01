@@ -3,7 +3,7 @@ This week was about DHCP and configuring the dhcp01, SSH and how to make it more
 
 ## Lab notes:
 
-[test](#Securing-SSH)
+[test](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-4#Securing-SSH)
 
 *** 
 
@@ -28,7 +28,7 @@ When connecting to another device through SSH the default settings allows the us
 
 ***
 
-**Linux File Permissions**
+## Linux File Permissions
 
 In Linux file permissions there is the owner, group, and other. Each of these different groups cab be given different permissions. These permissions include read, write, and execute. A single file/directory can have different permissions based on the user, group, and other. 
 
