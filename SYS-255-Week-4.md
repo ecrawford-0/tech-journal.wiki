@@ -26,7 +26,7 @@ Once logged in dhcp was installed using the command `sudo yum install dhcp`. Aft
 
     }    
 
-After saving the file the system control program was used to start the dhcp program using the command `systemctl start dhcp`, after dhcp was enabled using the command `systemctl enable dhcp`. The next part was to allow dhcp through the firewall permanently. This was accomplished using the command `firewall-cmd --add-service=dhcp --permanent` then reloading using the command `firewall-cmd --reload`.
+After saving the file the system control program was used to start the dhcp program using the command `systemctl start dhcp`, after dhcp was enabled using the command `systemctl enable dhcp`. If the config filed were to be changed, dhcp would needed to be restarted using the command `systemctl restart dhcpd`. The next part was to allow dhcp through the firewall permanently. This was accomplished using the command `firewall-cmd --add-service=dhcp --permanent` then reloading using the command `firewall-cmd --reload`.
 
 wks01 was configured to use a dynamic ip address given by dhcp instead of having it set to the static ip address. To view the process of wks01 receiving an ip address from dhcp01 the command `ipconfig /release` is run, and this is releasing the current ip address back into the pool of ip addresses which can be assigned to another device by dhcp. Then the command `ipconfig /all` is run, and this renews the lease and this is when wks01 gets its new ip address. 
 
@@ -44,7 +44,7 @@ When connecting to another device through SSH the default settings allows the us
 4. type `sudo vi /etc/ssh/sshd_config`
 5. scroll down to where it says `PermitRootLogin` and change from `yes` to `no`
 6. close and save file using by typing `:qa`
-7. restart ssh server using command `sudo systemctl restart sshd.service`
+7. restart ssh server using command `systemctl restart sshd.service`
 8. logout of putty by typing 'exit' until PuTTY closes
 9. now when trying to sign in as root, it will fail
 10. to check the login attempts sign into ssh with another account use `sudo -i` to get higher privileges', and run the command `cat /var/log/secure | grep "not met"` the output will show the failed login attempts to try logging in as root through SSH. 
