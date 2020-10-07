@@ -47,5 +47,12 @@ Saputra, Arranda. “Understanding Forward and Reverse Lookup Zones in DNS.”_M
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://www.mustbegeek.com/understanding-forward-and-reverse-lookup-zones-in-dns/.
 
+<p align="left">
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-1">⬅️  previous </a>
+</p>
+
+<p align="right">
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-3"> next ➡️  </a>
+</p>
 
 
