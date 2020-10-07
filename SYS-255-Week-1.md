@@ -59,5 +59,7 @@ _What Is PfSense - Introduction to Open Source Router/Firewall Operating System_
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2020.
 
-
-
+***
+<p align="right">
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-2"> next ➡️  </a>
+</p>
