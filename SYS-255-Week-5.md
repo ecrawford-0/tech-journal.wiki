@@ -102,7 +102,7 @@ This week dealt with more stuff with ADDS and creating group policies and prepar
 
 # Configurations, accounts, and more currently set in environment 
 
-Passwords
+Accounts
 | account name | which workstation is it for | description |
 | ------------ | --------------------------- | ----------- |
 | Champ        | wks01                       | a default account to get into wks01 |
