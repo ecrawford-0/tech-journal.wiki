@@ -48,4 +48,13 @@ After wks01 can gain remote access to dhcp01 using ssh. To ssh into dhcp01 run t
 
 `w` This is a simple command which lists the users currently logged into the machine  
 
+***
+
+<p align="left">
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-2">⬅️  previous </a>
+</p>
+
+<p align="right">
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-4"> next ➡️  </a>
+</p>
 
