@@ -127,5 +127,13 @@ DHCP config file
 | /etc/dhcp/dhcpd.conf| 10.0.5.0| 255.255.255.0 | 10.0.5.2 | 255.255.255.0 | emily.local| 10.0.5.5| 10.0.5.100 10.0.5.150 |  3600 | 14400|
 
 
+***
+<p align="left">
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-4">⬅️  previous </a>
+</p>
+
+<p align="right">
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-6"> next ➡️  </a>
+</p>
 
 
