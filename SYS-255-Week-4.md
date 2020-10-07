@@ -131,3 +131,13 @@ Howard. “What Is DHCP Snooping and How It Works?” _Blog_, 2 Oct. 2020,
 “Understanding DHCP Relay Agents.” _Network Manias_, 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https://www.netmanias.com/en/?m=view&id=techdocs&no=6000. Accessed 1 Oct. 2020.
+
+
+***
+<p align="left">
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-3">⬅️  previous </a>
+</p>
+
+<p align="right">
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-5"> next ➡️  </a>
+</p>
