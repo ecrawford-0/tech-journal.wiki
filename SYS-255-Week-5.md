@@ -133,7 +133,7 @@ DHCP config file
 </p>
 
 <p align="right">
-    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-6"> next ➡️  </a>
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-7"> next ➡️  </a>
 </p>
 
 
