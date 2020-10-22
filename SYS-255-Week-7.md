@@ -1,11 +1,13 @@
 # Overview:
+In this week, I added  
 ## Lab notes:
 
 ## How to use Group polices to map S:\ drive to \\FS01-emily\Sales:
 1. On ad02, open Group Policy Management.
 2. Go to the SYS 255 OU and create GPO and give it a name such as Map Sales Drives.
-3. For security filtering add the Sales-User Group and remove authenticated users. This is shown in screenshot below:
-![](https://user-images.githubusercontent.com/61421800/96648209-05e74300-12fd-11eb-9d79-2f9cb75b0c79.PNG)
+3. For security filtering add the Sales-User Group and Domain Computers, remove authenticated users. This is shown in screenshot below:
+<img src="https://user-images.githubusercontent.com/61421800/96652637-56629e80-1305-11eb-8f8a-154787ceb618.PNG" width="800" >
+
 
 4. Next, right-click on policy to edit
 5. Under User Configuration -> Preferences -> Windows Settings -> right-click Drive Maps -> New -> Mapped Drive
