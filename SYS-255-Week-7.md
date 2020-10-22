@@ -1,6 +1,14 @@
 # Overview:
-In this week, I added  
+In this week, I added another device FS01 which is a windows 2019 server core machine to be a file server. 
 ## Lab notes:
+
+FS01 configurations
+| hostname  | domain      | ip address | netmask       | gateway  |    dns   |
+| --------- | ----------- | ---------  | ------------- | -------- | -------- |
+| fs01-emily| emily.local | 10.0.5.8   | 255.255.255.0 | 10.0.5.2 | 10.0.5.6 |
+
+Using sconfig on FS01 the following was configured to be as shown in table above. After FS01 is added to the domain, RSAT was added to AD02 to allow for file server tools and file server resource manager tools. The a New SYS-255 OU was created and within resides a Computers OU, a Users OU, amd a Groups OU. Inside the User OU, there are two users alice and bob. Under the Groups OU, there is the Sales-Users security group, where alice is a member of the Sales-User group. FS01 was added to as a server on ad01, then using RSAT file services were added to FS01 for the Sales Users group. On fs01, the command `netsh advfirewall firewall set rule group="Remote File Server Resource Manager Management" new enable=yes` is run to allow the the remote file server through the firewall. Finally the File Server Resource Manager can be run from ad02 on fs01, and a new share for fs01 can be created. The path to the share is \\fs01-emily\Sales. The share settings are changed to only allow users of the Sales-Users to access, while everyone else can't access the share. With everything configured, alice can access the share, while bob will be denied access. 
+ 
 
 ## How to use Group polices to map S:\ drive to \\FS01-emily\Sales:
 1. On ad02, open Group Policy Management.
@@ -33,5 +41,5 @@ In this week, I added
 </p>
 
 <p align="right">
-    <a href="#"> next ➡️  </a>
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-8"> next ➡️  </a>
 </p>
