@@ -1,5 +1,4 @@
  [[Home]]
-
-* [SYS 255: Sysadmin & Net Services I](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255/)
+ * [SYS 255: Sysadmin & Net Services I](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255/)
 * [SYS 265: Sysadmin & Net Services II](https://github.com/ecrawford-0/SYS265-tech-journal/wiki)
 * [SEC 300-2: Windows and Linux Hardening](https://github.com/ecrawford-0/tech-journal/wiki/SEC-300-2-Home) 
