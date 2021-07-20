@@ -1,4 +1,4 @@
-**note to self, still need to set account to be inactive when pass expires** 
+**note to self, still need to set account to be inactive when pass expires probably change useradd file and use chage to change existing accounts** 
 
 
 # Introduction
