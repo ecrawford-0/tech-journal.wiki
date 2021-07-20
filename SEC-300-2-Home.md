@@ -2,7 +2,7 @@
 This is the homepage for all notes for the class Windows and Linux Hardening
 
 ## Links to different week's notes:
-* [Week 1: Securing linux user accounts, passwords, and ssh]()
+* [Week 1: Securing linux user accounts, passwords, and ssh](https://github.com/ecrawford-0/tech-journal/wiki/SEC-300-2-week-1)
 * [Week 2: Linux hardening]()
 * [Week 3: Windows hardening]()
 * [Week 4: AppLocker]()
