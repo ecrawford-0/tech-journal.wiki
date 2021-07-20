@@ -1,4 +1,4 @@
-**note to self, still need to set account to be inactive when pass expires probably change useradd file and use chage to change existing accounts** 
+**note to self, still need to show password complexity example** 
 
 
 # Introduction
@@ -41,7 +41,15 @@ After making these changes reboot system. After edit the file located in `/etc/d
 
 ![default-useradd-change](https://user-images.githubusercontent.com/61421800/126259072-ab9e611a-4a1e-439e-8b3d-cc810f02900e.PNG)
 
-## enforcing password complexity 
+Finally to make the account expire use the -E flag of the chage command to specify the expiration date to be when the password expires.  
+```
+chage -E 2021-10-18 test
+```
+
+The following screenshot is what all the chage settings look for the user `test`
+
+![chage-test](https://user-images.githubusercontent.com/61421800/126265285-e155e7e7-c6e6-4745-ae10-2f02950e8f2a.PNG)## 
+## enforcing password complexity and account lockouts
 To enforce password complexity requirements libpam-pwquality and cracklib libraries are used. They can be installed with the command
 ```
 sudo apt-get -y install libpam-pwquality cracklib-runtime
