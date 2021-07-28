@@ -1,15 +1,11 @@
-things needed:
-- fail2ban example
-- maybe include info on bash script thing
-
 # Introduction
 
 For the second week there were several topics covered. These include using ufw to block/allow different ip addresses from accessing the machine on different ports. Editing the sudoers file and creating different user and command aliases which limits which commands different users can run. Installing Logwatch to help parse and analyze logs from `/var/log` directory. Then finally utilizing Fail2ban, which was installed and configured to help to mitigate brute force attacks.
  
-# Link to video submission 
+## [Link to video submission](https://drive.google.com/file/d/1sViBGnI4Jd89Xteop533XDPqY6Rn4H4D/view?usp=sharing) 
 
 # Hardening steps
-
+Below are all the hardening steps I took this week. 
 ## Ufw
 Ufw or uncomplicated firewall is a package which helps manage iptables easily. First install the package with the command 
 ```
@@ -91,7 +87,7 @@ Check that postfix is running with the command. It should say `active`
 sudo systemctl status postfix
 ```
 
-
+![post-fix-running](https://user-images.githubusercontent.com/61421800/127404539-e3b1abfa-67fb-4f03-ba28-08145ee7618a.PNG)
 
 The configuration file for postfix is located at `/etc/postfix/main.cf`, although I did not need to edit any of the settings After postfix I finally installed logwatch with the following command.
 ```
@@ -133,10 +129,16 @@ Next is to test each user to make sure the sudoers file works correctly.
 ## Fail2ban
 Fail2ban is program which can effectively stop a brute force attack by dropping a connection with an ip querying a system too much. The config file is located in `/etc/fail2ban/jail.conf`. Notice that in the config file, it directs users to not modify the file and instead they should a new config file under `jail.local` or `jail.d\` for this wiki page, I edited the file located under `/etc/fail2ban/jail.d/defaults-debian.conf`. 
 
+![fail2ban-config](https://user-images.githubusercontent.com/61421800/127404623-0a86d182-107e-469e-b074-f43282c569ae.PNG)
+
 After making any changes reload fail2ban with the command 
 ```
 systemctl reload fail2ban
 ```
+
+The fail2ban logs are located in `/var/logs/fail2ban.log`
+
+
 ## Other useful information
 
 When looking at the /etc/shadow file, all the accounts with an `*` symbol are users which can't be logged in. Also Root should not be able to be logged in. Instead users need to login with another user then use the sudo command to become root. 
