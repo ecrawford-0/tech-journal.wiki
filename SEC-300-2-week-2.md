@@ -3,7 +3,7 @@
 For the second week there were several topics covered. These include using ufw to block/allow different ip addresses from accessing the machine on different ports. Editing the sudoers file and creating different user and command aliases which limits which commands different users can run. Installing Logwatch to help parse and analyze logs from `/var/log` directory. Then finally utilizing Fail2ban, which was installed and configured to help to mitigate brute force attacks.
  
 ## [Link to video submission](https://drive.google.com/file/d/1sViBGnI4Jd89Xteop533XDPqY6Rn4H4D/view?usp=sharing) 
-
+### [another link to video submission (in case google drive isn't done processing video)](https://www.dropbox.com/s/8prykdjy9wgwbx6/SEC300-2_crawford_week2.mp4?dl=0)
 # Hardening steps
 Below are all the hardening steps I took this week. 
 ## Ufw
