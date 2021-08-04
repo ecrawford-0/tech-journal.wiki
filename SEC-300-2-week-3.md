@@ -18,7 +18,7 @@ click the image below, it will go to the video on YouTube
 # Hardening Steps 
 Below are all the steps performed to harden the Windows system. 
 
-## password policy
+## Password policy
 By default the windows password policy is not very strong, and there is also now account lockout policy enabled by default either. Although it is very easy to change the password policy to make it stronger. 
 
 To view the current password policy run the command
@@ -31,7 +31,7 @@ To edit the password policy, in the search bar type
 local security policy
 ```
 
-Change the password policy go under `Account Policies` -> `Account Lockout Policy` 
+Change the password policy go under `Account Policies` -> `Account Lockout Policy`.  Below are some password policy options.  
 - `24` passwords are remembered
 - maximum password age is `180` days
 - minimum password age is `14` days
@@ -51,9 +51,8 @@ Change the Account lockout policy go under `Account Policies` -> `Account Lockou
 
 
 ## Audit policy 
-The Audit policy will create 
 
-Change the audit policy go under `Local Policies` -> `Audit Policy`
+Enabling different settings in the audit policy can be useful as this will create log events for different actions. By default nothing is logged, to change the audit policy go under `Local Policies` -> `Audit Policy`. Below are some audit policy options. 
 
 - Audit account logon events `success, failure`
 - Audit account management `Success, failure`
@@ -70,14 +69,15 @@ Change the audit policy go under `Local Policies` -> `Audit Policy`
 
 ## Security Options 
 
+There are several security options Under the `Local Policies` which have different options to add login banners, change the name of the Administrator account and more. Below are some security options. 
 
-- Enable Interactive logon: Don't display username at sign in: this will make it so it won't display the username at sign in
-- Set Interactive Logon: Prompt user to change password before expiration to `7` days
+- Interactive logon: Don't display username at sign in `enabled`
+- Interactive Logon: Prompt user to change password before expiration `7` days
 Next 
-- Where it says `Accounts: Rename administrator account`, change the admin account name to something other than Administrator, make this consistent other accounts of the company. 
-- Where it says `Accounts: Rename guest account`, change the guest account name to something other than guest, make this consistent other accounts of the company. 
-- Under `Interactive logon: Message text for users attempting to log on` add an appropriate banner message for users attempting to log on.
-- Under `Interactive logon: Message title for users attempting to log on` add an title banner message for users attempting to log on.
+- Accounts: Rename administrator account, change the admin account name to something other than Administrator, make this consistent other accounts of the company. 
+- Accounts: Rename guest account, change the guest account name to something other than guest, make this consistent other accounts of the company. 
+- Interactive logon: Message text for users attempting to log on, add an appropriate banner message for users attempting to log on.
+- Interactive logon: Message title for users attempting to log on add an title banner message for users attempting to log on.
 
 ![security-options](https://user-images.githubusercontent.com/61421800/128122144-781e8cfc-0424-43ac-ad5e-6231b1b1010c.PNG)
 
