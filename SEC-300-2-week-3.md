@@ -1,21 +1,26 @@
-# Introduction
-For this week the focus changed from hardening linux systems to hardening a windows system.
+### todo:
+- record video
+- add more descriptions to most sections
+- make security options look better
 
-# Change password policy
--  Password policy strengthening. To view the current password policy run the command
+# Introduction
+For this week the focus changed from hardening linux systems to hardening a windows system. First a password policy was changed to be more strict than the default settings. Next an account lockout policy was also created to lock an account after 5 failed login attempts. After different audit policies were enabled. Next several policies under Local Security Options were set such as a login banner, changing Administrator and Guest names  
+
+# Hardening Steps 
+Below are all the steps performed to harden the Windows system. 
+
+## Change password policy
+To view the current password policy run the command
 ```
 net accounts
 ```
 To edit the password policy, in the search bar type 
+
 ```
 local security policy
 ```
 
-Then under `Account Policies` select `Password Policy`
-![password-policies](https://user-images.githubusercontent.com/61421800/127722780-2486864c-580a-4c7c-bc47-b6e295a7f2cc.PNG)
-
-
-Change the password policy so that 
+Change the password policy go under `Account Policies` -> `Account Lockout Policy` 
 - `24` passwords are remembered
 - maximum password age is `180` days
 - minimum password age is `14` days
@@ -23,28 +28,91 @@ Change the password policy so that
 - password complexity requirements is `enabled`
 - store passwords using reverse encryption is `disabled` 
 
-Then when running the `net accounts` command again, it will reflect the new changes
+![password-policies](https://user-images.githubusercontent.com/61421800/128107796-e1b9dbd2-5398-44f9-b383-7a2b45ee3ba5.PNG)
+
 
 ## Account lockout policy 
 
-First enabled the threshold from 0 invalid logon attempts to 5 invalid login attempts. Then set the lockout to 15 minutes, if 30 minutes is too long.
-Again after running the `net accounts` command this will show the new lockout policy as well.
+Change the Account lockout policy go under `Account Policies` -> `Account Lockout Policy`. Change the lockout First enabled the threshold from 0 invalid logon attempts to 5 invalid login attempts. Then set the lockout to 15 minutes, if 30 minutes is too long.
+
+![account-lockout-policy](https://user-images.githubusercontent.com/61421800/128121612-bb6122cc-1b0d-462e-b200-b4b7579e7f4a.PNG)
+
 
 ## Audit policy 
 
-Under `Local Policies` select `Audit Policy`. Turn on the following
+Change the audit policy go under `Local Policies` -> `Audit Policy`
 
 - Audit account logon events `success, failure`
 - Audit account management `Success, failure`
 - Audit directory service access `depends on company policy`
-- Audit logon events `success, failure`
+- Audit logon events `Success, failure`
 - Audit object events `depends on company policy`
-- Audit policy change `success, failure`
-- Audit privilege use ` success, failure`
+- Audit policy change `Success, failure`
+- Audit privilege use `Success, failure`
 - Audit process tracking `depends on company policy`
 - Audit system events `depends on company policy`
 
-continuing at 10:30
 
-## Windows hardening
+![audit-policy](https://user-images.githubusercontent.com/61421800/128121687-49bd1c43-2827-418a-83b2-f7265316e495.PNG)
 
+## Security Options 
+- Enable Interactive logon: Don't display username at sign in: this will make it so it won't display the username at sign in
+- Set Interactive Logon: Prompt user to change password before expiration to `7` days
+Next 
+- Where it says `Accounts: Rename administrator account`, change the admin account name to something other than Administrator, make this consistent other accounts of the company. 
+- Where it says `Accounts: Rename guest account`, change the guest account name to something other than guest, make this consistent other accounts of the company. 
+- Under `Interactive logon: Message text for users attempting to log on` add an appropriate banner message for users attempting to log on.
+- Under `Interactive logon: Message title for users attempting to log on` add an title banner message for users attempting to log on.
+
+![security-options](https://user-images.githubusercontent.com/61421800/128122144-781e8cfc-0424-43ac-ad5e-6231b1b1010c.PNG)
+
+After restart computers to see changes, when logging in the banner should be displayed. 
+
+![login-banner](https://user-images.githubusercontent.com/61421800/128122109-5abfbfbc-93df-4955-b0a3-773e480033b0.PNG)
+
+To check that password policies have been updated change an account's password with an admin terminal with the command, but replace `User` with the name of the account. 
+```
+net user User *
+```
+![password-change](https://user-images.githubusercontent.com/61421800/128107637-472568c0-8b87-4b07-ab37-7e5ab89fd4be.PNG)
+
+## Windows Defender
+On Windows Defender make sure scans are run periodically and that all the default virus & threat protection settings are turned on. The one exception  is `Automatic sample submission` which will automatically send anything acting malicious to Microsoft. This sounds good although proprietary information could also be sent which wouldn't be ideal for a company. If there is something malicious a sample can be manually submitted to Microsoft.
+
+![windows-defender-on](https://user-images.githubusercontent.com/61421800/128115804-fba4d36c-c87e-465f-8328-58929f058107.PNG)
+
+Controlled folder access can help protect against ransomware for Windows 10 Enterprise or Windows 10 Pro. This feature is disabled by default, but can be enabled easily by turning the slider from off to on. 
+
+![protected-folders-on](https://user-images.githubusercontent.com/61421800/128115810-b7d9e7dd-a5d1-491d-88e9-225dbe0c3728.PNG)
+
+After enabled, by default the Documents, Pictures, Vidoes, Music, and Favorites folders are added.
+
+![protected-folders](https://user-images.githubusercontent.com/61421800/128115821-15bbe640-3ab1-46de-9ff7-ba9e1cf8616d.PNG)
+
+To test if the folders are protected I used a powershell script which simulates a ransomware attack below. The original script was from [here](https://thomasrayner.ca/using-powershell-to-simulate-a-ransomware-attack/), I modified this to target the Documents folder of account. 
+
+```
+$strDir = "C:\Users\User\Documents"
+GCI $strDir | Remove-Item -Force
+1..200 | % { $strPath = $strDir + $_ + ".txt"; "something" | Out-File $strPath | Out-Null }
+Measure-Command { 1..101 | % { $strPath = $strDir + $_ + ".txt"; $strNewPath = $strPath + ".chng"; "changed" | Out-File -Append $strPath; Rename-Item -Path $strPath -NewName $strNewPath } }
+```
+
+When this powershell file is executed it will throw many errors in the console view, Virus & threat protection will also have a pop-up notifying that the folder was protected from powershell from making changes to the folder as well. 
+![ransomware-attack](https://user-images.githubusercontent.com/61421800/128116993-ae86c97f-a790-4b27-9afb-e568792159fc.PNG)
+
+The history of blocked access to folders can be seen under Windows Security -> Virus & threat protection -> Ransomware protection -> Manage ransomware protection. 
+
+![protection-history](https://user-images.githubusercontent.com/61421800/128118880-50240590-3f9c-4515-b8c8-414dba846be6.PNG)
+
+Protected folders also prevent programs which are not signed my Microsoft from making changes to the protected folders. I installed BabelPadPortable from [here](https://portableapps.com/apps/office/babelpad-portable) which is a 3rd party text-editor. If a file is created with BabelPad, it can't be saved to any of the protected folders. 
+
+![babel-pad-not-saved](https://user-images.githubusercontent.com/61421800/128120229-53121aa5-659e-4a20-a59b-989fffb7369a.PNG)
+
+To allow BabelPad access to make changes to the protected files it needs to be added as an allowed app.
+
+![babel-pad-added](https://user-images.githubusercontent.com/61421800/128120606-b0e2247a-6f81-4a44-963d-0b2ffa35ca5f.PNG)
+
+Now files created with BabelPad can be saved to protected folders. 
+
+![babel-pad-saved](https://user-images.githubusercontent.com/61421800/128120721-e1b6f967-09d1-4212-a94c-d9d6418d26b0.PNG)
