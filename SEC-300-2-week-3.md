@@ -1,19 +1,26 @@
 ### todo:
-- record video
+
 - add more descriptions to most sections
 - make security options look better
 
 # Introduction
-For this week the focus changed from hardening linux systems to hardening a windows system. First a password policy was changed to be more strict than the default settings. Next an account lockout policy was also created to lock an account after 5 failed login attempts. After different audit policies were enabled. Next several policies under Local Security Options were set such as a login banner, changing Administrator and Guest names  
+For this week the focus changed from hardening linux systems to hardening a windows system. First a password policy was changed to be more strict than the default settings. Next an account lockout policy was also created to lock an account after 5 failed login attempts. After different audit policies were enabled. Next several policies under Local Security Options were set such as a login banner, changing Administrator and Guest names, and disabling usernames when login in, and setting the warning of passwords expiring to 7 days from expiration. The final part of hardening was enabling controlled folder access on Windows Defender.   
 
-# [Link to video])(https://drive.google.com/file/d/1Ox-VqIQ5dHty7nufaTYZgULrJS5hgqqg/view?usp=sharing)
 
+# Video Submission
+
+click the image below, it will go to the video on YouTube
+[![This is video on YouTube](https://user-images.githubusercontent.com/61421800/128257158-ba17b42b-9dc5-4f32-95fd-4a33fb25c1a2.PNG)](https://youtu.be/wyW71lW-lgg)
+
+[Another link to video submission](https://drive.google.com/file/d/1Ox-VqIQ5dHty7nufaTYZgULrJS5hgqqg/view?usp=sharing)
 
 
 # Hardening Steps 
 Below are all the steps performed to harden the Windows system. 
 
-## Change password policy
+## password policy
+By default the windows password policy is not very strong, and there is also now account lockout policy enabled by default either. Although it is very easy to change the password policy to make it stronger. 
+
 To view the current password policy run the command
 ```
 net accounts
@@ -36,6 +43,7 @@ Change the password policy go under `Account Policies` -> `Account Lockout Polic
 
 
 ## Account lockout policy 
+Having an account lockout policy can also be an important hardening step on a windows machine. With this setting enabled, it will lock an account after so many failed attempts in a row for a certain time period.  
 
 Change the Account lockout policy go under `Account Policies` -> `Account Lockout Policy`. Change the lockout First enabled the threshold from 0 invalid logon attempts to 5 invalid login attempts. Then set the lockout to 15 minutes, if 30 minutes is too long.
 
@@ -43,6 +51,7 @@ Change the Account lockout policy go under `Account Policies` -> `Account Lockou
 
 
 ## Audit policy 
+The Audit policy will create 
 
 Change the audit policy go under `Local Policies` -> `Audit Policy`
 
@@ -60,6 +69,8 @@ Change the audit policy go under `Local Policies` -> `Audit Policy`
 ![audit-policy](https://user-images.githubusercontent.com/61421800/128121687-49bd1c43-2827-418a-83b2-f7265316e495.PNG)
 
 ## Security Options 
+
+
 - Enable Interactive logon: Don't display username at sign in: this will make it so it won't display the username at sign in
 - Set Interactive Logon: Prompt user to change password before expiration to `7` days
 Next 
@@ -81,11 +92,12 @@ net user User *
 ![password-change](https://user-images.githubusercontent.com/61421800/128107637-472568c0-8b87-4b07-ab37-7e5ab89fd4be.PNG)
 
 ## Windows Defender
-On Windows Defender make sure scans are run periodically and that all the default virus & threat protection settings are turned on. The one exception  is `Automatic sample submission` which will automatically send anything acting malicious to Microsoft. This sounds good although proprietary information could also be sent which wouldn't be ideal for a company. If there is something malicious a sample can be manually submitted to Microsoft.
+
+Windows Defender is the default virus and threat protection on Windows devices. Make sure scans are run periodically and that all the default virus & threat protection settings are turned on. The one exception  is `Automatic sample submission` which will automatically send anything acting malicious to Microsoft. This sounds good although proprietary information could also be sent which wouldn't be ideal for a company. If there is something malicious a sample can be manually submitted to Microsoft.
 
 ![windows-defender-on](https://user-images.githubusercontent.com/61421800/128115804-fba4d36c-c87e-465f-8328-58929f058107.PNG)
 
-Controlled folder access can help protect against ransomware for Windows 10 Enterprise or Windows 10 Pro. This feature is disabled by default, but can be enabled easily by turning the slider from off to on. 
+One powerful feature in Windows Defender is controlled folder access. This control can can help protect against ransomware for Windows 10 Enterprise or Windows 10 Pro. This feature is disabled by default, but can be enabled easily by turning the slider from off to on. 
 
 ![protected-folders-on](https://user-images.githubusercontent.com/61421800/128115810-b7d9e7dd-a5d1-491d-88e9-225dbe0c3728.PNG)
 
@@ -109,14 +121,14 @@ The history of blocked access to folders can be seen under Windows Security -> V
 
 ![protection-history](https://user-images.githubusercontent.com/61421800/128118880-50240590-3f9c-4515-b8c8-414dba846be6.PNG)
 
-Protected folders also prevent programs which are not signed my Microsoft from making changes to the protected folders. I installed BabelPadPortable from [here](https://portableapps.com/apps/office/babelpad-portable) which is a 3rd party text-editor. If a file is created with BabelPad, it can't be saved to any of the protected folders. 
+Protected folders also prevent programs which are not signed my Microsoft from making changes to the protected folders. I installed FocusWriter from [here](https://portableapps.com/apps/office/focuswriter_portable) which is a 3rd party text-editor. Any file created with FocusWriter can't be saved to any of the protected folders. 
 
-![babel-pad-not-saved](https://user-images.githubusercontent.com/61421800/128120229-53121aa5-659e-4a20-a59b-989fffb7369a.PNG)
+![focus-writer-not-allowed](https://user-images.githubusercontent.com/61421800/128255181-a7520fa2-4e86-4adc-bffa-5b38d4bd85e2.PNG)
 
-To allow BabelPad access to make changes to the protected files it needs to be added as an allowed app.
+To allow FocusWriter access to make changes to the protected files it needs to be added as an allowed app.
 
-![babel-pad-added](https://user-images.githubusercontent.com/61421800/128120606-b0e2247a-6f81-4a44-963d-0b2ffa35ca5f.PNG)
+![focus-writer-allowed](https://user-images.githubusercontent.com/61421800/128255180-01b29eb1-e5c3-43e9-9ff2-94f23f2ce290.PNG)
 
-Now files created with BabelPad can be saved to protected folders. 
+Now files created with FocusWriter can be saved to protected folders. 
 
-![babel-pad-saved](https://user-images.githubusercontent.com/61421800/128120721-e1b6f967-09d1-4212-a94c-d9d6418d26b0.PNG)
+![focus-writer-saved](https://user-images.githubusercontent.com/61421800/128255558-43b29fa0-925f-4bf2-803f-008edbdbbd00.PNG)
