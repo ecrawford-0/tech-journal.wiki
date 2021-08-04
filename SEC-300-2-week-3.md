@@ -1,8 +1,3 @@
-### todo:
-
-- add more descriptions to most sections
-- make security options look better
-
 # Introduction
 For this week the focus changed from hardening linux systems to hardening a windows system. First a password policy was changed to be more strict than the default settings. Next an account lockout policy was also created to lock an account after 5 failed login attempts. After different audit policies were enabled. Next several policies under Local Security Options were set such as a login banner, changing Administrator and Guest names, and disabling usernames when login in, and setting the warning of passwords expiring to 7 days from expiration. The final part of hardening was enabling controlled folder access on Windows Defender.   
 
