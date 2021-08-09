@@ -39,6 +39,7 @@ Now go to event viewer, this is where events can be viewed. After running FocusW
 ## Enforcing rules
 
 Now to enforce the rules, go to AppLocker and configure, this time change everything from Audit only to Enforce rules. Then restart computer as there was a policy changed.
+
 ![enforce-rules](https://user-images.githubusercontent.com/61421800/128741995-3f229238-6ba7-4a52-9198-4602c1cacc32.PNG)
 
 
@@ -73,7 +74,7 @@ Now switching back to new user, move the notepad++ installer to the `Apps` folde
 ## Looking at the Event viewer
 
 This first screenshot shows portable notepad++ was blocked and resulted in an error.
-![notepad-blocked-event-viewer](https://user-images.githubusercontent.com/61421800/128747994-05c82821-d8d1-42dc-b08e-677772ae1b6c.PNG)
+![notepad-blocked-event-viewer](https://user-images.githubusercontent.com/61421800/128748478-eb3d87f3-fc27-4cfe-81e1-c4d7d4155690.PNG)
 
 After the rule to allow the event logs show the application was allowed to run.
-![notepad-allowed-event-viewer](https://user-images.githubusercontent.com/61421800/128747984-edc935ff-27aa-44be-871a-3eea33cc1d4d.PNG)
+![notepad-allowed-event-viewer](https://user-images.githubusercontent.com/61421800/128748461-612ef323-cf98-459a-8848-4dd94b61ee5a.PNG)
