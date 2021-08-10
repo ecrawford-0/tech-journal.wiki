@@ -2,9 +2,20 @@
 - mention how DLLs may or maynot need to be logged or not, as logging them can be quite noisy, followed video and DLL logging was disabled. 
 
 # Introduction
+For this week the main focus was on AppLocker and how to setup different rules to allow or deny applications. First the rules were configured to be in audit only mode for testing. Rules for executables, windows installer, scripts, and packaged app were set first. Next the service Application Identify was started as this is an important service which AppLocker requires running to function properly. The Windows Event logs were checked to make sure there were Applocker logs. With testing finished the rules were enforced. To test that they functioned as expected a new non-admin user was created and applications from portableapps.com were downloaded and tested. Finally after applications were successfully blocked, a folder was created in the downloads folder to allow users to download and run the applications.   
 
-# Hardening
+# Video Submission
+click the image below, it will go to the video on YouTube
+[![This is video on YouTube](https://user-images.githubusercontent.com/61421800/128940117-b3605802-9b2d-413a-908e-ceff5c3d4eaa.PNG)](https://www.youtube.com/watch?v=RjDJIr9ed4c)
+[Another link to video submission](https://drive.google.com/file/d/1XTQGhLBBaQTKdVa0rzOOPnz2yln3icdL/view?usp=sharing)
 
+# AppLocker Steps
+Below are the steps taken to setup, configure, and test AppLocker.  
+
+## Enabling AppLocker  
+
+
+AppLocker is the new way for whitelisting applications and it can be viewed in `Local Security Policies`.
 app whitelisting 
 go to local security policy editor -> 2 options
 -software restrictions policy (this is older)
