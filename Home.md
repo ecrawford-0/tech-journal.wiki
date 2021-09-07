@@ -3,4 +3,5 @@ Welcome to my tech journal. This is where I keep documentation and notes for som
 * [SYS 255: Sysadmin & Net Services I](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255/)
 * [SYS 265: Sysadmin & Net Services II](https://github.com/ecrawford-0/SYS265-tech-journal/wiki)
 * [SEC 300-2: Windows and Linux Hardening](https://github.com/ecrawford-0/tech-journal/wiki/SEC-300-2-Home) 
-
+* [NET 330]()
+* [SEC 335]()  
