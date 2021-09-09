@@ -1,4 +1,8 @@
  [[Home]]
- * [SYS 255: Sysadmin & Net Services I](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255/)
+
+Courses 
+* [SYS 255: Sysadmin & Net Services I](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255/)
 * [SYS 265: Sysadmin & Net Services II](https://github.com/ecrawford-0/SYS265-tech-journal/wiki)
 * [SEC 300-2: Windows and Linux Hardening](https://github.com/ecrawford-0/tech-journal/wiki/SEC-300-2-Home) 
+* [NET 330: Network Design](https://github.com/ecrawford-0/tech-journal/wiki/NET-330:-Network-Design)
+* [SEC 335: Ethical Hacking and Pen. Testing](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335 )  
