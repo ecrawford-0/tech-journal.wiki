@@ -1,8 +1,9 @@
 need to cover the following 
--Commands to navigate different modes on a Cisco Switch/Router (enable, config t...) and how you know what mode you are in
--Commands to create VLANS on switch
--Setting access and trunk ports on switch
--Configure interfaces in "ranges"
+
+- Commands to navigate different modes on a Cisco Switch/Router (enable, config t...) and how you know what mode you are in
+- Commands to create VLANS on switch
+- Setting access and trunk ports on switch
+- Configure interfaces in "ranges"
 
 
 In this lab, I setup a network including different machines on different vlans. The vlans spanned over 4 edge switches. Finally I enabled routing on the East-Core and West-Core Switches. Below is a screenshot of the entire network.
@@ -36,6 +37,23 @@ Host Network info
 | Lab1-02     | 10.11.12.3 | 
 | Lab2-01     | 10.11.12.66 |
 
+## Enabling routing 
+go on the Core Switches
+
+```
+enable
+config
+```
+
+```
+ip routing
+```
+
+```
+interface vlan 100 
+ip address 10.11.10.1 255.255.255.0
+```
+![enable-routing-core-vlan-100](https://user-images.githubusercontent.com/61421800/132266366-f08c120f-9d4a-488f-a755-b97dfe51eef8.PNG)
 
 
 
