@@ -31,6 +31,32 @@ below are some nmap options
 ```
 nmap -sn 10.0.5.20
 ```
+
+
+```
+for i in $(seq 2 50); ping 10.0.5.$i -c 1 | grep "64" | cut -d " " -f 4 >> sweep2.txt
+```
+
+![2](https://user-images.githubusercontent.com/61421800/132887978-cf51936d-4ea5-4383-b558-7a545a80fa0c.PNG)
+
+
+```
+for i in $(seq 2 50); fping 10.0.5.$i | grep "alive" | cut -d " " -f 1 >> sweep3.txt
+```
+![3a](https://user-images.githubusercontent.com/61421800/132887988-3e2bf5bf-5345-4344-a62d-8ad6e465b47e.PNG)
+![3b](https://user-images.githubusercontent.com/61421800/132887996-6465dbfe-ba47-4f41-af09-4e758245a77b.PNG)
+
+
+
 ![4](https://user-images.githubusercontent.com/61421800/132876795-ae4d164e-1337-40a7-acde-40affb06b851.PNG)
+
 ![6](https://user-images.githubusercontent.com/61421800/132879530-c330e4cd-db99-47c4-a73a-ac5d8c8ee606.PNG)
 ![7](https://user-images.githubusercontent.com/61421800/132879536-b2c3ad86-b663-4c1b-91ae-805d87643306.PNG)
+
+
+![8](https://user-images.githubusercontent.com/61421800/132888021-b8cfffcc-7a91-4821-9bdf-34340eb76e76.PNG)
+
+
+```
+for i in $(seq 2 50); sudo nmap -sn --open 10.0.5.$i | grep 10.0.5 | cut -d " " -f 5 >> sweep4.txt
+```
