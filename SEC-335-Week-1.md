@@ -59,3 +59,8 @@ Now I could logout of the kali machine, but I could access the kali machine over
 ```
 sudo sudo nmcli connection import type wireguard file wg0.conf
 ```
+
+***
+<p align="left">
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SEC-335:-Ethical-Hacking-and-Pen.-Testing">⬅️ home</a>
+</p>
