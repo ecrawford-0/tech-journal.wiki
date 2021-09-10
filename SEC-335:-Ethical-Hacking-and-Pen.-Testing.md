@@ -1,3 +1,7 @@
+## Introduction
+This class is about Ethical Hacking and penetration testing. Topics covered include information about security flaws in systems, vulnerabilities typically found in network services, ways to secure servers and services, as well as greater security awareness in organizations.
+
+
 ## Week by Week
 [Week 1](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-1)
 - [passive recon](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-1#passive-reconnaissance-and-tool-usage)
