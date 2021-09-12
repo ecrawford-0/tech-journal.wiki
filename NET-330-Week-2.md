@@ -4,12 +4,12 @@ In this lab, I setup a network including different machines on different vlans. 
 ![network-overview-week-2](https://user-images.githubusercontent.com/61421800/132265140-4a89a41f-6cf4-4242-af89-76deee6bc9a0.PNG)
 
 Table of Contents
-- [Tables of Network information](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-1/#network-information)
-- [adding a vlan to the vlan database](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-1/#adding-vlan-to-vlan-database)
-- [configuring several port interfaces on switch](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-1/#configuring-several-port-interfaces-on-switch)
-- [Enabling routing](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-1/#enabling-routing)
-- [Different Cisco Switch & Router Modes](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-1/#different-cisco-switch--router-modes)
-- [Troubleshooting](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-1/#troubleshooting)
+- [Tables of Network information](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-2/#network-information)
+- [adding a vlan to the vlan database](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-2/#adding-vlan-to-vlan-database)
+- [configuring several port interfaces on switch](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-2/#configuring-several-port-interfaces-on-switch)
+- [Enabling routing](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-2/#enabling-routing)
+- [Different Cisco Switch & Router Modes](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-2/#different-cisco-switch--router-modes)
+- [Troubleshooting](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-2/#troubleshooting)
 
 ## Network information 
 VLAN Network Table
