@@ -60,3 +60,50 @@ for i in $(seq 2 50); fping 10.0.5.$i | grep "alive" | cut -d " " -f 1 >> sweep3
 ```
 for i in $(seq 2 50); sudo nmap -sn --open 10.0.5.$i | grep 10.0.5 | cut -d " " -f 5 >> sweep4.txt
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Lab 2.2
+commands to enable rdp on windows machines
+```
+Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+```
+
+On the windows machine, it will try to go asleep. To disable this feature, change the power scheme from balanced to high performance
+run the command 
+```
+powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
+```
+Then make sure it changed with the following command. It should show the `*` symbol near high performance
+```
+powercfg -list
+```
+![enable-high-performance-mode](https://user-images.githubusercontent.com/61421800/132997491-66dfeeb0-1182-42fe-bbdb-bf55ecec4361.PNG)
+
+
+## Initiate rdp connection from kali machine to windows machine.
+First I needed to install remmina with the following commands
+```
+sudo apt-get update
+sudo apt-get install remmina
+```
+After run the remmina application. Enter the ip address of the windows machine.
+
+![remmina1](https://user-images.githubusercontent.com/61421800/132997793-dc7426ce-32b0-4729-a32f-3de1c8b5d3b6.PNG)
+
+Accept the certificate details, then login with credentials for the machine. If everything went correctly, then the windows machine can be controlled via remmina.
+
+![remmina4](https://user-images.githubusercontent.com/61421800/132997840-6f024e37-3b21-4866-9f30-8643a13e4e2d.PNG)
+
+
