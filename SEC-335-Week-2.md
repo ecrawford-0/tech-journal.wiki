@@ -72,7 +72,7 @@ for i in $(seq 2 50); sudo nmap -sn --open 10.0.5.$i | grep 10.0.5 | cut -d " " 
 
 ## Host-Discovery Reflections - completed on 9/16/21
 
-
+As for reflection after I completed the assignment the most difficult part or time consuming part was trying to remember how to use bash. Although in the end I chose to do single line commands instead. I think I liked `fping`'s utility more than writing the ping sweep command as it was very fast and could tell which hosts responded to the ping. I used nmap before in previous classes, but it's always a good tool. I didn't realize how it behaves differently when running as a non-privileged user or not, since I always ran nmap as `sudo` before. One thing that was completely new was the `cut` command. It is a very simple yet useful command, and I wish I knew of it before as it would've come in handy for many different applications. 
 ***
 # Lab 2.2 - Port Scanning
 
