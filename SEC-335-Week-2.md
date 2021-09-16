@@ -6,6 +6,11 @@ This week's focus is active recon where the target is being directly interacted 
 ## Host-Discovery Activity
 In this week's activity involved using different ways in which to find hosts. This was done with `ping`, `fping`, and `nmap`. 
 
+### ping
+
+***
+
+
 First I simply sent a single ping to the host `10.0.5.20` with the following command.
 
 ```
@@ -20,6 +25,10 @@ for i in $(seq 2 50); ping 10.0.5.$i -c 1 | grep "64" | cut -d " " -f 4 > sweep2
 ```
  ![2](https://user-images.githubusercontent.com/61421800/133485366-5a0a2fd4-fd9d-46ac-95e6-ff3edca62780.PNG)
 
+### fping
+
+***
+
 At this point, just using the ping command on its own was quite a sluggish process to ping all the hosts. So `fping` was used which was much faster. I could ping all the hosts in a very short amount of time with the following command. 
 ```
 fping -g 10.0.5.2 10.0.5.50 -qa >> sweep3.txt
@@ -28,6 +37,8 @@ fping -g 10.0.5.2 10.0.5.50 -qa >> sweep3.txt
 
 Notice in the command the flags `g`, `q`, and `a`, were all used. The `g` flag is used to define a range of ips to ping. The `q` flag makes it so there is is not text outputted for each host status. The `a` flag will make it so only hosts with are up are outputted.
 
+### nmap
+***
 The final tool which was used to find hosts is nmap. Nmap is a little different than `ping` or `fping`. First I used nmap to scan the host `10.0.5.20` and used the following command as a not root user. 
 
 ```
@@ -63,15 +74,26 @@ for i in $(seq 2 50); sudo nmap -sn --open 10.0.5.$i | grep 10.0.5 | cut -d " " 
 
 ## Host-Discovery Reflections
 
-## Lab 2.2
-commands to enable rdp on windows machines
+## Lab 2.2 - Port Scanning
+
+In this lab the target it utilized the kali machine scanning the windows target machine with nmap.
+First a ping was sent from the windows to the kali machine, and this succeeded. Although when trying to ping the windows machine from the kali machine it failed because by default icmp is not allowed on windows workstations. The first nmap test was run to try connect to port 9999, although it was filtered. This doesn't necessarily mean open as the firewall could be filtering out the connection.  
+ 
+Next I enabled remote desktop on the windows machine with the following command in a powershell prompt
 ```
 Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0
 Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 ```
+![enable-rdp](https://user-images.githubusercontent.com/61421800/133629032-408dc90d-0061-4378-a3e7-cf7ade00dc1d.PNG)
+I then ran the following command to scan for the open port after. The `p` flag is used to specify what port to scan for.
 
-On the windows machine, it will try to go asleep. To disable this feature, change the power scheme from balanced to high performance
-run the command 
+```
+sudo nmap 10.0.17.100 -p 3389
+```
+
+![2](https://user-images.githubusercontent.com/61421800/133630426-8ad3d0a9-2b75-4adb-8657-02b8025bdd4f.PNG)
+
+On the windows machine, it will try to go asleep as it is in balanced mode. To disable this feature, change the power scheme from balanced to high performance run the command 
 ```
 powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c
 ```
@@ -82,8 +104,8 @@ powercfg -list
 ![enable-high-performance-mode](https://user-images.githubusercontent.com/61421800/132997491-66dfeeb0-1182-42fe-bbdb-bf55ecec4361.PNG)
 
 
-## Initiate rdp connection from kali machine to windows machine.
-First I needed to install remmina with the following commands
+### Initiate rdp connection from kali machine to windows machine.
+Next I connected to the windows machine with the kali machine using `remmina`.  First I needed to install remmina with the following commands
 ```
 sudo apt-get update
 sudo apt-get install remmina
@@ -96,11 +118,34 @@ Accept the certificate details, then login with credentials for the machine. If 
 
 ![remmina4](https://user-images.githubusercontent.com/61421800/132997840-6f024e37-3b21-4866-9f30-8643a13e4e2d.PNG)
 
+### different nmap scans
+***
+After I used nmap to look for specific version of the system, try to gain more info about the host, scan multiple ports, and run a traceroute against the windows host as well. 
+
+The first nmap scan for version detection using the `V` flag, below is the command used to find info about the version of the system. Also notice the `s` flag, that means verbose and provides more information overall.
+```
+sudo nmap -sV 10.0.17.100 -p 3389
+```
+  
+![4](https://user-images.githubusercontent.com/61421800/133631636-e8f07223-11ee-4b58-a448-409a3d1b77df.PNG)
+
+Next I used the `A` flag to try and gain even more information about host, although notice that the OS detection is not very accurate since it guessed the machine was running windows XP which was not true.
+```
+
+```
+
+![5](https://user-images.githubusercontent.com/61421800/133632262-4ea4c917-b477-43eb-975d-6063f6b2a90c.PNG)
 
 
+![6](https://user-images.githubusercontent.com/61421800/133632264-3dc10e3d-67c9-4c95-b332-caa57b557ac6.PNG)
 
 
+![7](https://user-images.githubusercontent.com/61421800/133632265-0243df24-586c-4c0a-b453-ede799835fce.PNG)
 
+
+![8](https://user-images.githubusercontent.com/61421800/133632266-193402f1-5b68-48bb-a322-0b1a0e322c95.PNG)
+
+![9](https://user-images.githubusercontent.com/61421800/133632267-6836c0d5-9f05-4213-97e3-64a508f6de65.PNG)
 
 
 
