@@ -2,6 +2,9 @@
 
 For this week the focus was on Passive Recon. The other assignment related to setting up a Kali VM. 
 
+- [passive recon](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-1#passive-reconnaissance-and-tool-usage)
+- [Chrome Remote Desktop on Kali](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-1#assignment-12)
+
 ## Passive Reconnaissance and tool usage
 
 Passive reconnaissance is a form of gathering information without directly interacting with the selected target. Below are some useful information to be looking for when in the passive recon phase:
