@@ -1,15 +1,15 @@
-## Active Recon
-This week's focus is active recon where the target is being directly interacted with. 
+# Introduction
+This week's focus is active recon where the target is being directly interacted with. The class activity covered host discovery via ping, fping, and nmap. This week's lab covered port scanning with nmap.
 
+- [host discovery](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-2#host-discovery-activity)
+- [host discovery reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-2#host-discovery-reflections)
+- [port scanning](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-2#lab-22---port-scanning)
+- [port scanning reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-2#port-scanning-reflections)
 
-
-## Host-Discovery Activity
+# Host-Discovery Activity
 In this week's activity involved using different ways in which to find hosts. This was done with `ping`, `fping`, and `nmap`. 
 
-### ping
-
-***
-
+### ping command
 
 First I simply sent a single ping to the host `10.0.5.20` with the following command.
 
@@ -25,9 +25,7 @@ for i in $(seq 2 50); ping 10.0.5.$i -c 1 | grep "64" | cut -d " " -f 4 > sweep2
 ```
  ![2](https://user-images.githubusercontent.com/61421800/133485366-5a0a2fd4-fd9d-46ac-95e6-ff3edca62780.PNG)
 
-### fping
-
-***
+### fping command
 
 At this point, just using the ping command on its own was quite a sluggish process to ping all the hosts. So `fping` was used which was much faster. I could ping all the hosts in a very short amount of time with the following command. 
 ```
@@ -37,8 +35,8 @@ fping -g 10.0.5.2 10.0.5.50 -qa >> sweep3.txt
 
 Notice in the command the flags `g`, `q`, and `a`, were all used. The `g` flag is used to define a range of ips to ping. The `q` flag makes it so there is is not text outputted for each host status. The `a` flag will make it so only hosts with are up are outputted.
 
-### nmap
-***
+### nmap command
+
 The final tool which was used to find hosts is nmap. Nmap is a little different than `ping` or `fping`. First I used nmap to scan the host `10.0.5.20` and used the following command as a not root user. 
 
 ```
@@ -72,9 +70,11 @@ for i in $(seq 2 50); sudo nmap -sn --open 10.0.5.$i | grep 10.0.5 | cut -d " " 
 ![8](https://user-images.githubusercontent.com/61421800/133488868-d9dc02f5-23cf-4ae6-a959-e3edd4e202c5.PNG)
 
 
-## Host-Discovery Reflections
+## Host-Discovery Reflections - completed on 9/16/21
 
-## Lab 2.2 - Port Scanning
+
+***
+# Lab 2.2 - Port Scanning
 
 In this lab the target it utilized the kali machine scanning the windows target machine with nmap.
 First a ping was sent from the windows to the kali machine, and this succeeded. Although when trying to ping the windows machine from the kali machine it failed because by default icmp is not allowed on windows workstations. The first nmap test was run to try connect to port 9999, although it was filtered. This doesn't necessarily mean open as the firewall could be filtering out the connection.  
@@ -119,7 +119,7 @@ Accept the certificate details, then login with credentials for the machine. If 
 ![remmina4](https://user-images.githubusercontent.com/61421800/132997840-6f024e37-3b21-4866-9f30-8643a13e4e2d.PNG)
 
 ### different nmap scans
-***
+
 After I used nmap to look for specific version of the system, try to gain more info about the host, scan multiple ports, and run a traceroute against the windows host as well. 
 
 The first nmap scan for version detection using the `V` flag, below is the command used to find info about the version of the system. Also notice the `s` flag, that means verbose and provides more information overall.
@@ -129,41 +129,41 @@ sudo nmap -sV 10.0.17.100 -p 3389
   
 ![4](https://user-images.githubusercontent.com/61421800/133631636-e8f07223-11ee-4b58-a448-409a3d1b77df.PNG)
 
-Next I used the `A` flag to try and gain even more information about host, although notice that the OS detection is not very accurate since it guessed the machine was running windows XP which was not true.
+Next I used the `A` flag to try and gain even more information about host, although notice that the OS detection is not very accurate since it guessed the machine was running windows XP which was not true. This flag also runs a traceroute on the host as well.
 ```
-
+sudo nmap -A 10.0.17.100 -p 3389
 ```
 
 ![5](https://user-images.githubusercontent.com/61421800/133632262-4ea4c917-b477-43eb-975d-6063f6b2a90c.PNG)
 
 
+Next I ran a scan on the ports 1 through 6000 with the following command 
+```
+sudo nmap 10.0.17.100 -p 1-6000
+``` 
 ![6](https://user-images.githubusercontent.com/61421800/133632264-3dc10e3d-67c9-4c95-b332-caa57b557ac6.PNG)
 
+Next on the windows machine I turned on file and printer sharing which opened up more ports on the windows machine. So when I ran the previous command command, the scan found more ports were open.
 
 ![7](https://user-images.githubusercontent.com/61421800/133632265-0243df24-586c-4c0a-b453-ede799835fce.PNG)
 
+Next I did a version scan on the ports which were previously found in the command below.
 
+```
+sudo nmap 10.0.17.100 -p 135,139,445,3389,5040,5357 -sV
+```
 ![8](https://user-images.githubusercontent.com/61421800/133632266-193402f1-5b68-48bb-a322-0b1a0e322c95.PNG)
 
+In the last scan used the `A` flag again against the exposed ports. 
+```
+sudo nmap 10.0.17.100 -p 135,139,445,3389,5040,5357 -A
+```
 ![9](https://user-images.githubusercontent.com/61421800/133632267-6836c0d5-9f05-4213-97e3-64a508f6de65.PNG)
 
+## Port Scanning Reflections - completed on 9/16/21
 
 
-stuff to maybe delete below
--------------------------------
-## Pinging
-an icmp ping request can be used to see if a host is up or not. Although icmp can be blocked especially on windows workstations. If a machine doesn't respond to a ping, it either means its offline or icmp is blocked. If icmp is blocked tcp/udp scans with nmap can be used instead. 
-
-
-### Nmap
-Nmap is a very powerful tool but it is noisy, but the OS detection could be outdated 
-
-a normal nmap scan looks like this
-```
-sudo nmap [scanning options] [timing options] [targets] [outputs]
-sudo nmap -sS -T2 192.168.1.44 -oN
-```
-
-below are some nmap options
-- `-sA` ACK scan
-- `-sF` F
+***
+<p align="left">
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SEC-335:-Ethical-Hacking-and-Pen.-Testing">⬅️ home</a>
+</p>
