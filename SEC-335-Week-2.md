@@ -162,6 +162,7 @@ sudo nmap 10.0.17.100 -p 135,139,445,3389,5040,5357 -A
 
 ## Port Scanning Reflections - completed on 9/16/21
 
+After I completed this assignment I thought it was a pretty straightforward lab. The one tiny roadblock was remmina was not installed on my machine, so I had to run two extra commands. Also the actual nmap scans would take a little bit to complete especially the last scan that involved the command `sudo nmap 10.0.17.100 -p 135,139,445,3389,5040,5357 -A`. It was useful to learn how to set a computer to high performance mode from balanced mode via powershell command. Since I was confused as to why I couldn't connect to my windows machine after day. I believe this was due to the machine entering sleep mode, then after I made it so the machine was in High Performance mode I haven't had connection issues. I also didn't realize how inaccurate the OS detection was as I rarely used nmap to detect the OS version.
 
 ***
 <p align="left">
