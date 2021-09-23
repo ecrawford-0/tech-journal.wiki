@@ -1,8 +1,15 @@
+## Introduction
 
-## Class Activity 3.1 DNS Enumeration
+DNS can provide a plethora of useful information for pentesting such as hostnames, the naming conventions, hierarchical namespace and IP resolution. For this particular activity many scripts were created. This week focused on port scanning, doing dns reverse lookups, using nmap, and zone transfers.
 
-DNS can provide a plethora of useful information for pentesting such as hostnames, the naming conventions, hierarchical namespace and IP resolution. For this particular activity many scripts were created. 
+- [Port Scanning]() 
+- [DNS reverse lookup]()
+- [nmap finding dns servers]()
+- [Zone transfer]()
+- [Reflections]()
 
+
+## Port Scanning 
 
 The first script would check scan an entire network and scan a certain port. The following is what the script looks like. [Here](https://github.com/ecrawford-0/tech-journal/blob/master/SEC335/week3/dnsenumeraton.sh) is the link to the source code uploaded to github as well. 
 ```
@@ -85,3 +92,8 @@ cat zt.txt| grep -E  "([0-9]{1,3}[\.]){3}[0-9]{1,3}" | awk {'print $1","$5'} | g
 First it took awhile to get the first script from deliverable one working. I Had to do a lot of rework of the script from previous week to get it to work. I think this struggling came from being pretty rusty when writing scripts especially in bash. I'll have to a lot more bash practice. Another issue I ran into was that I could to a git push using a password. For the lab I simply copied the code and pasted it into a new file on github. I'll have to look into the authentication tokens eventually. 
 
 As for what I've learned, the zone transfer was definitely new to me. At first it was a little confusing looking at the output since there was so much information, but I think I understand what is going on and what information could be most useful for me.  
+
+***
+<p align="left">
+    <a href="https://github.com/ecrawford-0/tech-journal/wiki/SEC-335:-Ethical-Hacking-and-Pen.-Testing">⬅️ home</a>
+</p>
