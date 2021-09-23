@@ -4,7 +4,7 @@ This week's focus is active recon where the target is being directly interacted 
 - [host discovery](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-2#host-discovery-activity)
 - [host discovery reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-2#host-discovery-reflections)
 - [port scanning](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-2#lab-22---port-scanning)
-- [port scanning reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-2#port-scanning-reflections)
+- [port scanning reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-2#port-scanning-reflections---completed-on-91621)
 
 # Host-Discovery Activity
 In this week's activity involved using different ways in which to find hosts. This was done with `ping`, `fping`, and `nmap`. 
