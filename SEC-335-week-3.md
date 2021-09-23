@@ -2,11 +2,11 @@
 
 DNS can provide a plethora of useful information for pentesting such as hostnames, the naming conventions, hierarchical namespace and IP resolution. For this particular activity many scripts were created. This week focused on port scanning, doing dns reverse lookups, using nmap, and zone transfers.
 
-- [Port Scanning]() 
-- [DNS reverse lookup]()
-- [nmap finding dns servers]()
-- [Zone transfer]()
-- [Reflections]()
+- [Port Scanning](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#port-scanning) 
+- [DNS reverse lookup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#dns-reverse-lookup)
+- [nmap finding dns servers](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#nmap)
+- [Zone transfer](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#zone-transfer)
+- [Reflections](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#reflections)
 
 
 ## Port Scanning 
