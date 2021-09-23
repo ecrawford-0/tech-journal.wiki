@@ -10,3 +10,10 @@ This class is about Ethical Hacking and penetration testing. Topics covered incl
 [Week 2](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-2)
 - [host discovery](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-2#host-discovery-activity)
 - [port scanning](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-2#lab-22---port-scanning)
+
+[Week 3](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3)
+- [Port Scanning](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#port-scanning) 
+- [DNS reverse lookup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#dns-reverse-lookup)
+- [nmap finding dns servers](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#nmap)
+- [Zone transfer](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#zone-transfer)
+- [Reflections](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#reflections)
