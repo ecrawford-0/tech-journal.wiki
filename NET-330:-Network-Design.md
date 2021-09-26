@@ -15,10 +15,18 @@ Topics covered:
 
 ***
 
-[Week 3]()
+## [Week 3](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/)
+- [How to create pools and configure them](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/#how-to-create-pools-and-configure-them)
+- [working with serverPool](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/#working-with-serverpool)
+- [assigning ip-helper address](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/#assigning-ip-helper-addresses)
+- [Testing dhcp](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/#testing-dhcp)
+***
+## [Week 4](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4)
+- [Network info](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4/#network-info) 
+- [useful commands - covered no shutdown,routing, ip-helper-address, dhcp, dns](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#useful-commands-and-information-used-for-lab)
+- [Troubleshooting](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#troubleshooting)
 
-[Week 4]()
-
+*** 
 [Week 5]()
 
 [Week 6]()
