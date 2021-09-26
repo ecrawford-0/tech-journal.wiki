@@ -2,7 +2,11 @@
 For this lab dhcp was setup in packet tracer. With DHCP ip addresses do not need to be manually configured for every host and can be useful with a network with many hosts. For DHCP a server pool is configured, then the DHCP relay is configured, finally clients should be able to use DHCP and get ip addresses dynamically. 
 
 ![network-overview](https://user-images.githubusercontent.com/61421800/134792240-64dfc07c-2d1e-4239-b7c7-bca6c01e5764.PNG)
-
+Table of contents
+- [How to create pools and configure them](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/_edit#how-to-create-pools-and-configure-them)
+- [working with serverPool](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/_edit#working-with-serverpool)
+- [assigning ip-helper address](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/_edit#assigning-ip-helper-addresses)
+- [Testing dhcp](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/_edit#testing-dhcp)
 
 ## How to create pools and configure them
 On the dhcp server first go to the service tab and enable DHCP. After enter a suitable pool name that preferably corresponds with the network/vlan name. Next make sure to set the default gateway is set correctly as well. A DNS server can also be defined, but for this lab no DNS servers were utilized. For the starting IP address set them at an easy number such as 20, 50, 75, or 100. Although it is better to set it as a lower number to accommodate more max users. Make sure the subnet mask for the vlan is correct as well.
@@ -44,7 +48,7 @@ interface vlan 1
 no shutdown
 ```
 
-## Changing from static to DHCP
+## Testing DHCP
 At this point everything should be ready for clients to stop using the static ip address and instead use ip addresses assigned by DHCP. Go onto the client machines and change it from `static` to DHCP. Within a few moments the ip address and default gateway will be assigned to the machine.  
 
 ![client-dhcp-info](https://user-images.githubusercontent.com/61421800/134791954-bb21ee3a-d552-4c2c-af83-eb3204451094.PNG)
@@ -53,8 +57,9 @@ The following command can also be used to renew the ip address lease
 ```
 ipconfig /renew 
 ```
-At this point every machine should be able to get an ip address via DHCP and ping all the other machines. 
+Since routing was enabled earlier all the machines should also be able to ping each other.
 
+![pinging](https://user-images.githubusercontent.com/61421800/134792907-ccecde5f-1588-447d-9153-88dc5f17437e.PNG)
 
 ## Troubleshooting
 
