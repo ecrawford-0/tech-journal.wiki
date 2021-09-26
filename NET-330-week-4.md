@@ -9,7 +9,7 @@ Below is a screenshot of the completed network.
 
 Table of contents 
 - [Introduction](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#introduction)
-- [Network info](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4/_edit#network-info) 
+- [Network info](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4/#network-info) 
 - [useful commands - covered no shutdown,routing, ip-helper-address, dhcp, dns](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#useful-commands-and-information-used-for-lab)
 - [Troubleshooting](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#troubleshooting)
 
