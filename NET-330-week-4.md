@@ -9,7 +9,8 @@ Below is a screenshot of the completed network.
 
 Table of contents 
 - [Network info](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4/#network-info) 
-- [useful commands - covered no shutdown,routing, ip-helper-address, dhcp, dns](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#useful-commands-and-information-used-for-lab)
+- [useful commands - covered no shutdown,routing, ip-helper-address, dhcp](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#useful-commands-and-information-used-for-lab)
+- [configuring DNS](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4/#configuring-dns)
 - [Troubleshooting](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#troubleshooting)
 
 ## Network info 
@@ -66,14 +67,27 @@ To check what vlans are associated with what ip addresses simply hover over the 
 ![Screenshot (5)](https://user-images.githubusercontent.com/61421800/134785131-4cfd3449-4ba3-4ac6-ac20-713e35ba085f.png)
 
 
-After this step in theory dhcp should be all good, but some troubleshooting may be required. See Troubleshooting section for more info. The next configuration is of setting up the dns server. DNS is more simple after DHCP has been configured. Make sure that the DNS service has been turned on then add a name as well as the corresponding ip address then click `Add`. For naming scheme I had it `station.name.com`, see screenshot below.
+After this step in theory dhcp should be all good, but some troubleshooting may be required. See Troubleshooting section for more info. The next configuration is of setting up the dns server. 
+
+## configuring DNS 
+
+DNS is more simple after DHCP has been configured. Make sure that the DNS service has been turned on then add a name as well as the corresponding ip address then click `Add`. For naming scheme I had it `station.name.com`, see screenshot below.
 
 ![dns-records](https://user-images.githubusercontent.com/61421800/134784868-579434e4-d878-438b-b2b1-1e8419486598.PNG)
 
-After I finished configuring the Counseling Edge Switch and added two clients. This was very simple as I click on the North-Wing switch and copied and pasted to be the counseling center. Then I added the pcs and since dhcp was setup the ip addresses were already handled. 
+Next add the dns ip in the DNS server field on DHCP.
 
-Finally I added basic server connected to the Data-Center-Core that can be browsed to. This was also very simple as all I needed was to add a dns record for the server and set the ip. The screenshot below is of one of the PCs navigating to the webserver. 
-![browse-web](https://user-images.githubusercontent.com/61421800/134785014-78ed814e-0f0a-4956-a7a3-48d711ca7783.PNG)
+![dhcp-server-pools](https://user-images.githubusercontent.com/61421800/134793070-91cc95fe-8690-49b5-98ba-1e9579ef50b3.PNG)
+
+Then on the clients do a `ipconfig /renew` or change ip configuration to `static` then switch back to `DHCP` to update the dns server address. After the DNS address will change from 0.0.0.0 to the ip address of the server.
+
+![dns-server-added](https://user-images.githubusercontent.com/61421800/134793249-dfbc7a31-5803-4af1-8fdf-cd2adb4cdf0a.PNG)
+  
+Test DNS is working by running the following command
+```
+nslookup [enter name of machine which has dns record, don't use ip!]
+```
+![dns-resolution](https://user-images.githubusercontent.com/61421800/134793387-16d5fc37-d470-4462-8a89-3e0c91bfbdf0.PNG)
 
  
 ## Troubleshooting
