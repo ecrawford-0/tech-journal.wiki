@@ -8,7 +8,6 @@ Below is a screenshot of the completed network.
 ![network-overview-end](https://user-images.githubusercontent.com/61421800/134785165-779cbea4-bae2-4958-a27e-809c4a8042d8.PNG)
 
 Table of contents 
-- [Introduction](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#introduction)
 - [Network info](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4/#network-info) 
 - [useful commands - covered no shutdown,routing, ip-helper-address, dhcp, dns](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#useful-commands-and-information-used-for-lab)
 - [Troubleshooting](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#troubleshooting)
