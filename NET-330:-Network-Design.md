@@ -23,7 +23,8 @@ Topics covered:
 ***
 ## [Week 4](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4)
 - [Network info](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4/#network-info) 
-- [useful commands - covered no shutdown,routing, ip-helper-address, dhcp, dns](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#useful-commands-and-information-used-for-lab)
+- [useful commands - covered no shutdown,routing, ip-helper-address, dhcp](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#useful-commands-and-information-used-for-lab)
+- [configuring DNS](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4/#configuring-dns)
 - [Troubleshooting](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#troubleshooting)
 
 *** 
