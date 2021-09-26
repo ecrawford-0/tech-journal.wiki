@@ -3,10 +3,10 @@ For this lab dhcp was setup in packet tracer. With DHCP ip addresses do not need
 
 ![network-overview](https://user-images.githubusercontent.com/61421800/134792240-64dfc07c-2d1e-4239-b7c7-bca6c01e5764.PNG)
 Table of contents
-- [How to create pools and configure them](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/_edit#how-to-create-pools-and-configure-them)
-- [working with serverPool](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/_edit#working-with-serverpool)
-- [assigning ip-helper address](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/_edit#assigning-ip-helper-addresses)
-- [Testing dhcp](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/_edit#testing-dhcp)
+- [How to create pools and configure them](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/#how-to-create-pools-and-configure-them)
+- [working with serverPool](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/#working-with-serverpool)
+- [assigning ip-helper address](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/#assigning-ip-helper-addresses)
+- [Testing dhcp](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-3/#testing-dhcp)
 
 ## How to create pools and configure them
 On the dhcp server first go to the service tab and enable DHCP. After enter a suitable pool name that preferably corresponds with the network/vlan name. Next make sure to set the default gateway is set correctly as well. A DNS server can also be defined, but for this lab no DNS servers were utilized. For the starting IP address set them at an easy number such as 20, 50, 75, or 100. Although it is better to set it as a lower number to accommodate more max users. Make sure the subnet mask for the vlan is correct as well.
