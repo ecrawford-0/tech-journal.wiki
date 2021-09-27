@@ -77,3 +77,67 @@ ip nat inside source static 10.0.0.2 50.0.0.1
 
 ![lab5-1-R0-configure-router-interfaces-and-routing](https://user-images.githubusercontent.com/61421800/134933251-896ec3e8-14cb-4c40-ac9b-7e81dbc5bdad.PNG)
 ![lab5-1-R1-configure-router-interfaces-and-routing](https://user-images.githubusercontent.com/61421800/134933252-a541004e-05e1-474d-9f76-e276c747bd6c.PNG)
+
+
+
+
+
+
+### Lab 5-2 NAT configurations
+To configure the router interface and set the routing up
+
+on router 1:
+```
+interface fastethernet0/0
+ip address 192.168.0.1 255.255.255.0
+no shutdown
+exit
+
+interface serial 0/0/0 
+ip address 30.0.0.1 255.0.0.0
+no shutdown
+exit
+
+ip route 0.0.0.0 0.0.0.0 30.0.0.2
+```
+
+Then configure the interfaces on router 2
+```
+interface FastEthernet 0/1 
+ip address 30.0.0.2 255.0.0.0
+no shutdown
+```
+on router 1 define the "inside" and "outside"
+```
+interface fastethernet 0/0
+ip nat inside
+exit
+interface serial 0/0/0
+ip nat outside
+```
+
+then define the static route from the internal 192.168.0.0 network to the 30.0.0.1 network
+```
+config terminal
+ip nat inside source static 192.168.0.1 30.0.0.1
+```
+The screenshot below is what the nat translations should be
+![router1-nat-translations](https://user-images.githubusercontent.com/61421800/134943693-39b32411-4ce4-4b68-bf47-c61a35f0f42d.PNG)
+
+then run the following commands on router 1
+
+```
+ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0
+access-list 1 permit 192.168.0.0 0.0.0.255
+ip nat inside source list 1 pool test overload
+```
+at this point PAT should be working and the different PCs should be able to access the server at 20.0.0.2. On Router 1, it shows how the tcp ports are being used to track the connections
+
+![router1-nat-translations-done](https://user-images.githubusercontent.com/61421800/134944401-89c284d1-4842-4d68-81a2-e5fd8bbd2ea4.PNG)
+
+
+
+## troubleshooting
+lab5-1: none
+lab5-2: didn't set static route at first, also didn't do the `no shutdown`, so interfaces were not even up. 
+
