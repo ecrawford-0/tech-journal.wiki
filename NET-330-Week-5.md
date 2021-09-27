@@ -140,6 +140,11 @@ at this point PAT should be working and the different PCs should be able to acce
 ![router1-nat-translations-done](https://user-images.githubusercontent.com/61421800/134944401-89c284d1-4842-4d68-81a2-e5fd8bbd2ea4.PNG)
 
 
+## Lab 5-3
+
+
+
+
 
 ## troubleshooting
 lab5-1: none
