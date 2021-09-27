@@ -2,6 +2,7 @@
 
 
 ## Lab 5-1 NAT Configuration 
+![image](https://user-images.githubusercontent.com/61421800/134948567-44ddc76c-3328-48b1-a958-8e1e5f3d7e4f.png)
 
 
 
@@ -84,6 +85,9 @@ ip nat inside source static 10.0.0.2 50.0.0.1
 
 
 ### Lab 5-2 NAT configurations
+
+![image](https://user-images.githubusercontent.com/61421800/134948626-964b2e11-8435-46e2-87ad-35cb6d1d138a.png)
+
 To configure the router interface and set the routing up
 
 on router 1:
