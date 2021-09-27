@@ -73,4 +73,7 @@ ip nat inside source static 10.0.0.2 50.0.0.1
 
 
 
-commands for static NAT with example
+### lab 5-1 screenshots
+
+![lab5-1-R0-configure-router-interfaces-and-routing](https://user-images.githubusercontent.com/61421800/134933251-896ec3e8-14cb-4c40-ac9b-7e81dbc5bdad.PNG)
+![lab5-1-R1-configure-router-interfaces-and-routing](https://user-images.githubusercontent.com/61421800/134933252-a541004e-05e1-474d-9f76-e276c747bd6c.PNG)
