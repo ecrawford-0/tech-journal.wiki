@@ -143,10 +143,34 @@ at this point PAT should be working and the different PCs should be able to acce
 ## Lab 5-3
 
 
+set static route on CC border Router
+```
+ip route 0.0.0.0 0.0.0.0 219.93.144.1
+```
+
+defined inside and outside of NAT with commands
+```
+interface fastethernet 0/0
+ip nat inside
+exit
+interface fastethernet 0/1
+ip nat outside
+```
 
 
+```
+ip nat inside source static 192.168.100.1 219.93.144.1
+```
 
+
+```
+ip nat pool Champlain 219.93.144.100 219.93.144.100 netmask 255.255.255.0
+access-list 1 permit 192.168.3.0 0.255.255.255
+access-list 1 permit 192.168.4.0 0.255.255.255
+ip nat inside source list 1 pool Champlain overload
+```
 ## troubleshooting
 lab5-1: none
 lab5-2: didn't set static route at first, also didn't do the `no shutdown`, so interfaces were not even up. 
+
 
