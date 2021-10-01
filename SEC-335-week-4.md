@@ -11,7 +11,7 @@ Table of contents:
 
 ## Active Recon - Host discovery
 
-The first step of exploiting the machine is to first discover it. The passive recon phase has already concluded and the target found was the machine `cupcake.shire.local` located at the ip address `10.0.5.23`. Next an nmap scan was run with the `-A` and `-sV` flags used for version detection as well being a more verbose syn scan.
+The first step of exploiting the machine is to first discover it. The passive recon phase has already concluded and the target found was the machine `cupcake.shire.local` located at the ip address `10.0.5.23`. Next an nmap scan was run with the `-A` and `-sV` flags used for a version scan.
 ```
 sudo nmap -sV 10.0.5.23 -A
 ```
