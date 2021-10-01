@@ -55,5 +55,5 @@ rsmangler --file duane-new-passwords.txt -x 12 -m 9 --perms --double --reverse -
 
 ## Reflection
 
-Again it was very annoying when everyone was 
+Again it was very annoying when everyone was trying to brute force the ssh as there could only be so many ssh connections to the machine at once, and I had to wait until after lab 
 
