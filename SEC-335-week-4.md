@@ -2,9 +2,12 @@
 For this week there was only one activity to exploit the machine called cupcake and eventually gain root access. 
 
 Table of contents: 
-- Active Recon - Host discovery
-- nmaptocsv
-&emsp; ![nmap-a](https://user-images.githubusercontent.com/61421800/135505577-a7d9d858-e896-4816-bc07-11315c1b276f.PNG)
+- [Active Recon - Host discovery](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#active-recon---host-discovery)
+- [nmaptocsv](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#nmaptocsv)
+- [remote code execution](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#remote-code-execution)
+- [Building a password list and brute force account](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#building-a-password-list-and-brute-force-account)
+- [Privilege Escalation to Root](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#privilege-escalation-to-root)
+- [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#reflection)
 
 ## Active Recon - Host discovery
 
