@@ -17,3 +17,12 @@ This class is about Ethical Hacking and penetration testing. Topics covered incl
 - [nmap finding dns servers](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#nmap)
 - [Zone transfer](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#zone-transfer)
 - [Reflections](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-3#reflections)
+
+[Week 4](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4)
+- [Active Recon - Host discovery](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#active-recon---host-discovery)
+- [nmaptocsv](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#nmaptocsv)
+- [remote code execution](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#remote-code-execution)
+- [Building a password list and brute force account](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#building-a-password-list-and-brute-force-account)
+- [Privilege Escalation to Root](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#privilege-escalation-to-root)
+- [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#reflection)
+
