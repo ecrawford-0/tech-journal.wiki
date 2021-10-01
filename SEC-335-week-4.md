@@ -4,6 +4,7 @@ For this week there was only one activity to exploit the machine called cupcake 
 Table of contents: 
 - Active Recon - Host discovery
 - nmaptocsv
+&emsp; ![nmap-a](https://user-images.githubusercontent.com/61421800/135505577-a7d9d858-e896-4816-bc07-11315c1b276f.PNG)
 
 ## Active Recon - Host discovery
 
