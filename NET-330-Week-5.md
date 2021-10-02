@@ -120,11 +120,6 @@ interface serial 0/0/0
 ip nat outside
 ```
 
-then define the static route from the internal 192.168.0.0 network to the 30.0.0.1 network
-```
-config terminal
-ip nat inside source static 192.168.0.1 30.0.0.1
-```
 The screenshot below is what the nat translations should be
 ![router1-nat-translations](https://user-images.githubusercontent.com/61421800/134943693-39b32411-4ce4-4b68-bf47-c61a35f0f42d.PNG)
 
@@ -157,12 +152,6 @@ interface fastethernet 0/1
 ip nat outside
 ```
 
-
-```
-ip nat inside source static 192.168.100.1 219.93.144.1
-```
-
-
 ```
 ip nat pool Champlain 219.93.144.100 219.93.144.100 netmask 255.255.255.0
 access-list 1 permit 192.168.3.0 0.255.255.255
@@ -170,14 +159,14 @@ access-list 1 permit 192.168.4.0 0.255.255.255
 ip nat inside source list 1 pool Champlain overload
 ```
 
-
-
 setting up static nat so Pub Web SRV can be accessed via the ip address 219.93.144.2
 On CC Border Router run the command
 ```
 ip nat inside source static 192.168.7.3 219.93.144.3
 ```
+The BT webserver can then successfully ping the Pub Web SRV
 
+![BT-to-Pub-Web-Server](https://user-images.githubusercontent.com/61421800/135730877-25f7ebe2-c1fe-407d-8f63-9bffa61a982e.PNG)
 
 
 ## troubleshooting
