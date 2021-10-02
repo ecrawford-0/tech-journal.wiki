@@ -169,9 +169,22 @@ access-list 1 permit 192.168.3.0 0.255.255.255
 access-list 1 permit 192.168.4.0 0.255.255.255
 ip nat inside source list 1 pool Champlain overload
 ```
+
+
+
+setting up static nat so Pub Web SRV can be accessed via the ip address 219.93.144.2
+On CC Border Router run the command
+```
+ip nat inside source static 192.168.7.3 219.93.144.3
+```
+
+
+
 ## troubleshooting
 lab5-1: none
 lab5-2: didn't set static route at first, also didn't do the `no shutdown`, so interfaces were not even up. 
+
+
 
 Another oddity was that after setting up PAT the computers couldn't ping the Burlington Telecom Server, but then I pinged the Burlington Router then I was able to ping the Burlington Telecom Server and I didn't change anything. 
 
