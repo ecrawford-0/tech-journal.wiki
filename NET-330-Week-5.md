@@ -173,4 +173,6 @@ ip nat inside source list 1 pool Champlain overload
 lab5-1: none
 lab5-2: didn't set static route at first, also didn't do the `no shutdown`, so interfaces were not even up. 
 
+Another oddity was that after setting up PAT the computers couldn't ping the Burlington Telecom Server, but then I pinged the Burlington Router then I was able to ping the Burlington Telecom Server and I didn't change anything. 
 
+![packet-tracer-being-weird](https://user-images.githubusercontent.com/61421800/135729264-8f38835d-243d-4867-bf22-0f7e398bc23e.PNG)
