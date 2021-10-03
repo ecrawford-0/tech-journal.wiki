@@ -114,8 +114,28 @@ medusa -h 10.0.5.20 -u devin.paden -P devin-ssh-mangled-passwords.txt -M ssh
 
 ### joe ssh cracking
 
-
 ![joe-ssh-cat-rsmangler](https://user-images.githubusercontent.com/61421800/135738867-59467c21-5f99-4890-a70c-627e14b5728f.PNG)
+![joe-ssh-success](https://user-images.githubusercontent.com/61421800/135762126-8fb9548e-f852-41da-a5c1-4503bb9953a1.PNG)
+
+
+### devin ssh cracking 
+
+![devin-ssh-nano-and-rsmangler](https://user-images.githubusercontent.com/61421800/135761851-3efc33a4-8da3-4297-9be0-a95f2513bee4.PNG)
+![devin-ssh-success](https://user-images.githubusercontent.com/61421800/135761850-f6514e28-115a-4eb8-9319-8e562432b173.PNG)
+
+### duane ssh cracking 
+
+![duane-ssh](https://user-images.githubusercontent.com/61421800/135772897-5501a1d5-1911-46b5-91be-04b9645707a3.PNG)
+
+![duane-ssh-success](https://user-images.githubusercontent.com/61421800/135772810-67900bf7-f563-4180-82e2-042fbdb7286a.PNG)
+
+
+## Jim Hoag web password guessing
+
+![jim-passwords-info](https://user-images.githubusercontent.com/61421800/135772956-a8c57232-a32f-4432-8e51-9cf2d4241d68.PNG)
+
+![jim-success](https://user-images.githubusercontent.com/61421800/135772811-6d43e90b-a7f0-41f5-abb2-390e38153581.PNG)
+
 
 
 ## Reflection
