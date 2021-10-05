@@ -1,16 +1,32 @@
+## Introduction 
 
-## Generate list with cewl
+In this lab was focused on password guessing. The tools CEWL and rsmangler was used to generate a password list. Then the tool medusa was used to try brute force a web login and ssh. 
+
+
+## CEWL to generate a password list 
+
+CEWL is a tool which can generate a list of words from a given url. A list was generated for three users. The following command is the `cewl` commands used to pull text down from `10.0.5.21`. Notice the `-d 1` flag, this set the depth to 1 so that CEWL would only pull text from the specified page. 
 
 ```
 cewl -w joe-passwords-long.txt -d 1 -v http://10.0.5.21/bios/joe
+cewl -w devin-passwords-long.txt -d 1 -v http://10.0.5.21/bios/devin  
+cewl -w adam-passwords-long.txt -d 1 -v http://10.0.5.21/bios/adam
 ```
-Then grep for just words with capital letters and create a shorter file
+![tech-journal-cewl](https://user-images.githubusercontent.com/61421800/136079116-a8bfc383-1c99-4558-bef9-923bde1ea56a.PNG)
+
+
+Now that the words were taken the list filtered to that only words beginning with a capital letter. This was because all the passwords were taken from proper nouns. The following grep commands was used.
 ```
 cat joe-passwords-long.txt | grep -o '\<[A-Z][a-z]*\>' > joe-new-passwords.txt
+cat devin-passwords-long.txt | grep -o '\<[A-Z][a-z]*\>' > devin-new-passwords.txt   
+cat adam-passwords-long.txt | grep -o '\<[A-Z][a-z]*\>' > adam-passwords.txt
 ```
 
-The file still has too many passwords in it so then I manually removed words that I didn't think were going to be in the password.
-![joe-new-passwords](https://user-images.githubusercontent.com/61421800/135647506-f5762feb-fb6d-41f6-9e76-2bc78924e407.PNG)
+![tech-journal-grep](https://user-images.githubusercontent.com/61421800/136079350-405bced3-7fb2-4c09-968d-72f24ea89eab.PNG)
+
+
+The file still has too many words in it. As I ideally only wanted 4-5 words to begin with. So then I manually removed words that I didn't think were going to be in the password. There were several non-proper nouns which I removed first, then I had to use my own judgment to choose words which I thought could be password bases. 
+
 
 This was the final word list that I used 
 
@@ -39,13 +55,8 @@ medusa -h 10.0.5.20 -u joe.eastman -P joe-mangled-passwords.txt -M ssh
 ### getting into devin's account
 
 First grab the text off the page
-```
-cewl -w devin-passwords-long.txt -d 1 -v http://10.0.5.21/bios/devin  
-```
 
-```
-cat devin-passwords-long.txt | grep -o '\<[A-Z][a-z]*\>' > devin-new-passwords.txt   
-```
+
 
 ![nano-devin-new-passwords](https://user-images.githubusercontent.com/61421800/135736025-b00a1a57-387a-4d57-ba36-2f6c9e3e7f16.PNG)
 
@@ -76,8 +87,7 @@ The account was also used to login to the web interface as well
 
 Again the file was downloaded and then parsed
 ```
-cewl -w adam-passwords-long.txt -d 1 -v http://10.0.5.21/bios/adam
-cat adam-passwords-long.txt | grep -o '\<[A-Z][a-z]*\>' > adam-passwords.txt
+
 ```
 The adam password list was trimmed further manually to remove several words and the final file looked like the following
 
