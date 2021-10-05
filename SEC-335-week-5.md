@@ -5,7 +5,7 @@ In this lab was focused on password guessing. The tools CEWL and rsmangler was u
 
 ## CEWL to generate a password list 
 
-CEWL is a tool which can generate a list of words from a given url. A list was generated for three users. The following command is the `cewl` commands used to pull text down from `10.0.5.21`. Notice the `-d 1` flag, this set the depth to 1 so that CEWL would only pull text from the specified page. 
+CEWL is a tool which can generate a list of words from a given url. A list was generated for three users. The following command is the `cewl` commands used to pull text down from `10.0.5.21`. Notice the `-d 1` flag, this set the depth to 1 so that CEWL would only pull text from the specified page. The `-w` flag specifies the file in which the text will be outputted to. Finally the `-v` flag makes the output more verbose when running the command and is helpful for troubleshooting.
 
 ```
 cewl -w joe-passwords-long.txt -d 1 -v http://10.0.5.21/bios/joe
@@ -28,15 +28,31 @@ cat adam-passwords-long.txt | grep -o '\<[A-Z][a-z]*\>' > adam-passwords.txt
 The file still has too many words in it. As I ideally only wanted 4-5 words to begin with. So then I manually removed words that I didn't think were going to be in the password. There were several non-proper nouns which I removed first, then I had to use my own judgment to choose words which I thought could be password bases. 
 
 
-This was the final word list that I used 
+![techjournal-new-passwords](https://user-images.githubusercontent.com/61421800/136115925-e4ff24a1-dd3e-4c48-b8f5-1e3957f14b4f.PNG)
 
-![joe-new-passwords-cut](https://user-images.githubusercontent.com/61421800/135653648-2c6abe5b-2bbb-426c-b998-860abd0ca104.PNG)
+In the case for the `devin` account two files were created that included password lists. 
 
+![devin-possible-passwords](https://user-images.githubusercontent.com/61421800/135736274-e0f853b2-d661-4cba-accd-40571d918de2.PNG)
+
+## Rsmangler 
+
+Rsmangler is a tool which can take a given string and mangles it up. For the purpose of password cracking mangling up passwords can add some simple complexity such as adding numbers and characters. Or even use leet speak to words. One important thing to note about `rsmangler` is that by default all options are enabled, and adding a flag disables the option. In the following rsmangler commands passwords were generated which were between 9 and 12 characters long. The `-x` flag specifies the maximum length of a password. While the `-m` flag specifies the minimum password length. Next I disabled generating all the possible permutations with the `--perms`, Next I disabled the option for doubling each word with `--double`. I also disabled reverse words from being generated with `--reverse`. Finally I disable the option for swapping the case of the word with `--swap`. 
 
 Then mangle the passwords up with rsmangler
 ```
 rsmangler --file joe-new-passwords.txt -x 12 -m 9 --perms --double --reverse --swap > joe-mangled-passwords.txt
+
+rsmangler --file adam-passwords.txt -x 12 -m 9 --perms --double --reverse --swap > adam-mangled-passwords.txt 
+
+rsmangler --file devin-new-passwords1.txt -x 12 -m 9 --perms --double --reverse --swap > devin-mangled-passwords1.txt  
+
+rsmangler --file devin-new-passwords2.txt -x 12 -m 9 --perms --double --reverse --swap > devin-mangled-passwords2.txt  
 ```
+Again since the devin file was split into two both files were mangled with `rsmangler`.
+
+
+
+## Brute Password Guessing with Medusa 
 Then I ran medusa to try crack the password with the command 
 ```
 medusa -h 10.0.5.20 -u jeastman -P joe-mangled-passwords.txt -M http
@@ -52,6 +68,8 @@ medusa -h 10.0.5.20 -u joe.eastman -P joe-mangled-passwords.txt -M ssh
 ```
 
 
+## Brute forcing web interface vs ssh
+
 ### getting into devin's account
 
 First grab the text off the page
@@ -63,17 +81,14 @@ First grab the text off the page
 
 The file had too many possible passwords so then it was broken into two files
 
-![devin-possible-passwords](https://user-images.githubusercontent.com/61421800/135736274-e0f853b2-d661-4cba-accd-40571d918de2.PNG)
 
 Then the files were both mangled 
 ```
-rsmangler --file devin-new-passwords.txt -x 12 -m 9 --perms --double --reverse --swap > devin-mangled-passwords.txt  
 ```
 
 ![devin-passwords-rsmangler](https://user-images.githubusercontent.com/61421800/135736180-a8e86df1-b8ad-4f03-9cfa-d181b09afc53.PNG)
 ```
-medusa -h 10.0.5.20 -u dpaden -P devin-mangled-passwords1.txt -M http    
-medusa -h 10.0.5.20 -u dpaden -P devin-mangled-passwords2.txt -M http    
+
 ```
 Finally medusa was used to try get into devin's account. The first passwords didn't work, but the second batch did find the password
 
@@ -95,7 +110,6 @@ The adam password list was trimmed further manually to remove several words and 
 
 Next the passwords were mangled and 
 ```
-rsmangler --file adam-passwords.txt -x 12 -m 9 --perms --double --reverse --swap > adam-mangled-passwords.txt 
 medusa -h 10.0.5.20 -u agoldstien -P adam-mangled-passwords.txt -M http 
 ```
 
