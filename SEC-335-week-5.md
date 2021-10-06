@@ -2,6 +2,13 @@
 
 In this lab was focused on password guessing. The tools CEWL and rsmangler was used to generate a password list. Then the tool medusa was used to try brute force a web login and ssh. 
 
+- [using CEWL to generate a password list]()
+- [Rsmangler]() 
+- [Brute Password Guessing with Medusa]()
+- [Brute forcing web interface vs ssh]()
+- [Guessing password for Jim Hoag web interface]()
+- [Reflection]()
+
 
 ## CEWL to generate a password list 
 
@@ -36,131 +43,111 @@ In the case for the `devin` account two files were created that included passwor
 
 ## Rsmangler 
 
-Rsmangler is a tool which can take a given string and mangles it up. For the purpose of password cracking mangling up passwords can add some simple complexity such as adding numbers and characters. Or even use leet speak to words. One important thing to note about `rsmangler` is that by default all options are enabled, and adding a flag disables the option. In the following rsmangler commands passwords were generated which were between 9 and 12 characters long. The `-x` flag specifies the maximum length of a password. While the `-m` flag specifies the minimum password length. Next I disabled generating all the possible permutations with the `--perms`, Next I disabled the option for doubling each word with `--double`. I also disabled reverse words from being generated with `--reverse`. Finally I disable the option for swapping the case of the word with `--swap`. 
-
-Then mangle the passwords up with rsmangler
+Rsmangler is a tool which can take a given string and mangles it up. For the purpose of password cracking mangling up passwords can add some simple complexity such as adding numbers and characters. Or even use leet speak to words. One important thing to note about `rsmangler` is that by default all options are enabled, and adding a flag disables the option. The following is the general syntax for `rsmangler` commands
+ 
 ```
-rsmangler --file joe-new-passwords.txt -x 12 -m 9 --perms --double --reverse --swap > joe-mangled-passwords.txt
+rsmangler --file [the file to mangle] -[all the options to disable] > [the output file with all the mangled passwords]
+```
 
-rsmangler --file adam-passwords.txt -x 12 -m 9 --perms --double --reverse --swap > adam-mangled-passwords.txt 
 
-rsmangler --file devin-new-passwords1.txt -x 12 -m 9 --perms --double --reverse --swap > devin-mangled-passwords1.txt  
+In the following rsmangler commands passwords were generated which were between 9 and 12 characters long. The `-x` flag specifies the maximum length of a password. While the `-m` flag specifies the minimum password length. Next I disabled generating all the possible permutations with the `--perms`, Next I disabled the option for doubling each word with `--double`. I also disabled reverse words from being generated with `--reverse`. Finally I disable the option for swapping the case of the word with `--swap`. 
+
+```
+rsmangler --file joe-new-passwords.txt -x 12 -m 9 --perms --double --reverse --swap > joe-mangled-passwords.txt;
+
+rsmangler --file adam-passwords.txt -x 12 -m 9 --perms --double --reverse --swap > adam-mangled-passwords.txt; 
+
+rsmangler --file devin-new-passwords1.txt -x 12 -m 9 --perms --double --reverse --swap > devin-mangled-passwords1.txt; 
 
 rsmangler --file devin-new-passwords2.txt -x 12 -m 9 --perms --double --reverse --swap > devin-mangled-passwords2.txt  
 ```
 Again since the devin file was split into two both files were mangled with `rsmangler`.
 
+![tech-journal-rsmangler](https://user-images.githubusercontent.com/61421800/136235959-38043ca0-5fa0-4ee6-97c8-cb36ce5dab77.PNG)
 
 
 ## Brute Password Guessing with Medusa 
-Then I ran medusa to try crack the password with the command 
+
+Now the complete password lists have been created for all the accounts. For the password guessing, the tool `medusa` was used for brute forcing. 
+The syntax for medusa commands is the following. 
+
+```
+medusa -h [target] -u [username] -P [password list] -M [module to execute]
+```
+
+For the module to execute, medusa has several built in modules which can brute force different services such as `http`, `ssh`, `mysql`and more. For this lab only the `http` and `ssh` modules were used. The following commands show medusa brute forcing the target `10.0.5.20` with the users `jeastman`, `dpaden` and `agoldstien` 
+ 
 ```
 medusa -h 10.0.5.20 -u jeastman -P joe-mangled-passwords.txt -M http
+medusa -h 10.0.5.20 -u agoldstien -P adam-mangled-passwords.txt -M http 
+medusa -h 10.0.5.20 -u dpaden -P devin-mangled-passwords2.txt -M http 
 ```
 
 ![joe-password-correct](https://user-images.githubusercontent.com/61421800/135651892-776f5ceb-83f5-448c-8bcc-05994d31001a.PNG)
-
-Medusa found the password for jeastman, and I was able to successfully log into 10.0.5.20 with jeastman.
-
-Then I tried cracking  joe eastman's ssh with the following commands
-```
-medusa -h 10.0.5.20 -u joe.eastman -P joe-mangled-passwords.txt -M ssh 
-```
-
-
-## Brute forcing web interface vs ssh
-
-### getting into devin's account
-
-First grab the text off the page
-
-
-
-![nano-devin-new-passwords](https://user-images.githubusercontent.com/61421800/135736025-b00a1a57-387a-4d57-ba36-2f6c9e3e7f16.PNG)
-
-
-The file had too many possible passwords so then it was broken into two files
-
-
-Then the files were both mangled 
-```
-```
-
-![devin-passwords-rsmangler](https://user-images.githubusercontent.com/61421800/135736180-a8e86df1-b8ad-4f03-9cfa-d181b09afc53.PNG)
-```
-
-```
-Finally medusa was used to try get into devin's account. The first passwords didn't work, but the second batch did find the password
-
+![adam-success-http](https://user-images.githubusercontent.com/61421800/135735107-14d29505-fd18-4864-bc30-058528aee740.PNG)
 ![devin-password-success](https://user-images.githubusercontent.com/61421800/135736221-2e46038e-513d-4ebb-b574-c82748440b95.PNG)
 
-The account was also used to login to the web interface as well
- 
+
+With these credentials found I could now login to each of these accounts on `10.0.5.20`
+
+
+![jeastman-web](https://user-images.githubusercontent.com/61421800/136240728-e301a2f4-b706-4dda-84bf-aa272e38a821.PNG)
+![2b](https://user-images.githubusercontent.com/61421800/136240706-5514e5d5-399a-4d3f-819c-c10b843d5204.PNG)
 ![devin-correct](https://user-images.githubusercontent.com/61421800/135736288-3a4e6d80-af2b-4190-9b41-433b528a6501.PNG)
 
-### getting into adam's account 
+ 
+## Brute forcing web interface vs ssh
 
-Again the file was downloaded and then parsed
+In the previous section it detailed password guessing for the accounts via http. These accounts also have ssh credentials but the process was slightly different. First was that the usernames were slightly different and followed the pattern of `firstname.lastname`. Also the passwords for ssh were different than the web interface. So new password lists were created for the accounts. On top of that guessing ssh passwords take much more time due to ssh tearing down sessions after 3 failed attempts. So most of the guessing took much longer. 
+
+
+New base word lists were created for the accounts `joe.eastman`,  `devin.paden`, and `duane.dunston`
+
+![ssh-cat](https://user-images.githubusercontent.com/61421800/136242839-6bbd827e-033c-43a4-93ee-7ae6eb2b75b5.PNG)
+
+Next these word lists were mangled with `rsmangler` 
+
+```
+rsmangler --file joe-ssh-passwords.txt -x 12 -m 9 --perms --double --reverse --swap > joe-ssh-mangled-passwords.txt;
+
+rsmangler --file devin-ssh-passwords.txt -x 12 -m 9 --perms --double --reverse --swap > devin-ssh-mangled-passwords.txt;
+
+rsmangler --file duane-new-passwords.txt -x 12 -m 9 --perms --double --reverse --swap > duane-ssh-mangled-passwords.txt
 ```
 
-```
-The adam password list was trimmed further manually to remove several words and the final file looked like the following
-
-![adam-nano](https://user-images.githubusercontent.com/61421800/135735392-13308912-5f70-4ea2-b5d3-a2617c99dd86.PNG)
-
-Next the passwords were mangled and 
-```
-medusa -h 10.0.5.20 -u agoldstien -P adam-mangled-passwords.txt -M http 
-```
-
-![adam-success-http](https://user-images.githubusercontent.com/61421800/135735107-14d29505-fd18-4864-bc30-058528aee740.PNG)
+![rsmangler-ssh-all](https://user-images.githubusercontent.com/61421800/136244000-b67b87fd-9d6e-4885-8bf7-95d40d09bfc6.PNG)
 
 
-## Cracking SSH
-
-### Devin ssh cracking
-
-![devin-ssh-nano](https://user-images.githubusercontent.com/61421800/135737871-86f9fc96-7a69-4c72-8b20-1a37b2aaefbf.PNG)
-
-the passwords were then mangled
-```
-rsmangler --file devin-ssh-passwords.txt -x 12 -m 9 --perms --double --reverse --swap > devin-ssh-mangled-passwords.txt
-```
-
-then medusa was used to try crack the ssh password
+Finally medusa was ran to try guess the passwords. The only difference in syntax was the `ssh` module was specified instead of the `http` module. 
 ```
 medusa -h 10.0.5.20 -u devin.paden -P devin-ssh-mangled-passwords.txt -M ssh   
 ```
-![devin-ssh-nano-and-rsmangler](https://user-images.githubusercontent.com/61421800/135738265-75af12b9-d3e7-40eb-b7a7-089d72f7a053.PNG)
 ![devin-ssh-success](https://user-images.githubusercontent.com/61421800/135738422-8e0c6b93-d8c9-4b56-94c2-8e87877a2b59.PNG)
 
-
-
-### joe ssh cracking
-
-![joe-ssh-cat-rsmangler](https://user-images.githubusercontent.com/61421800/135738867-59467c21-5f99-4890-a70c-627e14b5728f.PNG)
+```
+medusa -h 10.0.5.20 -u joe.eastman -P joe-ssh-mangled-passwords.txt -M ssh   
+```
 ![joe-ssh-success](https://user-images.githubusercontent.com/61421800/135762126-8fb9548e-f852-41da-a5c1-4503bb9953a1.PNG)
 
-
-### devin ssh cracking 
-
-![devin-ssh-nano-and-rsmangler](https://user-images.githubusercontent.com/61421800/135761851-3efc33a4-8da3-4297-9be0-a95f2513bee4.PNG)
-![devin-ssh-success](https://user-images.githubusercontent.com/61421800/135761850-f6514e28-115a-4eb8-9319-8e562432b173.PNG)
-
-### duane ssh cracking 
-
-![duane-ssh](https://user-images.githubusercontent.com/61421800/135772897-5501a1d5-1911-46b5-91be-04b9645707a3.PNG)
-
+```
+medusa -h 10.0.5.20 -u duane.dunston -P joe-ssh-mangled-passwords.txt -M ssh   
+```
 ![duane-ssh-success](https://user-images.githubusercontent.com/61421800/135772810-67900bf7-f563-4180-82e2-042fbdb7286a.PNG)
 
+All the accounts can then be logged into as well.
 
-## Jim Hoag web password guessing
+![ssh-logins](https://user-images.githubusercontent.com/61421800/136245037-6d21d934-26de-4525-80bf-d4a09c0f1dea.PNG)
+
+
+
+## Guessing password for Jim Hoag web interface 
+Next there was one other account for `jhoag`. This account did not have a Bio on 10.0.5.21 like the other accounts to use the words to try guess the password. Although there was a Bio on the college webpage, so I wrote down some words which could possibly be used for a password base. I was originally going to use some kind of python scraper on his Linkedin account, but Linkedin had a policy against using any web scraper on profiles so I decided to not do that. Below is the final word list used, as well as the `rsmangler` command. 
 
 ![jim-passwords-info](https://user-images.githubusercontent.com/61421800/135772956-a8c57232-a32f-4432-8e51-9cf2d4241d68.PNG)
 
+After I used medusa to try guess the password, and it was successful in finding the password.
+
 ![jim-success](https://user-images.githubusercontent.com/61421800/135772811-6d43e90b-a7f0-41f5-abb2-390e38153581.PNG)
-
-
 
 ## Reflection
 
