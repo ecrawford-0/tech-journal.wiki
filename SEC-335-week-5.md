@@ -2,12 +2,12 @@
 
 In this lab was focused on password guessing. The tools CEWL and rsmangler was used to generate a password list. Then the tool medusa was used to try brute force a web login and ssh. 
 
-- [using CEWL to generate a password list]()
-- [Rsmangler]() 
-- [Brute Password Guessing with Medusa]()
-- [Brute forcing web interface vs ssh]()
-- [Guessing password for Jim Hoag web interface]()
-- [Reflection]()
+- [using CEWL to generate a password list](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#cewl-to-generate-a-password-list)
+- [Rsmangler](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#rsmangler) 
+- [Brute Password Guessing with Medusa](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#brute-password-guessing-with-medusa)
+- [Brute forcing web interface vs ssh](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#brute-forcing-web-interface-vs-ssh)
+- [Guessing password for Jim Hoag web interface](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#guessing-password-for-jim-hoag-web-interface)
+- [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#reflection)
 
 
 ## CEWL to generate a password list 
