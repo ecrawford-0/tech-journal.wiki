@@ -26,3 +26,10 @@ This class is about Ethical Hacking and penetration testing. Topics covered incl
 - [Privilege Escalation to Root](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#privilege-escalation-to-root)
 - [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-4#reflection)
 
+[Week 5](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5)
+- [using CEWL to generate a password list](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#cewl-to-generate-a-password-list)
+- [Rsmangler](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#rsmangler) 
+- [Brute Password Guessing with Medusa](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#brute-password-guessing-with-medusa)
+- [Brute forcing web interface vs ssh](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#brute-forcing-web-interface-vs-ssh)
+- [Guessing password for Jim Hoag web interface](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#guessing-password-for-jim-hoag-web-interface)
+- [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#reflection)
