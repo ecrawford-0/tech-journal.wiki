@@ -151,5 +151,4 @@ After I used medusa to try guess the password, and it was successful in finding 
 
 ## Reflection
 
-Again it was very annoying when everyone was trying to brute force the ssh as there could only be so many ssh connections to the machine at once, and I had to wait until after lab 
-
+This lab made me realize how easily it was to guess a password and made me think about my own passwords. Luckily for most of my passwords I use a password manager for generating more complex passwords. Although I probably still have a fair amount of weaker passwords since I have so many accounts to different things. So I'll have something to do when I have more free time. Luckily I didn't see any of my weaker passwords in the rockyou.txt file, but I think they should be changed regardless. I think that using my password manager to generate better passwords for everything it could definitely improve my password tradecraft. Hopefully I can use this new password knowledge to better convince other people to also improve their password trade as well. 
