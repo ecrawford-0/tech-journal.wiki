@@ -130,7 +130,7 @@ medusa -h 10.0.5.20 -u joe.eastman -P joe-ssh-mangled-passwords.txt -M ssh
 ![joe-ssh-success](https://user-images.githubusercontent.com/61421800/135762126-8fb9548e-f852-41da-a5c1-4503bb9953a1.PNG)
 
 ```
-medusa -h 10.0.5.20 -u duane.dunston -P joe-ssh-mangled-passwords.txt -M ssh   
+medusa -h 10.0.5.20 -u duane.dunston -P duane-ssh-mangled-passwords.txt -M ssh   
 ```
 ![duane-ssh-success](https://user-images.githubusercontent.com/61421800/135772810-67900bf7-f563-4180-82e2-042fbdb7286a.PNG)
 
