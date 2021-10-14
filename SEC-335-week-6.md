@@ -1,6 +1,6 @@
 ## Introduction
 
-For this lab passwords were cracked. 
+For this lab passwords were cracked by utilizing the /etc/shadow and /etc/passwd and cracking the hashes using several tools such as John the Ripper, hashcat, and even some simple python. 
 
 - [How to Grab Password Hashes]()
 - [The Shadow File]()
@@ -23,11 +23,12 @@ medusa -h 10.0.5.20 -u jim.hoag -P jim-ssh-mangled-passwords.txt -M ssh
 
 ## How to Grab Password Hashes
 
-The password hashes are stored in the file `/etc/shadow` 
+The password hashes are stored in the file `/etc/shadow`. After getting root access to a system it is very easy to read these files. 
+
 ![1](https://user-images.githubusercontent.com/61421800/136575032-2bf0e987-73ef-4ddf-a196-286a820b3d1d.PNG)
 
 ## The Shadow File
-
+The shadow file 
 
 ## Unshadow
 
@@ -71,5 +72,7 @@ hashcat -m 1800 -a 0 -o cracked.txt 3usershadow.txt /usr/share/wordlists/rockyou
 ```
 Then the following output is displayed. After hashcat is finished it will store all  the cracked hashes in the file called `cracked.txt` As shown it found the password hashes for `liverpool1` and `billybob`
 ![6](https://user-images.githubusercontent.com/61421800/136591275-8c3b17de-eac3-45af-aa1c-5d0e28135ead.PNG)
+
+## Reflection 
 
 
