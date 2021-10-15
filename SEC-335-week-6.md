@@ -27,25 +27,36 @@ The password hashes are stored in the file `/etc/shadow`. After getting root acc
 
 ![1](https://user-images.githubusercontent.com/61421800/136575032-2bf0e987-73ef-4ddf-a196-286a820b3d1d.PNG)
 
+Although it is also possible to only grab hashes for accounts with passwords to do so run the following command
+```
+
+```
+
 ## The Shadow File
-The shadow file 
+The shadow file is a very important file. Most noticeably it holds information on the username, hash algorithm, salt, and hash.  
+
+### The hash algorithm 
+
+
 
 ## Unshadow
-
+The command unshadow is used to combine the contents of `/etc/passwd` and `/etc/shadow`. This is useful as the tool John the Ripper can take files which are the output of the unshadow command. The follow unshadow command was used below.
 ```
 unshadow 3userpasswd.txt 3usershadow.txt > unshadowed.txt
 ```
 ![unshadow command](https://user-images.githubusercontent.com/61421800/136579781-273e43f2-bcd4-4757-bc18-299c468c0f04.PNG)
 
 ## John the Ripper Password Cracking
-
+John the Ripper is a tool that can crack passwords. Given a text file which includes the contents of `/etc/passwd` and `/etc/shadow` it will try go through and try crack the passwords based on the hash. In the following command the `unshadowed.txt` file is provided which contains the accounts which are going to be cracked. The parameter `-wordlist` is used to specify using a particular word list. 
+ 
 ```
 john unshadowed.txt -wordlist:/usr/share/seclists/Passwords/Common-Credentials/10-million-password-list-top-1000000.txt 
 ```
+In the following screenshot the password for donna was found.
 
 ![donna-password-found](https://user-images.githubusercontent.com/61421800/136588549-c0ab0f10-5812-420e-90c2-cc25f9d30699.PNG)
 
-After john the ripper cracks a password
+After John the Ripper successfully cracked all the passwords they can be viewed with the following command. This is important because once john the ripper cracks a password it won't try to re-crack a password. 
 ```
 john unshadowed.txt --show   
 ```
@@ -54,7 +65,22 @@ john unshadowed.txt --show
 
 
 
-## using python 
+
+## Hashcat Password Cracking
+
+Hashcat is another tool for cracking hashes. It is much faster compared to john the ripper as even running through the entire `rockyou.txt` file it only took 4 minutes in total. 
+
+the following hash cat command was used 
+```
+hashcat -m 1800 -a 0 -o cracked.txt 3usershadow.txt /usr/share/wordlists/rockyou.txt 
+```
+Then the following output is displayed. After hashcat is finished it will store all  the cracked hashes in the file called `cracked.txt` As shown it found the password hashes for `liverpool1` and `billybob`
+![6](https://user-images.githubusercontent.com/61421800/136591275-8c3b17de-eac3-45af-aa1c-5d0e28135ead.PNG)
+
+## Using python 
+
+A simple python script can also be used to check the hash of a given plaintext password and salt.  
+
 ```
 cat unshadowed.txt | grep frank  
 python -c 'import crypt; print crypt.crypt("liverpool1","$6$xQjSkN3O")'    
@@ -62,17 +88,7 @@ python -c 'import crypt; print crypt.crypt("liverpool1","$6$xQjSkN3O")'
 ![5](https://user-images.githubusercontent.com/61421800/136589481-07e7d042-8fe4-453b-858e-94cdc75e28b3.PNG)
 
 
-## Hashcat Password Cracking
-
-Hashcat is another tool for cracking hashes. It is much faster compared to john the ripper as even running through the entire rockyou.txt file it only took 4 minutes in total. 
-
-the following hash cat was used 
-```
-hashcat -m 1800 -a 0 -o cracked.txt 3usershadow.txt /usr/share/wordlists/rockyou.txt 
-```
-Then the following output is displayed. After hashcat is finished it will store all  the cracked hashes in the file called `cracked.txt` As shown it found the password hashes for `liverpool1` and `billybob`
-![6](https://user-images.githubusercontent.com/61421800/136591275-8c3b17de-eac3-45af-aa1c-5d0e28135ead.PNG)
 
 ## Reflection 
 
-
+For this lab it went surprisingly easier than previous labs. Although this could have been due to fact that for this lab it didn't require everyone to try brute force a single target at the same time. One thing that slightly tripped me up was when I ran John the Ripper I didn't realize that once it cracked a password it would save the cracked passwords in a separate file. And it would not show the cracked passwords again when running the command again. Although once I realized what was going on It made more sense.
