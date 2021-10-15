@@ -2,11 +2,11 @@
 
 For this lab passwords were cracked by utilizing the /etc/shadow and /etc/passwd and cracking the hashes using several tools such as John the Ripper, hashcat, and even some simple python. 
 
-- [How to Grab Password Hashes]()
-- [The Shadow File]()
-- [Unshadow]()
-- [John the Ripper Password Cracking]()
-- [Hashcat Password Cracking]()
+- [How to Grab Password Hashes](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6#how-to-grab-password-hashes)
+- [The Shadow File](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6#the-shadow-file)
+- [Unshadow](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6#unshadow)
+- [John the Ripper Password Cracking](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6#john-the-ripper-password-cracking)
+- [Hashcat Password Cracking](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6#hashcat-password-cracking)
 
 ## Pre lab work
 
@@ -29,15 +29,39 @@ The password hashes are stored in the file `/etc/shadow`. After getting root acc
 
 Although it is also possible to only grab hashes for accounts with passwords to do so run the following command
 ```
-
+sudo cat /etc/shadow | grep '\$'
 ```
 
+On the kali machine this found that only the user `champuser` had a password set 
+
+![grep](https://user-images.githubusercontent.com/61421800/137513722-88176382-d3b6-48b2-8391-3930c1d9be58.PNG)
+
+
 ## The Shadow File
-The shadow file is a very important file. Most noticeably it holds information on the username, hash algorithm, salt, and hash.  
-
-### The hash algorithm 
+The shadow file is a very important file. Most noticeably it holds information on a particular user and their password. Some of the specific information includes the username, hash algorithm, salt, and hash.  
 
 
+The screenshot below show the the information for the user `donna`. 
+- The first field is the username which is `donna`. 
+- The second field is the hashing algorithm used in this case it is `$6$` 
+- The next field is the hashed password, in this case it is  `dcWhK1FA$4WGnp15wmCJIE4Qn9dl/jbCviuZlUj0N/ILoIXkq4QpoaGaIwxetSEHqXq47yfyfrC6Pr0Zn9Ak.iBZ795fga0`
+
+![tech-journal](https://user-images.githubusercontent.com/61421800/137512456-b16688bd-d8bc-49d3-89eb-5ddd71ab7feb.PNG)
+
+
+
+### The hash algorithms 
+
+The hash algorithm is used to take the plaintext password then using the salt and some math it will generate the encrypted password. There are several different hashing algorithms used. The following hashes are as follows
+
+- $1$ - md5
+- $2a$ - blowfish
+- $2y$ - eksblowfish
+- $5$ - sha-256
+- $6$ - sha-512 
+[Information source](https://linuxize.com/post/etc-shadow-file/)
+
+Each of the different hash algorithms are different md5 is considered a weak hash algorithm since it is older and the encrypted passwords generated are much shorter than using other algorithms 
 
 ## Unshadow
 The command unshadow is used to combine the contents of `/etc/passwd` and `/etc/shadow`. This is useful as the tool John the Ripper can take files which are the output of the unshadow command. The follow unshadow command was used below.
