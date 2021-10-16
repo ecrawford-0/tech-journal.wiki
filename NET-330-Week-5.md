@@ -1,96 +1,107 @@
 ## Introduction
 
+In this week's lab the focus was on setting up NAT (Network Address Translation). In Lab 5-1 Static NAT was set up. In Lab 5-2 PAT (Port Address Translation) was setup. Then in Lab 5-3 both static NAT and PAT were set up. 
 
-## Lab 5-1 NAT Configuration 
+- [Lab 5-1 Static NAT]()
+- [Lab 5-2 PAT]()
+- [Lab 5-3 ]()
+
+
+## Lab 5-1 Static NAT
+Below is a screenshot of the format of the network.  
 ![image](https://user-images.githubusercontent.com/61421800/134948567-44ddc76c-3328-48b1-a958-8e1e5f3d7e4f.png)
 
 
+First the ip/subnet mask needs to be set for the different interfaces below is the syntax used. Notice `no shutdown` this is an important step. 
+```
+interface [the interface name and number]
+ip address [ip address] [subnet]
+no shutdown
+```
 
+Below are the commands used for configuring R1 was configured. 
 
-
-Setting NAT interfaces
-
-On R1
 ```
 interface fastethernet 0/0
 ip address 10.0.0.1 255.0.0.0
 no shutdown
-```
 
 
-```
 interface serial 0/0/0
 ip address 20.0.0.2 255.0.0.0
 no shutdown
 ```
 
-
-On R0
+Next the commands below Then On R0 the FastEthernet interface was set, the clockrate and bandwidth as well.
 ```
 interface fastethernet 0/0
 ip address 30.0.0.1 255.0.0.0
 no shutdown
-```
 
-```
 interface serial 0/0/0
 ip address 20.0.0.1 255.0.0.0
 clock rate 64000
 bandwidth 64
 no shutdown
-
 ```
 
+### Configure routing
 
-### routing 
+Next for both the routers the routes were set so the 30.0.0.0 devices can access the server. This is what the syntax for the command
+```
+ip route [the destination address or mapped address] [subnet mask] [route to get to the destination address] 
+```
 
-R1
+Below is the command used for configuring routing for R1.
 ```
 ip route 30.0.0.0 255.0.0.0 20.0.0.1
 ```
 
-R0
+Below is the command used for configuring routing for R0.
 ```
 ip route 50.0.0.0 255.0.0.0 20.0.0.2
 ```
 
 ### Configure Static NAT on Router 1 
 
+Next an "inside" and "outside" is defined on the NAT interface which is R1 for this lab. Below is the syntax for defining the inside and outside of a NAT
+```
+interface [the interface] [the interface number]
+ip nat [either inside/outside]
+```
+
+Below are the commands used on R1.
 ```
 interface fastEthernet 0/0
 ip nat inside
-```
-```
+
 interface serial 0/0/0
 ip nat outside
 ```
 
-finally a static rule is set with the following command on R1
+Next to create the static rule use the following syntax
+```
+ip nat inside source static [the destination address] [the masqueraded ip address for the destination address]
+```
+
+Below is the command used on R1
 ```
 ip nat inside source static 10.0.0.2 50.0.0.1
 ```
 
 ![lab5-static-NAT](https://user-images.githubusercontent.com/61421800/134932509-02c35405-b494-48e8-bf71-b4a05d53d3e9.PNG)
+## 
 
 
+### Lab 5-2 NAT PAT
 
-### lab 5-1 screenshots
-
-![lab5-1-R0-configure-router-interfaces-and-routing](https://user-images.githubusercontent.com/61421800/134933251-896ec3e8-14cb-4c40-ac9b-7e81dbc5bdad.PNG)
-![lab5-1-R1-configure-router-interfaces-and-routing](https://user-images.githubusercontent.com/61421800/134933252-a541004e-05e1-474d-9f76-e276c747bd6c.PNG)
-
-
-
-
-
-
-### Lab 5-2 NAT configurations
+Below is a screenshot of the network layout
 
 ![image](https://user-images.githubusercontent.com/61421800/134948626-964b2e11-8435-46e2-87ad-35cb6d1d138a.png)
 
-To configure the router interface and set the routing up
-
-on router 1:
+First the interfaces for router1 were set. The routing was also setup in the following command
+ 
+R1
 ```
 interface fastethernet0/0
 ip address 192.168.0.1 255.255.255.0
@@ -105,13 +116,16 @@ exit
 ip route 0.0.0.0 0.0.0.0 30.0.0.2
 ```
 
-Then configure the interfaces on router 2
+Then the interface for router 2 was set using the following command
+
 ```
 interface FastEthernet 0/1 
 ip address 30.0.0.2 255.0.0.0
 no shutdown
 ```
-on router 1 define the "inside" and "outside"
+
+Next on router 1 define the "inside" and "outside" of the PAT was defined. 
+
 ```
 interface fastethernet 0/0
 ip nat inside
@@ -120,30 +134,34 @@ interface serial 0/0/0
 ip nat outside
 ```
 
-The screenshot below is what the nat translations should be
+The screenshot below is what the nat translations should be after configurations
+
 ![router1-nat-translations](https://user-images.githubusercontent.com/61421800/134943693-39b32411-4ce4-4b68-bf47-c61a35f0f42d.PNG)
 
-then run the following commands on router 1
+Then on R1 an address pool was created. In the following commands the pool was called `test` and the range was set to a single ip of `30.0.0.120`. The access list defines what internal IPs can use the public IP pool. Notice that subnet is written in "reverse" as well. Finally the last command the access-list 1 is translated to the PAT IP from the ip pool of test. The overload allows for up to 64,000 clients to use the ip address.  
 
 ```
 ip nat pool test 30.0.0.120 30.0.0.120 netmask 255.0.0.0
 access-list 1 permit 192.168.0.0 0.0.0.255
 ip nat inside source list 1 pool test overload
 ```
-at this point PAT should be working and the different PCs should be able to access the server at 20.0.0.2. On Router 1, it shows how the tcp ports are being used to track the connections
+At this point PAT should be working and the different PCs should be able to access the server at 20.0.0.2. On Router 1, it shows how the tcp ports are being used to track the connections.
 
 ![router1-nat-translations-done](https://user-images.githubusercontent.com/61421800/134944401-89c284d1-4842-4d68-81a2-e5fd8bbd2ea4.PNG)
 
 
 ## Lab 5-3
 
+Below is the network layout.
 
-set static route on CC border Router
+![lab5-3](https://user-images.githubusercontent.com/61421800/137572115-889a4198-8b52-4864-a71a-bf0609d1c766.PNG)
+
+First the static route was set on the CC border Router
 ```
 ip route 0.0.0.0 0.0.0.0 219.93.144.1
 ```
 
-defined inside and outside of NAT with commands
+Next the inside and outside of NAT was defined on the CC border Router. 
 ```
 interface fastethernet 0/0
 ip nat inside
@@ -152,6 +170,7 @@ interface fastethernet 0/1
 ip nat outside
 ```
 
+Next the NAT pool was setup and the 2 access lists were set up as well. 
 ```
 ip nat pool Champlain 219.93.144.100 219.93.144.100 netmask 255.255.255.0
 access-list 1 permit 192.168.3.0 0.255.255.255
@@ -169,9 +188,8 @@ The BT webserver can then successfully ping the Pub Web SRV
 ![BT-to-Pub-Web-Server](https://user-images.githubusercontent.com/61421800/135730877-25f7ebe2-c1fe-407d-8f63-9bffa61a982e.PNG)
 
 
-## troubleshooting
-lab5-1: none
-lab5-2: didn't set static route at first, also didn't do the `no shutdown`, so interfaces were not even up. 
+## Troubleshooting
+For lab 5-1 I didn't have any troubles and everything worked immediately. For lab 5-2 I forgot to set the `no shutdown` which caused some issues until I realized my mistake. 
 
 
 
