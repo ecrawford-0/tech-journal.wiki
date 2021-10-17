@@ -2,9 +2,9 @@
 
 In this week's lab the focus was on setting up NAT (Network Address Translation). In Lab 5-1 Static NAT was set up. In Lab 5-2 PAT (Port Address Translation) was setup. Then in Lab 5-3 both static NAT and PAT were set up. 
 
-- [Lab 5-1 Static NAT]()
-- [Lab 5-2 PAT]()
-- [Lab 5-3 ]()
+- [Lab 5-1 Static NAT](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-5#lab-5-1-static-nat)
+- [Lab 5-2 PAT](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-5#lab-5-2-nat-pat)
+- [Lab 5-3 ](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-5#lab-5-3)
 
 
 ## Lab 5-1 Static NAT
