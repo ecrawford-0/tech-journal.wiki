@@ -100,8 +100,6 @@ Below is a screenshot of the network layout
 ![image](https://user-images.githubusercontent.com/61421800/134948626-964b2e11-8435-46e2-87ad-35cb6d1d138a.png)
 
 First the interfaces for router1 were set. The routing was also setup in the following command
- 
-R1
 ```
 interface fastethernet0/0
 ip address 192.168.0.1 255.255.255.0
@@ -190,8 +188,6 @@ The BT webserver can then successfully ping the Pub Web SRV
 
 ## Troubleshooting
 For lab 5-1 I didn't have any troubles and everything worked immediately. For lab 5-2 I forgot to set the `no shutdown` which caused some issues until I realized my mistake. 
-
-
 
 Another oddity was that after setting up PAT the computers couldn't ping the Burlington Telecom Server, but then I pinged the Burlington Router then I was able to ping the Burlington Telecom Server and I didn't change anything. 
 
