@@ -28,8 +28,12 @@ Topics covered:
 - [Troubleshooting](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-week-4#troubleshooting)
 
 *** 
-[Week 5]()
+## [Week 5](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-5)
+- [Lab 5-1 Static NAT](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-5#lab-5-1-static-nat)
+- [Lab 5-2 PAT](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-5#lab-5-2-nat-pat)
+- [Lab 5-3 ](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-5#lab-5-3)
 
+***
 [Week 6]()
 
 [Week 7]()
