@@ -101,5 +101,101 @@ Now everything should be set and the machine should be able to ping google.com
 
 
 ## Vulnerable CentOS
+Next the vulnerable machine running CentOS 6.5 is deployed on the network. This time instead of the machine already created this machine was setup with the New Virtual Machine Wizard. CentOS 6 64-bit was specified as teh version.
+
+
+![centos6-5-wizard](https://user-images.githubusercontent.com/61421800/138572443-63149936-8feb-4f95-9351-1b9148ca603c.PNG)
+
+Next the network adapter was changed from NAT to VMnet5
+
+![centos6-5-vmnet-5](https://user-images.githubusercontent.com/61421800/138572442-e44e58c4-e283-47bd-9a5e-e30a354130c7.PNG)
+
+
+The iso was also directly specified 
+
+![centos6-5-iso-specified](https://user-images.githubusercontent.com/61421800/138572441-d68bd124-f7f6-4d4f-88d2-e032cdefa0b1.PNG)
+
+
+Finally the machine can be booted up. When getting to the screen for testing the media before installation, skip this step.  
+
+
+![disc-format-screen](https://user-images.githubusercontent.com/61421800/138572444-4c78e997-f70f-4b34-9265-71d12a8c155e.PNG)
+
+Next there was more installing for centos. The hostname was set to just `centos`
+
+![centos-hostname](https://user-images.githubusercontent.com/61421800/138572905-f06cbfab-e8f3-4bf0-a671-2ea78ebf742a.PNG)
+
+ 
+The installation was also configured to use all the space on the machine.
+
+![installation-use-all-space](https://user-images.githubusercontent.com/61421800/138572910-c88dc8c0-2ee3-4220-b999-8f6ab4385662.PNG)
+
+A webserver was also installed on the centos machine
+
+![install-webserver](https://user-images.githubusercontent.com/61421800/138572940-40fc4d08-8c8d-4013-9433-5de0a95c5e83.PNG)
+
+Several development tools were also installed 
+![installing-development-tools](https://user-images.githubusercontent.com/61421800/138572950-bbbcc471-c484-409e-a080-cc01c9658ad3.PNG)
+
+After the installation was completed the root user can be logged in
+
+![success-centos-login](https://user-images.githubusercontent.com/61421800/138573650-6da5f4af-0af2-464a-b627-85ebaccfda4c.PNG)
+
+Next the deployer account was added and given a password
+
+![add-deployer-user](https://user-images.githubusercontent.com/61421800/138573659-5e1f7427-40af-421b-be4b-43f62008a4c0.PNG)
+
+
+Next the `/etc/sudoers` file was edited and a comment was removed to allow users of the wheel group to run all commands
+
+![sudoers-file-edited](https://user-images.githubusercontent.com/61421800/138573667-fe4934d6-0e3a-4529-928b-b7ef06f7fbec.PNG)
+
+
+Next the MAC address of the machine needs to be removed. First the file located at `/etc/sysconfig/network-scripts/ifcfg-eth0` was changed. To look like the following
+
+
+
+![edit-ifcfg-eth0-changes](https://user-images.githubusercontent.com/61421800/138576593-733d12ef-fe98-429d-a82d-16d70068be2b.PNG)
+![delete-70-persistent-net-rules](https://user-images.githubusercontent.com/61421800/138576595-4f8692fd-4f21-4271-a2ee-a925c81218ed.PNG)
+![install-vmtools-1](https://user-images.githubusercontent.com/61421800/138576596-9ed56f40-5984-483e-8da3-f71b2e32ad9c.PNG)
+![no-shared-folders](https://user-images.githubusercontent.com/61421800/138576597-ddbbee8e-fd2c-4924-b2f7-a35564d33cb7.PNG)
+![no-copy-paste](https://user-images.githubusercontent.com/61421800/138576598-ca44b018-854a-4cba-a1e7-c2f77f5456c1.PNG)
+![vmware-tools-done](https://user-images.githubusercontent.com/61421800/138576600-1cd7eae9-179b-42f3-8373-91f6b4e9eb9c.PNG)
+![clean-tmp-file](https://user-images.githubusercontent.com/61421800/138576601-6229d6f4-8d78-40b1-a304-f6a5dc6fcbfd.PNG)
+![cdrom-removed](https://user-images.githubusercontent.com/61421800/138576603-670f437f-00fc-47ce-82d3-0dcbc150cb23.PNG)
+![create-snapshot](https://user-images.githubusercontent.com/61421800/138576604-0cbc3234-7637-44cb-8563-616de59c2c2c.png)
+![clone-from-snapshot1](https://user-images.githubusercontent.com/61421800/138576605-7a62cea0-0f37-47e4-9900-bfba46f19a44.PNG)
+![named-cupcake](https://user-images.githubusercontent.com/61421800/138576606-8b4d62ed-c865-41a0-96e6-e6f2df75eb67.PNG)
+![vyos-set-listen-address](https://user-images.githubusercontent.com/61421800/138576607-5cae43ff-dd35-4f78-b17c-bb69b40e8942.PNG)
+![traceroute-to192-168-229-10-stuck](https://user-images.githubusercontent.com/61421800/138576608-500598f8-e34a-4e26-ab1e-e52c09b145b5.PNG)
+![copy-dhcp-settings](https://user-images.githubusercontent.com/61421800/138576609-d482a2b2-b78d-4561-b6c0-90061efbb462.PNG)
+![cupcake-ip](https://user-images.githubusercontent.com/61421800/138576610-09b2664e-a18b-49e7-bc85-ad41f462159a.PNG)
+![vyos-ping-cupcake](https://user-images.githubusercontent.com/61421800/138576611-90cd2867-4590-4165-99b8-69b891a4d2e7.PNG)
+
+
+ 
+
+To shutdown 
+```
+shutdown -h now
+```
+
+
+
 
 ## VPN to target network 
+
+
+![install-wiregaurd](https://user-images.githubusercontent.com/61421800/138576548-855f8b53-1870-4a82-b951-ad4b546ec7a4.PNG)
+
+![wiregaurd-gen-pub-priv-keys](https://user-images.githubusercontent.com/61421800/138576547-6b66084e-ee71-4af0-9bdf-5cb9231d5afd.PNG)
+
+![set-wireguard-interface](https://user-images.githubusercontent.com/61421800/138576546-91b6bc19-af85-4818-888d-b2cae97653ee.PNG)
+
+![more-vyos-wiregaurd](https://user-images.githubusercontent.com/61421800/138576545-03c73c29-c3d2-461e-826c-a82cc2212895.PNG)
+
+![wiregaurd-conf-file-kali](https://user-images.githubusercontent.com/61421800/138576544-0eb6e304-150c-44e8-b26f-c53ebbc2ade3.PNG)
+
+![wg-up](https://user-images.githubusercontent.com/61421800/138576543-581302a7-bbde-4488-9b6b-12d5934394f5.PNG)
+
+![deliverable-4](https://user-images.githubusercontent.com/61421800/138576542-00daaa98-1d4f-4daf-a51a-b5dadb16a98f.PNG)
