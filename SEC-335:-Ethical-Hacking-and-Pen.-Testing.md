@@ -42,6 +42,14 @@ This class is about Ethical Hacking and penetration testing. Topics covered incl
 - [John the Ripper Password Cracking](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6#john-the-ripper-password-cracking)
 - [Hashcat Password Cracking](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6#hashcat-password-cracking)
 
+[Floating Lab](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab)
+- [Networking setup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab#networking-setup)
+- [Kali setup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab#kali-setup)
+- [Vyos setup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab/#vyos-setup)
+- [Vulnerable CentOS setup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab/#vulnerable-centos)
+- [Wireguard setup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab#vpn-to-target-network)
+
+
 [Week 7](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7)
 - [Finding the target with an ping sweep](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#finding-the-target-with-an-ping-sweep)
 - [Service and application detection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#service-and-application-detection)
