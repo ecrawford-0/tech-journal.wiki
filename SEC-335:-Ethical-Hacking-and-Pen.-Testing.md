@@ -33,3 +33,19 @@ This class is about Ethical Hacking and penetration testing. Topics covered incl
 - [Brute forcing web interface vs ssh](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#brute-forcing-web-interface-vs-ssh)
 - [Guessing password for Jim Hoag web interface](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#guessing-password-for-jim-hoag-web-interface)
 - [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-5#reflection)
+
+[Week 6](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6
+)
+- [How to Grab Password Hashes](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6#how-to-grab-password-hashes)
+- [The Shadow File](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6#the-shadow-file)
+- [Unshadow](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6#unshadow)
+- [John the Ripper Password Cracking](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6#john-the-ripper-password-cracking)
+- [Hashcat Password Cracking](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-6#hashcat-password-cracking)
+
+[Week 7](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7)
+- [Finding the target with an ping sweep](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#finding-the-target-with-an-ping-sweep)
+- [Service and application detection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#service-and-application-detection)
+- [Remote Code execution by uploading a file to ftp server](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#remote-code-execution-by-uploading-a-file-to-ftp-server)
+- [Searching the file system](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#searching-the-file-system)
+- [Gaining user-level access](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#gaining-user-level-access)
+- [Password cracking phase](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#password-cracking-phase)
