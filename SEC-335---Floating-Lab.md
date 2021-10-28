@@ -2,17 +2,27 @@
 
 For this lab a home pentest environment was setup. In this environment it consists of a kali machine which is the attacking machine. A vulnerable CentOS machine which the the target. A VyOS machine for routing, and a VPN installed on a xubuntu machine. 
 
- 
+| Machine Name | IP Address(s) |
+| ------------ |  ------------ | 
+| kali-lab     | 192.168.229.129 (eth0) and 10.0.99.100 (wg0) | 
+| cupcake      | 10.0.5.50 (eth0 from dhcp) |
+| vyos-lab     | 192.168.229.10 (eth0) and 10.0.5.2 (eth1) |
+
+Steps: 
+- [Networking setup]()
+- [Kali setup]()
+- [Vyos setup]()
+- [vulnerable CentOS setup]()
+- [Wireguard setup]()
+
 ## Networking setup
-First the network setting for vmware workstation were changed so that vmnet 4-6 were created. 
+Before creating any of the virtual machines the network needs to be changed on vmware workstation. VMNET 4-6 were newly created.
 
 ![vmware-change-virtual-network-editor](https://user-images.githubusercontent.com/61421800/137508204-721b1c82-6d69-40d8-871f-9094ff28af03.PNG)
 
+## Kali setup
 
-## Kali cloning
-
-
-Next I downloaded the kali vm and created a clone of it 
+Next the kali machine which is used for attacking the vulnerable centos machine was created. Although I downloaded the vm given and did not setup from an iso. So the next step was to create a clone by right-clicking the machine -> `manage` -> `clone`
 
 ![clone-kali](https://user-images.githubusercontent.com/61421800/137508457-f17220a5-c5a2-46ec-bc7c-2a4c2be0f471.png)
 
@@ -20,7 +30,7 @@ Then I went through the wizard steps. First I selected to create the clone from 
 
 ![clone-kali-wizard1](https://user-images.githubusercontent.com/61421800/137508460-d65b3546-34b0-45c4-aeb4-681ffaeea70f.png)
 
-I then selected the option for creating a linked clone instead of a full clone.
+Next selected the option for creating a linked clone instead of a full clone.
 
 ![clone-kali-wizard2](https://user-images.githubusercontent.com/61421800/137508462-2b2bb38f-369f-49dc-95f8-bdf2ab61f073.png)
 
@@ -32,16 +42,15 @@ Finally the cloning process was successful and the machine is ready to use.
 
 ![clone-kali-wizard4](https://user-images.githubusercontent.com/61421800/137508467-768b831e-2928-478b-8496-70115a5a1793.png)
 
-Finally this new linked clone can be powered on and ping google.com
+Finally this new linked clone can be powered on. I then tested that connectivity was functioning and sent a ping to google.com
 
 ![deliverable1](https://user-images.githubusercontent.com/61421800/137510158-05679453-f188-4c49-8e86-eed6eee47fa2.PNG)
 
-
+### Reflection 
 
 ## Vyos setup
-For the vyos machine it acted as the router between the vms and the internet
-
-For vyos I downloaded the vm. I changed the network adapters to be NAT instead of bridged 
+For the vyos machine it acted as the router for the home network. Like the kali machine I simply downloaded the given vm file and did not create from a brand new iso. 
+After I changed the network adapters to be NAT instead of bridged and connected to `VMNET0` which is the default.
 
 ![vyos-NAT](https://user-images.githubusercontent.com/61421800/137515422-6902ccd4-9772-4b9a-8cda-49c4d9695787.PNG)
 
@@ -50,14 +59,15 @@ After I turned on the machine then logged in. Since I downloaded the vyos vm ins
 ```
 install image
 ```
-Next before clones of the vm can be created the MAC address of the machine needs to be deleted as it could cause conflicts 
+
+Next before clones of the vm can be created the MAC address of the machine needs to be deleted as it could cause conflicts. The following commands were used
 ```
 delete interfaces interfaces ethernet eth1 hw-id
 delete interfaces interfaces ethernet eth0 hw-id
 ```
 ![delete-interfaces](https://user-images.githubusercontent.com/61421800/137517674-0f9a5b6e-fa28-409e-b74a-8ec6d866e4be.PNG)
 
-Looking at the boot file will show nothing for eth0 or eth1
+To verify the booth file should have no info for interfaces eth0 or eth1. 
  
 ```
 more /config/config.boot
@@ -68,15 +78,18 @@ more /config/config.boot
 Now the machine can be cloned although this time it is cloned from a snapshot of the machine. The snapshot was created and named
 
 ![vyos-snapshot](https://user-images.githubusercontent.com/61421800/137518492-afa03c5d-f77d-4024-8994-43af4a99bd51.png)
+
 ![vyos-snapshot1](https://user-images.githubusercontent.com/61421800/137518494-7b4de1cd-651a-4686-9ba2-9d49b9fd7435.png)
 
-Next the clone process is much the same except instead the clone is from the base snapshot instead. The clone was also renamed to `vyos-lab`
+Next the cloning process is much the same as cloning the kali machine from earlier, except instead the clone is from the base snapshot instead. The clone was also renamed to `vyos-lab`
 
 ![vyos-clone](https://user-images.githubusercontent.com/61421800/137518967-080211ed-e32e-4007-b448-416c392247e9.PNG)
 
-After turning on the machine it needs to have its interfaces configured 
+After turning on the machine it needs to have its interfaces set as currently there is nothing
+
 ![lab-no-interfaces](https://user-images.githubusercontent.com/61421800/137520179-86c6c46d-f73d-4c75-ba06-df8c565e25f5.PNG)
 
+Before that the vm was given another network adapter set as `NAT` connected to `VNnet5`.
 
 ![vyos-lab-vmnet5](https://user-images.githubusercontent.com/61421800/137520188-6b08ba5a-01cb-457f-9557-a1671fa0d38c.PNG)
 
@@ -109,6 +122,10 @@ save
 Now everything should be set and the machine should be able to ping google.com
 ![deliverable-2](https://user-images.githubusercontent.com/61421800/137521492-07d2b0c9-60aa-4457-bbb6-b925e38705d2.PNG)
 
+
+### Reflection
+
+Much like the previous section 
 
 ## Vulnerable CentOS
 Next the vulnerable machine running CentOS 6.5 is deployed on the network. This time instead of the machine already created this machine was setup with the New Virtual Machine Wizard. CentOS 6 64-bit was specified as teh version.
@@ -190,7 +207,7 @@ To shutdown
 shutdown -h now
 ```
 
-
+### Reflection
 
 
 ## VPN to target network 
@@ -270,3 +287,5 @@ Running `ip a` should so that there is another interface and will have the ip ad
 ![deliverable-4](https://user-images.githubusercontent.com/61421800/138576542-00daaa98-1d4f-4daf-a51a-b5dadb16a98f.PNG)
 
 If the kali machine is turned off the wiregaurd vpn will also shut off and will need to be turned back on with the `wg-quick` command.
+
+### Reflection
