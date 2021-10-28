@@ -9,11 +9,11 @@ For this lab a home pentest environment was setup. In this environment it consis
 | vyos-lab     | 192.168.229.10 (eth0) and 10.0.5.2 (eth1) |
 
 Steps: 
-- [Networking setup]()
-- [Kali setup]()
+- [Networking setup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab#networking-setup)
+- [Kali setup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab#kali-setup)
 - [Vyos setup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab/#vyos-setup)
 - [Vulnerable CentOS setup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab/#vulnerable-centos)
-- [Wireguard setup]()
+- [Wireguard setup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab#vpn-to-target-network)
 
 ## Networking setup
 Before creating any of the virtual machines the network needs to be changed on vmware workstation. VMNET 4-6 were newly created.
