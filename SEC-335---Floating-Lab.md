@@ -16,20 +16,30 @@ Next I downloaded the kali vm and created a clone of it
 
 ![clone-kali](https://user-images.githubusercontent.com/61421800/137508457-f17220a5-c5a2-46ec-bc7c-2a4c2be0f471.png)
 
-Then I went through the wizard steps 
+Then I went through the wizard steps. First I selected to create the clone from the current state of virtual machine. 
 
 ![clone-kali-wizard1](https://user-images.githubusercontent.com/61421800/137508460-d65b3546-34b0-45c4-aeb4-681ffaeea70f.png)
+
+I then selected the option for creating a linked clone instead of a full clone.
+
 ![clone-kali-wizard2](https://user-images.githubusercontent.com/61421800/137508462-2b2bb38f-369f-49dc-95f8-bdf2ab61f073.png)
+
+Next I named the new machine `kali-lab`, and saved it to a folder with the other vms for the floating lab.
+
 ![clone-kali-wizard3](https://user-images.githubusercontent.com/61421800/137508463-2e90b8db-0401-4b54-87e7-3d76e2e7a2b7.png)
+
+Finally the cloning process was successful and the machine is ready to use.
+
 ![clone-kali-wizard4](https://user-images.githubusercontent.com/61421800/137508467-768b831e-2928-478b-8496-70115a5a1793.png)
 
-Finally this new lined clone can be powered on and ping google.com
+Finally this new linked clone can be powered on and ping google.com
 
 ![deliverable1](https://user-images.githubusercontent.com/61421800/137510158-05679453-f188-4c49-8e86-eed6eee47fa2.PNG)
 
 
 
 ## Vyos setup
+For the vyos machine it acted as the router between the vms and the internet
 
 For vyos I downloaded the vm. I changed the network adapters to be NAT instead of bridged 
 
@@ -153,9 +163,9 @@ Next the `/etc/sudoers` file was edited and a comment was removed to allow users
 
 Next the MAC address of the machine needs to be removed. First the file located at `/etc/sysconfig/network-scripts/ifcfg-eth0` was changed. To look like the following
 
-
-
 ![edit-ifcfg-eth0-changes](https://user-images.githubusercontent.com/61421800/138576593-733d12ef-fe98-429d-a82d-16d70068be2b.PNG)
+
+
 ![delete-70-persistent-net-rules](https://user-images.githubusercontent.com/61421800/138576595-4f8692fd-4f21-4271-a2ee-a925c81218ed.PNG)
 ![install-vmtools-1](https://user-images.githubusercontent.com/61421800/138576596-9ed56f40-5984-483e-8da3-f71b2e32ad9c.PNG)
 ![no-shared-folders](https://user-images.githubusercontent.com/61421800/138576597-ddbbee8e-fd2c-4924-b2f7-a35564d33cb7.PNG)
@@ -185,17 +195,78 @@ shutdown -h now
 
 ## VPN to target network 
 
+Finally the last part is to setup a wireguard vpn that can allow the kali machine to connect to the vulnerable centos machine. The first step is to install wireguard with the command
+```
+sudo apt install wireguard
+```
+
 
 ![install-wiregaurd](https://user-images.githubusercontent.com/61421800/138576548-855f8b53-1870-4a82-b951-ad4b546ec7a4.PNG)
 
+
+Next navigate to the `/etc/wireguard` directory. After run the following command
+```
+unmask 077
+``` 
+
+This will set it so any new files created will have the same permission level of 077 which will only allow the creator of the file to read and write. Then a private and public key pair generated in the following command. 
+
+```
+wg genkey | tee privatekey | wg pubkey > publickey
+```
+
+First the private key is created and with it the public key is generated from the private key.
+
+
 ![wiregaurd-gen-pub-priv-keys](https://user-images.githubusercontent.com/61421800/138576547-6b66084e-ee71-4af0-9bdf-5cb9231d5afd.PNG)
+
+After on the vyos machine a keypair is generated. For the ease of copying and pasting using my host machine I sshed into the vyos machine.
 
 ![set-wireguard-interface](https://user-images.githubusercontent.com/61421800/138576546-91b6bc19-af85-4818-888d-b2cae97653ee.PNG)
 
+
+In the configuration the wireguard interface is set to have the ip address, allowed ip address, the public key from the kali machine, and port number. Below are all the commands used for configuration
+
+```
+set interfaces wireguard wg0 private-key default
+
+set interfaces wireguard wg0 address '10.0.99.1/24'
+set interfaces wireguard wg0 peer namegoeshere allowed-ips '10.0.99.100/32'
+set interfaces wireguard wg0 peer namegoeshere pubkey keygoeshere
+set interfaces wireguard wg0 port '51820'
+commit
+save
+exit
+```
+After all the changes are saved the public of the vyos machine can be viewed with the following command 
+```
+show interfaces wiregaurd wg0 public-key
+```
+
 ![more-vyos-wiregaurd](https://user-images.githubusercontent.com/61421800/138576545-03c73c29-c3d2-461e-826c-a82cc2212895.PNG)
+
+Then going back to the kail machine a new file called `wg0.conf` was created. Below are the lines from the configuration file
+```
+[Interface]
+PrivateKey = [The private key generated on the kali machine would go here]
+Address = 10.0.99.100/24
+[Peer]
+PublicKey = ffcpMl/4yQifOvRrag79G2LYe29ItCnCLvJX73OCaAw=
+EndPoint = 192.168.229.10:51820
+AllowedIPs = 10.0.99.1/32, 10.0.5.0/24
+``` 
 
 ![wiregaurd-conf-file-kali](https://user-images.githubusercontent.com/61421800/138576544-0eb6e304-150c-44e8-b26f-c53ebbc2ade3.PNG)
 
+After if the configuration file is correct than the interface can be turned on 
+```
+sudo wg-quick up wg0
+``` 
+
 ![wg-up](https://user-images.githubusercontent.com/61421800/138576543-581302a7-bbde-4488-9b6b-12d5934394f5.PNG)
 
+Running `ip a` should so that there is another interface and will have the ip address of `10.0.99.100`. The kali machine can also ssh into the centos machine. 
+
 ![deliverable-4](https://user-images.githubusercontent.com/61421800/138576542-00daaa98-1d4f-4daf-a51a-b5dadb16a98f.PNG)
+
+If the kali machine is turned off the wiregaurd vpn will also shut off and will need to be turned back on with the `wg-quick` command.
