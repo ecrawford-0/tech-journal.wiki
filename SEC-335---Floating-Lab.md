@@ -1,6 +1,6 @@
 ## Introduction
 
-For this lab a home pentest environment was setup. In this environment it consists of a kali machine which is the attacking machine. A vulnerable CentOS machine which the the target. A VyOS machine for routing, and a VPN installed on a xubuntu machine. 
+For this lab a home pentest environment was setup. In this environment it consists of a kali machine which is the attacking machine. A vulnerable CentOS machine which the the target. A VyOS machine for routing, and a VPN installed on the kali machine to connect to the vulnerable CentOS machine.
 
 | Machine Name | IP Address(s) |
 | ------------ |  ------------ | 
@@ -11,8 +11,8 @@ For this lab a home pentest environment was setup. In this environment it consis
 Steps: 
 - [Networking setup]()
 - [Kali setup]()
-- [Vyos setup]()
-- [vulnerable CentOS setup]()
+- [Vyos setup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab/#vyos-setup)
+- [Vulnerable CentOS setup](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335---Floating-Lab/#vulnerable-centos)
 - [Wireguard setup]()
 
 ## Networking setup
@@ -128,17 +128,17 @@ Now everything should be set and the machine should be able to ping google.com
 Much like the previous section 
 
 ## Vulnerable CentOS
-Next the vulnerable machine running CentOS 6.5 is deployed on the network. This time instead of the machine already created this machine was setup with the New Virtual Machine Wizard. CentOS 6 64-bit was specified as teh version.
+Next the vulnerable machine running CentOS 6.5 is deployed on the network. This time instead of the machine already created this machine was setup with the New Virtual Machine Wizard. CentOS 6 64-bit was specified as the version.
 
 
 ![centos6-5-wizard](https://user-images.githubusercontent.com/61421800/138572443-63149936-8feb-4f95-9351-1b9148ca603c.PNG)
 
-Next the network adapter was changed from NAT to VMnet5
+Next the network adapter was changed to be NAT connected to VMnet5
 
 ![centos6-5-vmnet-5](https://user-images.githubusercontent.com/61421800/138572442-e44e58c4-e283-47bd-9a5e-e30a354130c7.PNG)
 
 
-The iso was also directly specified 
+The iso was also directly specified to the location downloaded to my host machine.
 
 ![centos6-5-iso-specified](https://user-images.githubusercontent.com/61421800/138572441-d68bd124-f7f6-4d4f-88d2-e032cdefa0b1.PNG)
 
@@ -157,14 +157,15 @@ The installation was also configured to use all the space on the machine.
 
 ![installation-use-all-space](https://user-images.githubusercontent.com/61421800/138572910-c88dc8c0-2ee3-4220-b999-8f6ab4385662.PNG)
 
-A webserver was also installed on the centos machine
+A webserver was also installed on the centos machine and was customized as well.
 
 ![install-webserver](https://user-images.githubusercontent.com/61421800/138572940-40fc4d08-8c8d-4013-9433-5de0a95c5e83.PNG)
 
-Several development tools were also installed 
+The `Development tools` and `Server Platform Development` were also selected.
+
 ![installing-development-tools](https://user-images.githubusercontent.com/61421800/138572950-bbbcc471-c484-409e-a080-cc01c9658ad3.PNG)
 
-After the installation was completed the root user can be logged in
+Finally installation was completed the root user can be logged in
 
 ![success-centos-login](https://user-images.githubusercontent.com/61421800/138573650-6da5f4af-0af2-464a-b627-85ebaccfda4c.PNG)
 
@@ -173,7 +174,7 @@ Next the deployer account was added and given a password
 ![add-deployer-user](https://user-images.githubusercontent.com/61421800/138573659-5e1f7427-40af-421b-be4b-43f62008a4c0.PNG)
 
 
-Next the `/etc/sudoers` file was edited and a comment was removed to allow users of the wheel group to run all commands
+Next the `/etc/sudoers` file was edited and a comment was removed to allow users of the wheel group to run all commands. As by default this is commented out and not allowed.
 
 ![sudoers-file-edited](https://user-images.githubusercontent.com/61421800/138573667-fe4934d6-0e3a-4529-928b-b7ef06f7fbec.PNG)
 
@@ -182,33 +183,98 @@ Next the MAC address of the machine needs to be removed. First the file located 
 
 ![edit-ifcfg-eth0-changes](https://user-images.githubusercontent.com/61421800/138576593-733d12ef-fe98-429d-a82d-16d70068be2b.PNG)
 
-
+Although there is also a file called `/etc/udev/rules.d/70-persistent-net.rules` and it includes the MAC address and this file needs to be deleted.
+ 
 ![delete-70-persistent-net-rules](https://user-images.githubusercontent.com/61421800/138576595-4f8692fd-4f21-4271-a2ee-a925c81218ed.PNG)
+
+After vmware tools is installed on the machine, from vmware the disc is placed on the machine and is then mounted to the directory `/mnt` with the command 
+```
+mount /dev/cdrom /mnt
+```
+Inside the disc there is the installer and it is copied out and placed in the `/tmp` directory with the following command 
+```
+tar xf VmwareTools-10.3.21-14772444.tar.gz
+```
+The perl script `vmware-install.pl` needs to be run but is first given execute permissions with the following command.
+```
+chmod +x vmware-install.pl
+```
 ![install-vmtools-1](https://user-images.githubusercontent.com/61421800/138576596-9ed56f40-5984-483e-8da3-f71b2e32ad9c.PNG)
+
+Once the script is executed it starts installing vmware tools. All the defaults were selected except for the options of allowing shared folders between host and vm as well as disabling copying/pasting between the host and vm.
+
 ![no-shared-folders](https://user-images.githubusercontent.com/61421800/138576597-ddbbee8e-fd2c-4924-b2f7-a35564d33cb7.PNG)
+
 ![no-copy-paste](https://user-images.githubusercontent.com/61421800/138576598-ca44b018-854a-4cba-a1e7-c2f77f5456c1.PNG)
+
+
 ![vmware-tools-done](https://user-images.githubusercontent.com/61421800/138576600-1cd7eae9-179b-42f3-8373-91f6b4e9eb9c.PNG)
+
+After installation has finished the installer was removed from the `/tmp` directory. As the base vm is ready to be cloned.
+
 ![clean-tmp-file](https://user-images.githubusercontent.com/61421800/138576601-6229d6f4-8d78-40b1-a304-f6a5dc6fcbfd.PNG)
+
+Although the iso which installed centos was removed by unchecking the boxes `Connected` and `Connect at power on`
+
 ![cdrom-removed](https://user-images.githubusercontent.com/61421800/138576603-670f437f-00fc-47ce-82d3-0dcbc150cb23.PNG)
+
+Next the machine was powered off and a snapshot was taken.
+
 ![create-snapshot](https://user-images.githubusercontent.com/61421800/138576604-0cbc3234-7637-44cb-8563-616de59c2c2c.png)
+
+Then the machine was cloned from the snapshot and given a name, but it was not turned on just yet.
+
 ![clone-from-snapshot1](https://user-images.githubusercontent.com/61421800/138576605-7a62cea0-0f37-47e4-9900-bfba46f19a44.PNG)
+
 ![named-cupcake](https://user-images.githubusercontent.com/61421800/138576606-8b4d62ed-c865-41a0-96e6-e6f2df75eb67.PNG)
+
+For this particular machine it will use dhcp from the vyos machine to receive the ip address. On the vyos machine I set ssh to listen on the ip address `192.168.229.10`. This would allow my host machine to ssh into vyos.
+```
+config
+set service ssh listen-address 192.168.229.10
+commit
+save
+```
+
 ![vyos-set-listen-address](https://user-images.githubusercontent.com/61421800/138576607-5cae43ff-dd35-4f78-b17c-bb69b40e8942.PNG)
-![traceroute-to192-168-229-10-stuck](https://user-images.githubusercontent.com/61421800/138576608-500598f8-e34a-4e26-ab1e-e52c09b145b5.PNG)
+
+Next I sshed in the vyos machine from my host and copied the following dhcp configuration. 
+
+```
+set service dhcp-server global-parameters 'local-address 10.0.5.2;'
+set service dhcp-server shared-network-name DHCPPOOL authoritative
+set service dhcp-server shared-network-name DHCPPOOL subnet 10.0.5.0/24 default-router '10.0.5.2'
+set service dhcp-server shared-network-name DHCPPOOL subnet 10.0.5.0/24 dns-server '10.0.5.2'
+set service dhcp-server shared-network-name DHCPPOOL subnet 10.0.5.0/24 domain-name 'range.local'
+set service dhcp-server shared-network-name DHCPPOOL subnet 10.0.5.0/24 lease '86400'
+set service dhcp-server shared-network-name DHCPPOOL subnet 10.0.5.0/24 range POOL1 start '10.0.5.50'
+set service dhcp-server shared-network-name DHCPPOOL subnet 10.0.5.0/24 range POOL1 stop '10.0.5.100'
+commit
+save
+```
+
+
 ![copy-dhcp-settings](https://user-images.githubusercontent.com/61421800/138576609-d482a2b2-b78d-4561-b6c0-90061efbb462.PNG)
+
+
+Then on the cupcake machine the deployer account was signed in and it was checked that it had an ip address. 
+
 ![cupcake-ip](https://user-images.githubusercontent.com/61421800/138576610-09b2664e-a18b-49e7-bc85-ad41f462159a.PNG)
+
+Then from the vyos machine the cupcake machine was successfully pinged.
+
+
 ![vyos-ping-cupcake](https://user-images.githubusercontent.com/61421800/138576611-90cd2867-4590-4165-99b8-69b891a4d2e7.PNG)
 
 
- 
 
-To shutdown 
-```
-shutdown -h now
-```
 
 ### Reflection
 
+For this section most of it was fairly simple although I did have issues when I tried to ssh into the vyos machine. First it said Expired in transit, so I ran a nslookup command to see where the packets were going. I noticed that for some reason it didn't go through the vmnet interface and instead when to the wifi interface and then would get stuck between 10.0.0.111 and 10.0.0.7 for some reason. The first fix I tried was to set a static route but that didn't work. Eventually from hours of troubleshooting I found that on VMnet8 at some point I turned off dhcp, and when I turned it back on it fixed the issue. It also didn't interfere with any of the other ips set which was good. 
+
+
+![traceroute-to192-168-229-10-stuck](https://user-images.githubusercontent.com/61421800/138576608-500598f8-e34a-4e26-ab1e-e52c09b145b5.PNG)
 
 ## VPN to target network 
 
@@ -289,3 +355,5 @@ Running `ip a` should so that there is another interface and will have the ip ad
 If the kali machine is turned off the wiregaurd vpn will also shut off and will need to be turned back on with the `wg-quick` command.
 
 ### Reflection
+
+For this section I thought it was fairly simple. One thing that could have gone wrong could be possibly mixing up the private key and public keys and using them incorrectly. Although luckily I didn't have any key mixups for this section. 
