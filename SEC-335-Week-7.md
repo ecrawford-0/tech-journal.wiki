@@ -1,13 +1,13 @@
 ## Introduction
 For this lab another new machine called `pippin.shire.local` was added and exploited. 
 
-- [Finding the target with an ping sweep]()
-- [Service and application detection]()
-- [Remote Code execution by uploading a file to ftp server]()
-- [Searching the file system]()
-- [Gaining user-level access]()
-- [Password cracking phase]()
-- [Reflection]()
+- [Finding the target with an ping sweep](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#finding-the-target-with-an-ping-sweep)
+- [Service and application detection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#service-and-application-detection)
+- [Remote Code execution by uploading a file to ftp server](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#remote-code-execution-by-uploading-a-file-to-ftp-server)
+- [Searching the file system](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#searching-the-file-system)
+- [Gaining user-level access](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#gaining-user-level-access)
+- [Password cracking phase](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#password-cracking-phase)
+- [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#reflection)
 
 ## Finding the target with an ping sweep
 This time there was no ip address given of the new target, so first a ping sweep with nmap was used. 
