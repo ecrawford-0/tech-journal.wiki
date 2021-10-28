@@ -47,6 +47,7 @@ Finally this new linked clone can be powered on. I then tested that connectivity
 ![deliverable1](https://user-images.githubusercontent.com/61421800/137510158-05679453-f188-4c49-8e86-eed6eee47fa2.PNG)
 
 ### Reflection 
+For this first section it was fairly straightforward and I luckily didn't have any issues which occurred at this step. Although I think this was due to the fact that I started from the vm not an iso. So there were less steps for me to do and possibly mess up. 
 
 ## Vyos setup
 For the vyos machine it acted as the router for the home network. Like the kali machine I simply downloaded the given vm file and did not create from a brand new iso. 
@@ -125,7 +126,7 @@ Now everything should be set and the machine should be able to ping google.com
 
 ### Reflection
 
-Much like the previous section 
+Much like the previous section it went fairly smoothly and I didn't have big issues with the setup of vyos. This could have also been done to the fact I started from the vm and not an iso file. One thing I found slightly confusing was the command syntax was a little different than a standard linux system. Although once I realized this it wasn't much of an issue. 
 
 ## Vulnerable CentOS
 Next the vulnerable machine running CentOS 6.5 is deployed on the network. This time instead of the machine already created this machine was setup with the New Virtual Machine Wizard. CentOS 6 64-bit was specified as the version.
@@ -356,4 +357,4 @@ If the kali machine is turned off the wiregaurd vpn will also shut off and will 
 
 ### Reflection
 
-For this section I thought it was fairly simple. One thing that could have gone wrong could be possibly mixing up the private key and public keys and using them incorrectly. Although luckily I didn't have any key mixups for this section. 
+For this section I thought it was fairly simple. One thing that could have gone wrong could be possibly mixing up the private key and public keys and using them incorrectly. Or another issue could have been if I mis-copied the wiregaurd configuration since that would have definitly caused issues. Although luckily I didn't have any key mixups for this section. 
