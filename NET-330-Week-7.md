@@ -3,6 +3,10 @@ For this week OSPF was setup in the packet tracer environment. Below is a screen
 
 ![Network overview](https://user-images.githubusercontent.com/61421800/137763750-c3693acb-1de5-46be-be1e-7b843b6dc0c0.PNG)
 
+- [Setting Interfaces](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-7#setting-interfaces)
+- [Configuring OSPF](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-7#configure-ospf)
+
+
 ## Setting interfaces 
 First like always all the IPs were set for Routers and end devices. Do this either command line or the config tab. Also make sure the interfaces are turned on as well or use `no shutdown` command.
 
