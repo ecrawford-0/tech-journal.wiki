@@ -34,12 +34,20 @@ Topics covered:
 - [Lab 5-3 ](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-5#lab-5-3)
 
 ***
-[Week 6]()
 
-[Week 7]()
+## [Week 7](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-7)
+- [Setting Interfaces](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-7#setting-interfaces)
+- [Configuring OSPF](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-7#configure-ospf)
 
-[Week 8]()
+***
 
+## [Week 8](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-8)
+- [OSPF and BGP](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-8#ospf-and-bgp)
+- [General Command for BGP setup](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-8#general-commands-for-bgp-setup)
+- [BGP router config](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-8#bgp-router-config)
+- [Troubleshooting and possible fixes](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-8#troubleshooting-and-possible-fixes)
+
+***
 [Week 9]()
 
 [Week 10]()
