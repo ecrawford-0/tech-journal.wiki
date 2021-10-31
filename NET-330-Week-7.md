@@ -1,5 +1,5 @@
 ## Introduction 
-For this week OSPF was setup in the packet tracer environment. Below is a screenshot of the network
+For this week OSPF was setup in the packet tracer environment for lab 7-1. Below is a screenshot of the network
 
 ![Network overview](https://user-images.githubusercontent.com/61421800/137763750-c3693acb-1de5-46be-be1e-7b843b6dc0c0.PNG)
 
