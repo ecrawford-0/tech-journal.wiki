@@ -3,6 +3,11 @@ In Lab 8-2 it builds off the work completed in lab 8-1 and makes it so BGP is en
 
 ![net-map](https://user-images.githubusercontent.com/61421800/139567830-705c6191-95ef-4588-9e7e-7714084c80b6.PNG)
 
+- [OSPF and BGP](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-8#ospf-and-bgp)
+- [General Command for BGP setup](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-8#general-commands-for-bgp-setup)
+- [BGP router config](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-8#bgp-router-config)
+- [Troubleshooting and possible fixes](https://github.com/ecrawford-0/tech-journal/wiki/NET-330-Week-8#troubleshooting-and-possible-fixes)
+
 ## OSPF and BGP
 
 OSPF was previously setup for the BTV router, but now BGP needs to be set up and the needs to be redistributed. Below are the commands  
