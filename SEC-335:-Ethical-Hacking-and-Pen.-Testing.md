@@ -57,3 +57,16 @@ This class is about Ethical Hacking and penetration testing. Topics covered incl
 - [Searching the file system](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#searching-the-file-system)
 - [Gaining user-level access](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#gaining-user-level-access)
 - [Password cracking phase](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#password-cracking-phase)
+
+
+[Exploiting Gloin](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin)
+- [Target IP address](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#target-ip-address) 
+- [Open Ports](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#open-ports)
+- [Discovered Vulnerability](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#discovered-vulnerability)
+- [How I achieved a foothold](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#how-i-achieved-a-foothold)
+- [How I achieved root/Administrative level compromise](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#how-i-achieved-rootadministrative-level-compromise)
+- [User Flag](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#user-flag)
+- [Root Flag](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#root-flag)
+- [Mitigating vulnerabilities](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#mitigating-vulnerabilities)
+- [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#reflection)
+
