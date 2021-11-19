@@ -92,5 +92,11 @@ From here privilege escalation can occur with dirty cow and eventually can get r
 
 ![check](https://user-images.githubusercontent.com/61421800/142663895-9a87951d-93a9-4f53-b182-13d83795b464.PNG)
 
+![show-payloads](https://user-images.githubusercontent.com/61421800/142664310-33d4475d-98cb-46a5-8982-692db5ee3531.PNG)
+
+![set-paylaod](https://user-images.githubusercontent.com/61421800/142664317-527039e6-cbfd-421e-9667-e712ce1f7af3.PNG)
+
+
+
 ## Reflection
 
