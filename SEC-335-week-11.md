@@ -2,12 +2,29 @@
 
 For this week the Metasploit framework was used for exploiting cupcake and nancurinir again.
 
+- [General Metasploit commands](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#general-metasploit-commands)
+- [Cupcake Walkthrough](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#cupcake-walkthrough)
+- [Nancurinir Walkthrough](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#nancurinir-walkthrough)
+- [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#reflection)
+
+
+
+## General Metasploit commands
 To start Metasploit use the following command 
 ```
 sudo msfconsole
 ```
-![start metasploit](https://user-images.githubusercontent.com/61421800/142649019-63152baf-f909-4a27-be15-ab3aaf52b96f.PNG)
 
+After to search through Metasploit use the search command. This can be used to find related exploit for something such as phpmyadmin 
+```
+search
+```
+
+## Cupcake Walkthrough
+
+First Metasploit was started with 
+
+![start metasploit](https://user-images.githubusercontent.com/61421800/142649019-63152baf-f909-4a27-be15-ab3aaf52b96f.PNG)
 
 To use a particular exploit use the following command 
 ```
@@ -69,18 +86,23 @@ From here privilege escalation can occur with dirty cow and eventually can get r
 
 
 
-## Nancurinir 
+## Nancurinir Walkthrough
 
 ![search-phpmyadmin](https://user-images.githubusercontent.com/61421800/142663884-fe048cb5-d845-4cda-ba71-1f0ea4a01328.PNG)
 
+![use-exploit](https://user-images.githubusercontent.com/61421800/142663883-e482f0f8-b8a4-4b2f-bcaa-d2c1b36e2d0c.PNG)
+
+![show-payloads](https://user-images.githubusercontent.com/61421800/142664310-33d4475d-98cb-46a5-8982-692db5ee3531.PNG)
+
+![set-paylaod](https://user-images.githubusercontent.com/61421800/142664317-527039e6-cbfd-421e-9667-e712ce1f7af3.PNG)
+
 ![set-options](https://user-images.githubusercontent.com/61421800/142663880-8b7fe83a-c11a-40c3-b136-879e3d31fa52.PNG)
 
-![use-exploit](https://user-images.githubusercontent.com/61421800/142663883-e482f0f8-b8a4-4b2f-bcaa-d2c1b36e2d0c.PNG)
+![true-options](https://user-images.githubusercontent.com/61421800/142663887-3d345317-c4bb-4b0c-ba8e-bc8edc822777.PNG)
 
 
 ![options-running](https://user-images.githubusercontent.com/61421800/142663886-14eae3ca-b3d7-4215-80b4-5fd167da9089.PNG)
 
-![true-options](https://user-images.githubusercontent.com/61421800/142663887-3d345317-c4bb-4b0c-ba8e-bc8edc822777.PNG)
 
 ![other-coptions](https://user-images.githubusercontent.com/61421800/142663890-882fbeb1-945b-4bf3-a93a-bd011a070846.PNG)
 
@@ -92,9 +114,6 @@ From here privilege escalation can occur with dirty cow and eventually can get r
 
 ![check](https://user-images.githubusercontent.com/61421800/142663895-9a87951d-93a9-4f53-b182-13d83795b464.PNG)
 
-![show-payloads](https://user-images.githubusercontent.com/61421800/142664310-33d4475d-98cb-46a5-8982-692db5ee3531.PNG)
-
-![set-paylaod](https://user-images.githubusercontent.com/61421800/142664317-527039e6-cbfd-421e-9667-e712ce1f7af3.PNG)
 
 
 
