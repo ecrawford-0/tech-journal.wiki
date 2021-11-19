@@ -100,3 +100,4 @@ From here privilege escalation can occur with dirty cow and eventually can get r
 
 ## Reflection
 
+Metasploit is a very powerful tool compared to using a framework it can be faster than manually exploiting a target. Although the biggest drawback is to know what exactly each other different Metasploit modules will do because not all of them would work, or some could even break the whole system if not careful enough. I did use metasploit a little from the previous exercise of exploiting Nancurinir although I wasn't sure how the exploit modules worked so I only used an auxiliary module to search for the phpmyadmin password. 
