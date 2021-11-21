@@ -58,8 +58,18 @@ This class is about Ethical Hacking and penetration testing. Topics covered incl
 - [Gaining user-level access](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#gaining-user-level-access)
 - [Password cracking phase](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-7#password-cracking-phase)
 
+[Week 8](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-8)
+- [Weevely Lab](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-8#weevely-lab)
+  - [Using simple backdoor](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-8/#using-the-simple-backdoor)
+  - [Improving with Weevely](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-8/#improving-with-weevely)
+  - [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-8/#reflection)
+- [Reverse Shells](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-8/#reverse-shells)
+  - [Bash reverse shell](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-8/#bash-reverse-shell)
+  - [Windows Powershell shell](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-8/#windows-powershell-shell)
+  - [Python reverse shell](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-8/#python-reverse-shell) 
+  - [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Week-8/#reflection-1)
 
-[Exploiting Gloin](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin)
+[Week 9 (Exploiting Gloin)](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin)
 - [Target IP address](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#target-ip-address) 
 - [Open Ports](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#open-ports)
 - [Discovered Vulnerability](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#discovered-vulnerability)
@@ -70,3 +80,13 @@ This class is about Ethical Hacking and penetration testing. Topics covered incl
 - [Mitigating vulnerabilities](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#mitigating-vulnerabilities)
 - [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-Exploiting-Gloin#reflection)
 
+
+[Week 10](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-10)
+- [linux permission exploiting](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-10)
+- [Exploiting Nancurinir](https://github.com/ecrawford-0/tech-journal/wiki/Exploiting-Nancurinir)
+
+[Week 11](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-11)
+- [General Metasploit commands](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#general-metasploit-commands)
+- [Cupcake Exploitation Walkthrough](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#cupcake-walkthrough)
+- [Nancurinir Exploitation Walkthrough](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#nancurinir-walkthrough)
+- [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#reflection)
