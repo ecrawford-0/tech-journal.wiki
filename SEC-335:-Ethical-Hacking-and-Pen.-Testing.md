@@ -85,7 +85,7 @@ This class is about Ethical Hacking and penetration testing. Topics covered incl
 - [linux permission exploiting](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-10)
 - [Exploiting Nancurinir](https://github.com/ecrawford-0/tech-journal/wiki/Exploiting-Nancurinir)
 
-[Week 11](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-11)
+[Week 11](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/)
 - [General Metasploit commands](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#general-metasploit-commands)
 - [Cupcake Exploitation Walkthrough](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#cupcake-walkthrough)
 - [Nancurinir Exploitation Walkthrough](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#nancurinir-walkthrough)
