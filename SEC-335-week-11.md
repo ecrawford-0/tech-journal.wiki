@@ -121,11 +121,6 @@ After the settings where changed this is what the options looked like before run
 
 ![final-options](https://user-images.githubusercontent.com/61421800/142782297-037363b9-f8de-480a-8e2e-89d775f687fd.PNG)
 
-I then tried to check if this module would work with the `check` command, and it looks like it will succeed.
-
-
-![check](https://user-images.githubusercontent.com/61421800/142663895-9a87951d-93a9-4f53-b182-13d83795b464.PNG)
-
 After the module ran for a few minutes and was able to successfully find credentials for phpmyadmin. 
 
 ![find-password](https://user-images.githubusercontent.com/61421800/142782299-be49a62a-2f62-4ff5-81bb-b19c19a986dc.PNG)
@@ -156,6 +151,11 @@ set LHOST 10.0.99.106
 The screenshot below shows the final settings used for this exploit.
 
 ![true-options](https://user-images.githubusercontent.com/61421800/142663887-3d345317-c4bb-4b0c-ba8e-bc8edc822777.PNG)
+
+I then tried to check if this module would work with the `check` command, and it looks like it will succeed.
+
+![check](https://user-images.githubusercontent.com/61421800/142663895-9a87951d-93a9-4f53-b182-13d83795b464.PNG)
+
 
 Finally I ran the exploit and it started working and th session was initiated with the target. I then created a shell on the target machine.
 
