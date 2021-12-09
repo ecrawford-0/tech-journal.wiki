@@ -90,3 +90,7 @@ This class is about Ethical Hacking and penetration testing. Topics covered incl
 - [Cupcake Exploitation Walkthrough](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#cupcake-walkthrough)
 - [Nancurinir Exploitation Walkthrough](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#nancurinir-walkthrough)
 - [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-11/#reflection)
+
+[Week 12](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-12/)
+- [Simple SSH Single Port Forwarding](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-12/#simple-ssh-port-forwarding)
+- [Simple Port Forwarding via AWS](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335-week-12/#simple-port-forwarding-via-aws)
