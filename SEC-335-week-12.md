@@ -32,11 +32,33 @@ ssh gandalf@127.0.0.1 -p 9999
 
 For this method an aws webserver is used to pivot and have the amazon's webservers' ip address rather than the ISPs address. 
 
-First the aws machine is setup. 
+First the aws machine is setup. When creating the machine a key pair is important for being able to ssh into the aws machine. Next the key is copied into the kali machine. The key is placed in its own directory called aws, and the key's permission is changed as well 
+```
+chmod 700 aws
+chmod 600 aws/SEC335-2.pem 
+```
 
-....
+![create-key-pair](https://user-images.githubusercontent.com/61421800/145451812-40044f8a-849a-4618-a7a2-7e596e97e0b4.jpg)
 
-Finally with the proxy setup the following command is used. Now the ip has been changed when checking on ipify.org
+After the following command is used to connect to the machine
+```
+ssh -i aws/SEC335-2.pem ubuntu@ec2-52-205-253-119.compute-1.amazonaws.com
+```
+![ssh-connect-aws](https://user-images.githubusercontent.com/61421800/145453543-05655f94-7e6a-4d5e-882a-42cec9a4cb12.jpg)
+
+Next to check the public ip address api.ipify.com is used.
+
+![public-ip](https://user-images.githubusercontent.com/61421800/145454186-c0b52575-58a5-486d-8a20-d1a6b226cd2c.jpg)
+
+Next the fox proxy extension was installed and a new proxy profile was created
+
+![foxproxy-settings](https://user-images.githubusercontent.com/61421800/145454406-c38554c2-29a4-404e-af40-437a68328a37.jpg)
+
+The profile was then selected
+
+![fox-proxy-selected](https://user-images.githubusercontent.com/61421800/145454958-09c9a2aa-1920-4b4b-8d50-161bcd1f21a9.jpg)
+
+Finally the following command is used. Now the ip has been changed when checking on ipify.org
 ```
 ssh -D 12345 -i aws/SEC335-2.pem ubuntu@ec2-52-205-253-119.compute-1.amazonaws.com
 ```
