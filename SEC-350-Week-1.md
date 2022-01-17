@@ -2,7 +2,7 @@
 
 For this week 
 
-- [voys]()
+- [vyos]()
 - [syslog]()
 
 
