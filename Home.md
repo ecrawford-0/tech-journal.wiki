@@ -5,3 +5,4 @@ Welcome to my tech journal. This is where I keep documentation and notes for som
 * [SEC 300-2: Windows and Linux Hardening](https://github.com/ecrawford-0/tech-journal/wiki/SEC-300-2-Home) 
 * [NET 330: Network Design](https://github.com/ecrawford-0/tech-journal/wiki/NET-330:-Network-Design)
 * [SEC 335: Ethical Hacking and Pen. Testing](https://github.com/ecrawford-0/tech-journal/wiki/SEC-335:-Ethical-Hacking-and-Pen.-Testing)  
+* [SEC 350:Network-&-Security-Controls ](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Network-&-Security-Controls) 
