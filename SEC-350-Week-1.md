@@ -1,6 +1,6 @@
 # Introduction
 
-For this week several machines were configured and setup, 
+For this week several machines were configured and setup, these include 
 
 - [vyos]()
 - [web01]()
