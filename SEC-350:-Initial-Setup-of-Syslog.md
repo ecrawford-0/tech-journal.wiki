@@ -1,6 +1,6 @@
 ## Introduction 
 
-The rsyslog service was configured on `log01` in order to receive syslog traffic from the different computers on a network. `web01` was configured to send its syslogs to `log01` 
+The rsyslog service was configured on `log01` as a syslog server in order to receive  traffic from the different computers on a network. `web01` was the first client to be configured to send its syslogs to `log01` 
 
 
 ###  Initial network interface
