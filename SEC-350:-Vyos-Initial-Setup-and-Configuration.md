@@ -2,6 +2,17 @@
 
 Vyos is a console based networking application. For the initial setup it was simply used as a router, and also provided NAT for the clients on the network. Vyos is setup on `fw01`
 
+- All initial config Week 1
+  - [Interface config]()
+  - [Setting the hostname]()
+  - [Setup NAT]()
+  - [DNS Forwarding]()
+- Week 2 additions
+  - [Changing the default password for the vyos user]()
+  - [Enabling ssh on the WAN interface]()
+  - [Allowing ssh access to vyos machine from rw machine]()
+
+
 ### Interface config
 
 On `fw01` there were three different interfaces it was connected to
@@ -102,5 +113,56 @@ Then going back on web01, it can ping google.com and 8.8.8.8
 
 ![deliverable-4](https://user-images.githubusercontent.com/61421800/149823644-a7e83716-302a-4116-ad35-d813d240aeb2.jpg)
 
+## More Vyos Prep 
+
+The initial setup of the vyos machine is set, but a view changes are needed such as changing the default user for the `vyos` user as well as enabling ssh access to allow remote access to the machine.
+
+
+###  Changing the default password for the vyos user
+
+```
+config
+set system login user vyos authentication plaintext password [new password]
+commit
+save
+```
+
+### Enabling ssh on the WAN interface
+
+To start ssh on vyos run the following commands
+
+```
+config
+set service ssh
+commit 
+save
+```
+Although if the service has already been started it will show a message that it already exists
+
+![image](https://user-images.githubusercontent.com/61421800/150821087-a6759d77-315e-40b5-a5db-e9bb6ae8ab1c.png)
+
+
+## Allowing ssh access to vyos machine from rw machine
+
+First a keypair on rw01 is generated with the following command
+
+```
+ssh-keygen
+```
+![generate-key-pair](https://user-images.githubusercontent.com/61421800/150823305-28db2085-c9a7-4042-83be-236bb01b9af8.jpg)
+
+Next ssh onto the fw01 machine using the `vyos` account
+Then create a new user and follow the general syntax
+```
+config
+set system login user [newuser] authentication public-keys 'emily' key "[copy the public key from rw here]"
+set system login user [newuser] authentication public-keys 'emily' type ssh-rsa
+```
+
+![public-key-added-fw](https://user-images.githubusercontent.com/61421800/150838986-7f0416f7-409e-4fad-b7f6-e13b44410056.jpg)
+
+Finally login to fw01 using the new user created with a key
+
+![deliverable-1](https://user-images.githubusercontent.com/61421800/150839094-6d084c46-9bad-4586-ac82-bd6aba94c86c.jpg)
 
  
