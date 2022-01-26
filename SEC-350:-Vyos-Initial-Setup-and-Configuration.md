@@ -3,15 +3,16 @@
 Vyos is a console based networking application. For the initial setup it was simply used as a router, and also provided NAT for the clients on the network. Vyos is setup on `fw01`
 
 - All initial config Week 1
-  - [Interface config]()
-  - [Setting the hostname]()
-  - [Setup NAT]()
-  - [DNS Forwarding]()
-- Week 2 additions
-  - [Changing the default password for the vyos user]()
-  - [Enabling ssh on the WAN interface]()
-  - [Allowing ssh access to vyos machine from rw machine]()
-
+  - [Interface config](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Vyos-Initial-Setup-and-Configuration#interface-config)
+  - [Setting the hostname](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Vyos-Initial-Setup-and-Configuration#setting-the-hostname)
+  - [Setting the Network Address](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Vyos-Initial-Setup-and-Configuration#setting-the-network-interface)
+  - [Setup NAT](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Vyos-Initial-Setup-and-Configuration#setup-nat)
+  - [Setup DNS Forwarding](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Vyos-Initial-Setup-and-Configuration#setup-dns-forwarding)
+- [Week 2 additions](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350%3A-Vyos-Initial-Setup-and-Configuration#more-vyos-additions---done-in-week-2)
+  - [Changing the default password for the vyos user](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Vyos-Initial-Setup-and-Configuration#changing-the-default-password-for-the-vyos-user)
+  - [Enabling ssh on the WAN interface](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Vyos-Initial-Setup-and-Configuration#enabling-ssh-on-the-wan-interface)
+  - [Allowing ssh access to vyos machine from rw machine](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Vyos-Initial-Setup-and-Configuration#allowing-ssh-access-to-vyos-machine-from-rw-machine)
+  - [Reflections](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350%3A-Vyos-Initial-Setup-and-Configuration#week-2-additional-configuration-reflections)
 
 ### Interface config
 
@@ -113,9 +114,9 @@ Then going back on web01, it can ping google.com and 8.8.8.8
 
 ![deliverable-4](https://user-images.githubusercontent.com/61421800/149823644-a7e83716-302a-4116-ad35-d813d240aeb2.jpg)
 
-## More Vyos Prep 
+## More Vyos Additions - Done in week 2
 
-The initial setup of the vyos machine is set, but a view changes are needed such as changing the default user for the `vyos` user as well as enabling ssh access to allow remote access to the machine.
+The initial setup of the vyos machine is set, but a view changes are needed such as changing the default user for the `vyos` user as well as enabling ssh access to allow remote access to the machine using rsa keys.
 
 
 ###  Changing the default password for the vyos user
@@ -142,9 +143,9 @@ Although if the service has already been started it will show a message that it 
 ![image](https://user-images.githubusercontent.com/61421800/150821087-a6759d77-315e-40b5-a5db-e9bb6ae8ab1c.png)
 
 
-## Allowing ssh access to vyos machine from rw machine
+### Allowing ssh access to vyos machine from rw machine
 
-First a keypair on rw01 is generated with the following command
+First a keypair on `rw01` is generated with the following command
 
 ```
 ssh-keygen
@@ -165,4 +166,6 @@ Finally login to fw01 using the new user created with a key
 
 ![deliverable-1](https://user-images.githubusercontent.com/61421800/150839094-6d084c46-9bad-4586-ac82-bd6aba94c86c.jpg)
 
- 
+###  Week 2 additional configuration reflections
+
+The most difficult part of this step was realizing that the ssh keys were generated on rw01, then copying the public keys to fw01. I also realized I that after I enabled ssh, I could login via ssh using the vyos account so the public key could be copied and pasted into fw01. Other than that this part of the lab was fairly straight-forward. 
