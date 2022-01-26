@@ -10,11 +10,21 @@ For this week there were 2 labs. In the first one, more security controls were a
   - [Allowing ssh access to vyos machine from rw machine](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Vyos-Initial-Setup-and-Configuration#allowing-ssh-access-to-vyos-machine-from-rw-machine)
   - [Reflections](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350%3A-Vyos-Initial-Setup-and-Configuration#week-2-additional-configuration-reflections)
 
-[Authpriv messages]()
- - [setup on web01]()
- - [setup on fw01]()
- - [reflections]()
+[log01 Additions](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350%3A-Initial-Setup-of-Syslog#week-2-additions)
+
+- [Custom rsyslog drop in file](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350%3A-Initial-Setup-of-Syslog/#custom-rsyslog-drop-in-file) 
+- [setup authpriv messages](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350%3A-Initial-Setup-of-Syslog#setup-authpriv-messages)
+  - [setup on web01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Initial-Setup-of-Syslog#setup-authpriv-on-web01)
+  - [setup on fw01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Initial-Setup-of-Syslog#setup-authpriv-on-fw01)
+
 
 ## Lab 2.2 content:
-- [Graylog installation]()
+- [Graylog installation](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog)
+   - [Install dependencies](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog#install-dependencies)
+   - [Install mongodb](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog#install-mongodb)
+   - [Install elasticsearch](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog#install-elasticsearch)
+   - [Install Graylog](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog#install-graylog)
+   - [Web interface](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog#web-interface)
+   - [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog#reflection)
+
     
