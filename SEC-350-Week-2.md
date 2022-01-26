@@ -17,6 +17,7 @@ For this week there were 2 labs. In the first one, more security controls were a
   - [setup on web01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Initial-Setup-of-Syslog#setup-authpriv-on-web01)
   - [setup on fw01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Initial-Setup-of-Syslog#setup-authpriv-on-fw01)
 
+- [Reflections](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350%3A-Initial-Setup-of-Syslog#week-2-addition-reflections)
 
 ## Lab 2.2 content:
 - [Graylog installation](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog)
