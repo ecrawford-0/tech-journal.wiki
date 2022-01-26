@@ -11,8 +11,8 @@ The rsyslog service was configured on `log01` as a syslog server in order to rec
 
 - [Custom rsyslog drop in file](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350%3A-Initial-Setup-of-Syslog/#custom-rsyslog-drop-in-file) 
 - [setup authpriv messages](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350%3A-Initial-Setup-of-Syslog#setup-authpriv-messages)
-  - [setup on web01]()
-  - [setup on fw01]()
+  - [setup on web01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Initial-Setup-of-Syslog#setup-authpriv-on-web01)
+  - [setup on fw01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Initial-Setup-of-Syslog#setup-authpriv-on-fw01)
 
 ###  Initial network interface
 Next the machine log01 is setup, for the time being this will be placed on the DMZ, but it will be moved to a segmented part of the network at a later date.
