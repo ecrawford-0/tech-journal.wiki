@@ -3,6 +3,13 @@
 Graylog is an open source logging system and it was installed on `log01`
 
 
+- [Install dependencies]()
+- [Install mongodb]()
+- [Install elasticsearch]()
+- [Install Graylog]()
+- [Web interface]()
+- [Reflection]()
+
 ### Install dependencies 
 First install the packages with the command
 
@@ -110,8 +117,9 @@ sudo firewall-dm --reload
 ```
 ![reload-firewall](https://user-images.githubusercontent.com/61421800/151104673-3520b680-78bf-4314-8266-279daac07e9b.jpg)
 
-Then on rw01 graylog can be accessed as well as logging in with the root account and password
 
+## Web interface
+Then on rw01 graylog can be accessed as well as logging in with the root account and password
 
 ![deliverable1](https://user-images.githubusercontent.com/61421800/151104942-95f3d95f-e0f0-40de-9bac-d7e2a7261d76.jpg)
 
@@ -146,4 +154,4 @@ One mistake was on web01 I had a typo in the file so none of the authpriv* logs 
 
  ![web01-file-edited](https://user-images.githubusercontent.com/61421800/151109025-73e126e8-817f-4398-8830-adaa76854b9b.png)
 
-Although I figured that I messed the file up because it wasn't sending ssh messages but I could send test messages.
+Although I figured that I messed the file up because it wasn't sending ssh messages but I could send test messages. After figuring out that issue, the rest of the lab was fairly simple.
