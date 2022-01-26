@@ -3,12 +3,12 @@
 Graylog is an open source logging system and it was installed on `log01`
 
 
-- [Install dependencies]()
-- [Install mongodb]()
-- [Install elasticsearch]()
-- [Install Graylog]()
-- [Web interface]()
-- [Reflection]()
+- [Install dependencies](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog#install-dependencies)
+- [Install mongodb](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog#install-mongodb)
+- [Install elasticsearch](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog#install-elasticsearch)
+- [Install Graylog](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog#install-graylog)
+- [Web interface](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog#web-interface)
+- [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350:-Setup-and-configuration-of-Graylog#reflection)
 
 ### Install dependencies 
 First install the packages with the command
