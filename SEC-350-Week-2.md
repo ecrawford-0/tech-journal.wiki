@@ -2,6 +2,9 @@
 
 For this week there were 2 labs. In the first one, more security controls were added such as adding ssh access with rsa keys from rw01 to fw01 and logging authorization events to web01 and fw01. For the second lab graylog was setup on log01 and the logs from web01 were sent to this logging software. 
 
+![Untitled Diagram drawio (1)](https://user-images.githubusercontent.com/61421800/151281437-380eddc9-308d-48b5-945a-23a646bff843.png)
+
+
 ## Lab 2.1 content:
 
  [Changes made on vyos machine](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350%3A-Vyos-Initial-Setup-and-Configuration#more-vyos-additions---done-in-week-2)
