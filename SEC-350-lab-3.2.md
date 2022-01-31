@@ -15,7 +15,8 @@ commit
 save
 ```
 
-![nat-rule](https://user-images.githubusercontent.com/61421800/151841823-28094923-b689-4c32-af2f-0192b8e9aa0b.PNG)
+![nat-rule](https://user-images.githubusercontent.com/61421800/151842475-8cc7b053-959c-445d-aa0b-5f77a3e8f0b2.PNG)
+
 
 
 Then add the corresponding LAN IPs for dns forwarding
@@ -26,9 +27,9 @@ set service dns forwarding allow-from 172.16.150.0/24
 commit
 save
 ```
-![dns-service](https://user-images.githubusercontent.com/61421800/151841936-37b17dac-552b-43cf-a254-4625c5b24806.PNG)
 
-** Note The extra from 172.17.150.2 was a mistake 
+![dns-service](https://user-images.githubusercontent.com/61421800/151842703-2648338e-7c4b-4813-83ff-86d33c394daf.PNG)
+
 
 Then wks01 can have outside connectivity
 
