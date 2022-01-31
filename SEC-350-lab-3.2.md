@@ -37,3 +37,32 @@ Then wks01 can have outside connectivity
 
 
 ![deliverable2](https://user-images.githubusercontent.com/61421800/151842114-a71e1926-4554-4f00-ac28-000fe722f1f2.PNG)
+
+
+## Setup fw01-mgmt
+
+![fw-mgmt-interfaces](https://user-images.githubusercontent.com/61421800/151843097-4c09e49f-c568-4865-a2ba-48259e4f2107.PNG)
+
+then setup hostname
+```
+configure
+set system hostn-name fw-mgmt-emily
+commit
+save
+```
+
+Setup interfaces
+```
+configure
+delete interfaces ethernet eth0 address dhcp
+delete interfaces ethernet eth1 address dhcp
+set interfaces ethernet eth0 address 172.16.150.3/24
+set interfaces ethernet eth1 address 172.16.200.2/28
+
+set interfaces ethernet eth0 description "EMILY-LAN"
+set interfaces ethernet eth1 description "EMILY-MGMT"
+```
+Then set static route
+```
+set protocols static route 0.0.0.0/0 next-hop 172.16.150.2
+```
