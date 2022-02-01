@@ -150,7 +150,7 @@ Then the failed logins will be recorded from web01
 To send the authpriv messages on fw01 the following command was used
 ```
 config 
-set system syslog host 172.16.50.5 facility level info
+set system syslog host 172.16.50.5 facility authpriv level info
 commit 
 save
 ```
