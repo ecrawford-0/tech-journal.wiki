@@ -150,7 +150,8 @@ First a keypair on `rw01` is generated with the following command
 ```
 ssh-keygen
 ```
-![generate-key-pair](https://user-images.githubusercontent.com/61421800/150823305-28db2085-c9a7-4042-83be-236bb01b9af8.jpg)
+![ssh-keygen-generate-key](https://user-images.githubusercontent.com/61421800/151903943-bc49d381-565f-4c7a-afc5-bff848dd82c7.jpg)
+
 
 Next ssh onto the fw01 machine using the `vyos` account
 Then create a new user and follow the general syntax
