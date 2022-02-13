@@ -1,3 +1,17 @@
+## Introduction 
+
+For this week RIP was setup on `fw01` and `fw-mgmt`. Then the firewall walls were enabled and had everything whitelisted and then only the necessary traffic through. Below is a screenshot of the current network map.
+
+
+![SEC350-week4 table drawio (3)](https://user-images.githubusercontent.com/61421800/153728094-987d4ed8-6b48-440e-be14-fba438f68755.png)
+
+
+### Sections 
+- [Setup RIP]()
+
+- [Reflections]()
+
+## Setting up RIP
 
 First delete the static route on fw01 to fw-mgmt
 
@@ -15,11 +29,13 @@ set protocols rip interface eth0
 set protocols rip network 172.16.200.0/28
 ```
 
+Next delete NAT from mgmt to LAN
 
 
 
-Deliverable 3
-On fw-mgmt change NAT from 172.16.200.0/28
+
+
+Finally on fw-mgmt change NAT from 172.16.200.0/28
 
 ```
 set nat source rule 20 description "NAT FROM MGMT to WAN"
@@ -33,14 +49,19 @@ save
 
 ## Lab 4.2
 
-update vyos 
+
+Both of the vyos machines are running firmware that has issues, so both were updated with the following commands 
 
 ```
 system add image https://s3.amazonaws.com/s3-us.vyos.io/rolling/current/vyos-1.4-rolling-202202030910-amd64.iso
 reboot
 ```
 
+## Firewall rules 
 
+
+### adding the whitelists 
+At the moment all traffic will be dropped, and logged. 
 Allow http traffic from WAN to DMZ on fw1
 ```
 configure
@@ -142,15 +163,51 @@ create the zones
 ```
 set zone-policy zone zone LAN interface eth0
 set zone-policy zone zone MGMT interface eth1
-
 ```
-###  create LAN-TO-MGMT firewall
+###  create 2 rules for LAN-TO-MGMT firewall
 
 
--- haven't done yet
+Add default drop
 ```
 set firewall name LAN-TO-MGMT default-action drop
 set firewall name LAN-TO-MGMT enable-default-log
+
+```
+
+Allow any established connections through
+```
+set firewall name LAN-TO-MGMT rule 1 action accept
+set firewall name LAN-TO-MGMT rule 1 state established enable
+set firewall name LAN-TO-MGMT rule 1 description "allow established connections through"
+commit 
+save
+```
+
+Allow logs from LAN to log01
+```
+set firewall name LAN-TO-MGMT rule 15 action accept
+set firewall name LAN-TO-MGMT rule 15 destination address 172.16.200.10
+set firewall name LAN-TO-MGMT rule 15 protocol udp
+set firewall name LAN-TO-MGMT rule 15 destination port 1514
+commit
+save
+```
+Allow ICMP to log01 from LAN
+```
+set firewall name LAN-TO-MGMT rule 20 action accept
+set firewall name LAN-TO-MGMT rule 20 destination address 172.16.200.10
+set firewall name LAN-TO-MGMT rule 20 protocol icmp
+commit
+save
 ```
 
 ### create MGMT-TO-LAN firewall
+This allows mgmt to initiate any connection
+
+```
+set firewall name MGMT-TO-LAN rule 1 action accept
+commit
+save
+```
+
+
