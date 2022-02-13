@@ -7,12 +7,13 @@ For this week RIP was setup on `fw01` and `fw-mgmt`. Then the firewall walls wer
 
 
 ### Sections 
-- [Setup RIP]()
-- [Updating Vyos]()
-- [Creating Firewall Zones]()
-- [Creating Firewall Rules]()
-- [Debugging Firewall Rules]()
-- [Reflections]()
+- [Setup RIP](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-4#setting-up-rip)
+- [Updating Vyos](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-4#updating-vyos)
+- [Creating Firewall Zones](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-4#creating-firewall-zones)
+- [Creating Firewall Rules](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-4#creating-firewall-rules)
+- [Debugging Firewall Rules](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-4#debugging-firewall-rules)
+- [Exporting Vyos Configuration](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-4#exporting-vyos-configuration)
+- [Reflections](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-4#reflections)
 
 ## Setting up RIP
 
@@ -303,7 +304,7 @@ Finally on rw01 the files were successfully moved over
 
 ![files-moved](https://user-images.githubusercontent.com/61421800/153778042-7eeec887-1bba-4eab-8d94-18f6d43651f1.jpg)
 
-Here are links to the [https://github.com/ecrawford-0/tech-journal/blob/master/SEC350/vyos-config/fw-01-config.txt) and the [fw-mgmt-configurations](https://github.com/ecrawford-0/tech-journal/blob/master/SEC350/vyos-config/fw-mgmt.txt)
+Here are links to the [fw01](journal/blob/master/SEC350/vyos-config/fw-01-config.txt) and the [fw-mgmt-configurations](https://github.com/ecrawford-0/tech-journal/blob/master/SEC350/vyos-config/fw-mgmt.txt)
 
 ## Reflections
 
