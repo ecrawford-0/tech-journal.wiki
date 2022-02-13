@@ -8,7 +8,10 @@ For this week RIP was setup on `fw01` and `fw-mgmt`. Then the firewall walls wer
 
 ### Sections 
 - [Setup RIP]()
-
+- [Updating Vyos]()
+- [Creating Firewall Zones]()
+- [Creating Firewall Rules]()
+- [Debugging Firewall Rules]()
 - [Reflections]()
 
 ## Setting up RIP
@@ -33,8 +36,6 @@ Next delete NAT from mgmt to LAN
 
 
 
-
-
 Finally on fw-mgmt change NAT from 172.16.200.0/28
 
 ```
@@ -46,9 +47,7 @@ commit
 save
 ```
 
-
-## Lab 4.2
-
+## Updating Vyos
 
 Both of the vyos machines are running firmware that has issues, so both were updated with the following commands 
 
@@ -57,12 +56,20 @@ system add image https://s3.amazonaws.com/s3-us.vyos.io/rolling/current/vyos-1.4
 reboot
 ```
 
-## Firewall rules 
+## Creating Firewall Zones
+
+fw-mgmt firewall zones created
+```
+set zone-policy zone zone LAN interface eth0
+set zone-policy zone zone MGMT interface eth1
+```
+
+## Creating Firewall Rules 
 
 
-### adding the whitelists 
-At the moment all traffic will be dropped, and logged. 
-Allow http traffic from WAN to DMZ on fw1
+### WAN-to-DMZ Rules
+
+WAN-to-DMZ Allow http traffic from WAN to DMZ on fw1
 ```
 configure
 set firewall name WAN-to-DMZ rule 10 action accept
@@ -83,6 +90,7 @@ set firewall name WAN-to-DMZ rule 20 description "Allow WAN Access to Web01 via 
 set firewall name WAN-to-DMZ rule 20 source address 10.0.17.13
 ```
 
+### DMZ-to-WAN
 Allow authorized connections from DMZ-to-WAN on fw1
 ```
 configure
@@ -92,6 +100,7 @@ commit
 save
 ```
 
+### DMZ-to-LAN
 Allow logging from DMZ-to-LAN on fw1
 ```
 configure
@@ -99,19 +108,6 @@ set firewall name DMZ-TO-LAN rule 10 action accept
 set firewall name DMZ-TO-LAN rule 10 destination port 1514
 set firewall name DMZ-TO-LAN rule 10 protocol udp
 set firewall name DMZ-TO-LAN rule 10 description "Allow LAN Access to DMZ"
-commit
-save
-```
-
-Allow LAN-TO-DMZ http
-```
-configure
-set firewall name LAN-TO-DMZ rule 10 action accept
-set firewall name LAN-TO-DMZ rule 10 destination address 172.16.50.3
-set firewall name LAN-TO-DMZ rule 10 destination port 80
-set firewall name LAN-TO-DMZ rule 10 protocol tcp
-set firewall name LAN-TO-DMZ rule 10 source address 172.16.150.0/24
-set firewall name LAN-TO-DMZ rule 10 description "Allow LAN access to web01"
 commit
 save
 ```
@@ -125,24 +121,36 @@ commit
 save
 ```
 
-Create firewall from LAN-TO-WAN
+
+### LAN-TO-DMZ
+Allow LAN-TO-DMZ http
+```
+configure
+set firewall name LAN-TO-DMZ rule 10 action accept
+set firewall name LAN-TO-DMZ rule 10 destination address 172.16.50.3
+set firewall name LAN-TO-DMZ rule 10 destination port 80
+set firewall name LAN-TO-DMZ rule 10 protocol tcp
+set firewall name LAN-TO-DMZ rule 10 source address 172.16.150.0/24
+set firewall name LAN-TO-DMZ rule 10 description "Allow LAN access to web01"
+commit
+save
+```
+
+
+### LAN-TO-WAN rules
+
+Allow everything from the LAN to WAN through
 ```
 configure
 set firewall name LAN-TO-WAN default-action drop
 set firewall name LAN-TO-WAN enable-default-log
 set zone-policy zone WAN from LAN firewall name LAN-TO-WAN
-commit
-save
-```
-
-Allow any connection from LAN to WAN
-```
 set firewall name LAN-TO-WAN rule 1 action accept
 commit
 save
 ```
 
-Create the WAN-TO-LAN firewall rule 
+### WAN-TO-LAN
 ```
 configure
 set firewall name WAN-TO-LAN default-action drop
@@ -158,16 +166,10 @@ set firewall name WAN-TO-LAN rule 1 action accept
 commit
 save
 ```
-## fw-mgmt 
-create the zones
-```
-set zone-policy zone zone LAN interface eth0
-set zone-policy zone zone MGMT interface eth1
-```
-###  create 2 rules for LAN-TO-MGMT firewall
 
 
-Add default drop
+###  LAN-TO-MGMT 
+
 ```
 set firewall name LAN-TO-MGMT default-action drop
 set firewall name LAN-TO-MGMT enable-default-log
@@ -201,7 +203,7 @@ commit
 save
 ```
 
-### create MGMT-TO-LAN firewall
+### MGMT-TO-LAN
 This allows mgmt to initiate any connection
 
 ```
@@ -209,5 +211,17 @@ set firewall name MGMT-TO-LAN rule 1 action accept
 commit
 save
 ```
+
+
+
+## Debugging Firewall Rules
+
+
+## Reflections
+
+
+At the moment all traffic will be dropped, and logged. 
+
+
 
 
