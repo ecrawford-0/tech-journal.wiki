@@ -1,3 +1,9 @@
+
+## Network map
+![image](https://user-images.githubusercontent.com/61421800/154364750-cc819af5-98fa-4edd-88fa-2e3b021399dc.png)
+
+
+
 This was the rule before tweaking the ssh service, it would accept ssh connections from all IPs, but could only be sshed in with ssh keys and not password
 
 ![image](https://user-images.githubusercontent.com/61421800/153895550-4cf1ed58-865a-41db-b1e6-d0fa8267897e.png)
@@ -56,3 +62,57 @@ set service ssh listen-address 172.16.200.2
 on wks it was attempted to rdp into fw-mgmt
 
 ![image](https://user-images.githubusercontent.com/61421800/153903424-dac50472-9dca-4a58-b635-99c784937860.png)
+
+On graylog this will be reflected with a failed login 
+
+![deliverable4](https://user-images.githubusercontent.com/61421800/154365347-176d11de-8869-41d2-943a-3ed02db612f1.jpg)
+
+
+trying to ssh from mgmt to web01 this will also fail
+
+![image](https://user-images.githubusercontent.com/61421800/154365877-ce68178a-ab4e-4c91-af8d-6fa16a326207.png)
+
+To allow ssh from mgmt to web01 the following commands were used on fw01 
+```
+set firewall name LAN-TO-DMZ rule 20 action accept
+set firewall name LAN-TO-DMZ rule 20 description "Allow mgmt access to web01"
+set firewall name LAN-TO-DMZ rule 20 destination address 172.16.50.3
+set firewall name LAN-TO-DMZ rule 20 destination port 22
+set firewall name LAN-TO-DMZ rule 20 protocol tcp
+set firewall name LAN-TO-DMZ rule rule source address 172.16.200.11
+```
+Then when trying to ssh into the machine it should work
+
+![image](https://user-images.githubusercontent.com/61421800/154367480-629fc136-584b-4e74-8536-c1b2f1019552.png)
+
+Next is to deal with the Network Time Protocol which is something that is currently being denied with the firewall rules. Below is a screenshot of this traffic being denied. It is coming from source IP `172.16.50.3` and destination port of `123/UDP` 
+
+![image](https://user-images.githubusercontent.com/61421800/154368121-1a15d6ae-a0c6-462f-9ee8-b0eb98f6defb.png)
+
+The following firewall rule was added on fw01 for DMZ-TO-WAN
+```
+set firewall name DMZ-to-WAN rule 10 action accept
+set firewall name DMZ-to-WAN rule 10 description "Allow web01 NTP requests"
+set firewall name DMZ-to-WAN rule 10 destination port 123
+set firewall name DMZ-to-WAN rule 10 protocol udp
+set firewall name DMZ-to-WAN rule 10 source address 172.16.50.3
+```
+After the rule for WAN-to-DMZ was added to allow established connections through
+```
+set firewall name WAN-to-DMZ rule 20 action accept 
+set firewall name WAN-to-DMZ rule 20 state established enable
+```
+
+After on web01 to check ntp was working the following command was used
+```
+sudo chronyc sources
+```
+If there were all 0s, then chronyc may need to be restarted
+
+![image](https://user-images.githubusercontent.com/61421800/154372754-d20c41e3-dcdf-4a94-ad01-f75b2326104b.png)
+
+## Reflections
+
+Somehow I missed applying the firewall rules to the zones on `mgmt` and didn't realize until any of the firewall rules weren't being logged, so I added the rules to appropriate zones. 
+
+![image](https://user-images.githubusercontent.com/61421800/154363929-d851dd32-8b9d-42f9-89c5-f154ab0b893b.png)
