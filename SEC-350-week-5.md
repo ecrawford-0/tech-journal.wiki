@@ -111,6 +111,49 @@ If there were all 0s, then chronyc may need to be restarted
 
 ![image](https://user-images.githubusercontent.com/61421800/154372754-d20c41e3-dcdf-4a94-ad01-f75b2326104b.png)
 
+## Windows Logging
+
+On the mgmt01 the following commands were used to sync the time on an administrator command prompt. 
+
+```
+w32tm /config /syncfromflags:manual /manualpeerlist:pool.ntp.org
+net stop w32time
+net start w32time
+w32tm /resync
+w32tm /query /source
+```
+
+```
+#
+# Windows PowerShell script for AD DS Deployment
+#
+
+Import-Module ADDSDeployment
+Install-ADDSForest `
+-CreateDnsDelegation:$false `
+-DatabasePath "C:\Windows\NTDS" `
+-DomainMode "WinThreshold" `
+-DomainName "emily.local" `
+-DomainNetbiosName "EMILY" `
+-ForestMode "WinThreshold" `
+-InstallDns:$true `
+-LogPath "C:\Windows\NTDS" `
+-NoRebootOnCompletion:$false `
+-SysvolPath "C:\Windows\SYSVOL" `
+-Force:$true
+```
+
+After its possible there will need to be some restarts, this can take some time for everything to change 
+
+Next before joining machines to the domain, the firewall rules need to be updated
+```
+set firewall name LAN-TO-MGMT rule 30 action accept
+
+```
+
+After join wks01 to the domain
+Change the dns server to the mgmt01's IP, then enter a domain admin credentials when prompted, after restart the machine.
+
 ## Reflections
 
 Somehow I missed applying the firewall rules to the zones on `mgmt` and didn't realize until any of the firewall rules weren't being logged, so I added the rules to appropriate zones. 
