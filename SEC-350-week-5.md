@@ -1,10 +1,14 @@
+## Introduction
+There were two labs this week, in the first lab ssh was setup from mgmt01 to both the firewalls, logs from fw-mgmt was setup, NTP was allowed. In the second lab AD DS was installed on mgmt01, sidecar for graylog was installed to allow winlog beats to be ingested into the stack.
 
-## Network map
+- [Current Network Map]()
+- 
+
+## Current Network map
 ![image](https://user-images.githubusercontent.com/61421800/154364750-cc819af5-98fa-4edd-88fa-2e3b021399dc.png)
 
-
-
-This was the rule before tweaking the ssh service, it would accept ssh connections from all IPs, but could only be sshed in with ssh keys and not password
+## Allow ssh from mgmt to fw01
+This was the rule before tweaking the ssh service on fw01, it would accept ssh connections from all IPs, but could only be sshed in with ssh keys and not password
 
 ![image](https://user-images.githubusercontent.com/61421800/153895550-4cf1ed58-865a-41db-b1e6-d0fa8267897e.png)
 
@@ -19,6 +23,8 @@ Then on `mgmt01` it is possible to ssh into the `fw01`
 
 ![image](https://user-images.githubusercontent.com/61421800/153896959-53ae5ce4-0a70-40be-bdb0-aad3bada50fa.png)
 
+## Sending test message from fw01 to log01 
+
 After a test message was sent from fw01 to log01 and can be viewed in graylog
 
 The following command was used to send the test message 
@@ -31,6 +37,7 @@ The message appearing in graylog
 
 ![image](https://user-images.githubusercontent.com/61421800/153897907-e88213f5-7741-43df-86dc-2985a1633936.png)
 
+## Vyos Syslog settings updated 
 Next the syslog settings were changed, below is a screenshot of what they looked before
 
 ![image](https://user-images.githubusercontent.com/61421800/153898336-f4da186e-77e3-4b05-b8bd-a26412d8c90d.png)
@@ -46,6 +53,7 @@ set system syslog host 172.16.200.10 facility kern level debug
 set system syslog host 172.16.200.10 format octet-counted
 set system syslog host 172.16.200.10 port 1514
 ```
+## Restricting more SSH access 
 
 Also the ssh functionality from rw01 to web01 has been deleted on the WAN-to-DMZ, if not already deleted and now the ssh connection will fail
 
@@ -85,6 +93,7 @@ Then when trying to ssh into the machine it should work
 
 ![image](https://user-images.githubusercontent.com/61421800/154367480-629fc136-584b-4e74-8536-c1b2f1019552.png)
 
+## Allow NTP through firewall
 Next is to deal with the Network Time Protocol which is something that is currently being denied with the firewall rules. Below is a screenshot of this traffic being denied. It is coming from source IP `172.16.50.3` and destination port of `123/UDP` 
 
 ![image](https://user-images.githubusercontent.com/61421800/154368121-1a15d6ae-a0c6-462f-9ee8-b0eb98f6defb.png)
@@ -122,7 +131,7 @@ net start w32time
 w32tm /resync
 w32tm /query /source
 ```
-
+After AD DS is installed, the gui can be used for installing which is pretty simple. There was also a powershell script for deployment as well.
 ```
 #
 # Windows PowerShell script for AD DS Deployment
@@ -150,6 +159,7 @@ Next before joining machines to the domain, the firewall rules need to be update
 set firewall name LAN-TO-MGMT rule 30 action accept
 
 ```
+## Join to domain 
 
 After join wks01 to the domain
 Change the dns server to the mgmt01's IP, then enter a domain admin credentials when prompted, after restart the machine.
@@ -164,6 +174,8 @@ Add-DnsServerPrimaryZone -NetworkID "172.16.200.0/28" -ReplicationScope "Domain"
 ![image](https://user-images.githubusercontent.com/61421800/154813306-fe646fc0-17ee-41d9-8d8b-5e8d99c434a2.png)
 
 ## Add A records and PTR DNS records 
+
+Below are commands to add the A records and PTR records for dns: alternatively the gui can be used. For this way Create the Reverse Lookup Zone first then create the A records. 
 
 - web01
 ```
@@ -195,7 +207,6 @@ Add-DnsServerResourceRecordPtr -Name "10" -ZoneName "0.200.16.172.in-addr.arpa" 
 On log01 the dns server was changed to be mgmt. 
 
 To check that dns was all setup wks01 was used.
- 
 
 ![image](https://user-images.githubusercontent.com/61421800/154815559-9c91fb05-a2af-4ebe-a73d-60ff43b07f42.png)
 
@@ -240,7 +251,7 @@ cd 'C:\Program Files\Graylog\sidecar\'
 ./graylog-sidecar.exe -service start
 ```
 
-Then if everything went right, on the sidecards overview the token should appear for mgmt01
+Then if everything went right, on the sidecars overview the token should appear for mgmt01
 
 ![image](https://user-images.githubusercontent.com/61421800/154820194-ff94823b-0f0d-47de-a58f-821652d5da1c.png)
 
@@ -265,8 +276,10 @@ Going back will show there are the window logs from mgmt being sent now
 ![image](https://user-images.githubusercontent.com/61421800/154820553-e430f780-4fea-48fe-bb46-5d095da65a65.png)
 
 
-## Reflections
-
-Somehow I missed applying the firewall rules to the zones on `mgmt` and didn't realize until any of the firewall rules weren't being logged, so I added the rules to appropriate zones. 
+## Reflection
+For the first lab I somehow I missed applying the firewall rules to the zones on `mgmt` and didn't realize until any of the firewall rules weren't being logged, so I added the rules to appropriate zones. 
 
 ![image](https://user-images.githubusercontent.com/61421800/154363929-d851dd32-8b9d-42f9-89c5-f154ab0b893b.png)
+
+For the second lab there were a few issues. First was my previous notes from setting up AD/DNS did not include any screenshots. But I luckily I was able to follow what I was doing. Also I had a lot of weird issues trying to setup sidecar for some reason. First the service would not start up because it wouldn't start up in a reasonable amount of time. To fix this issue I uninstalled the Graylog sidecar service and had to re-install it a few times before it didn't throw that particular error. Then After I fixed that issue there was another issue where I would set everything up, and it looked liked it was working but the token wasn't being used and I looked at the sidecar logs and it was giving 401 unauthorized. This told me that the token was incorrect, even though I generated the token several times at this point. I regenerated a new token and it worked that time and I didn't do anything different.   
+
