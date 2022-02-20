@@ -1,8 +1,23 @@
 ## Introduction
 There were two labs this week, in the first lab ssh was setup from mgmt01 to both the firewalls, logs from fw-mgmt was setup, NTP was allowed. In the second lab AD DS was installed on mgmt01, sidecar for graylog was installed to allow winlog beats to be ingested into the stack.
 
-- [Current Network Map]()
-- 
+- [Current Network Map](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#current-network-map)
+- [Updated fw01 and fw-mgmt configurations]() 
+- [Allow ssh from mgmt to fw01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#allow-ssh-from-mgmt-to-fw01)
+- [Sending test message from fw01 to log01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#sending-test-message-from-fw01-to-log01)
+- [Vyos Syslog settings updated](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#sending-test-message-from-fw01-to-log01)
+- [Restricting more SSH access](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#restricting-more-ssh-access)
+- [Allow NTP through firewall](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#allow-ntp-through-firewall)
+- [Sync Time](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#sync-time)
+- [AD DS](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#ad-ds)
+- [Add DNS via powershell for LAN, MGMT, and DMZ](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#add-dns-records-via-powershell-for-lan-mgmt-and-dmz)
+- [Add A records and PTR DNS records](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#add-dns-records-via-powershell-for-lan-mgmt-and-dmz)
+- [Sidecar](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#sidecar)
+- [Collector configuration](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#collector-configuration)
+- [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#reflection)
+
+
+
 
 ## Current Network map
 ![image](https://user-images.githubusercontent.com/61421800/154364750-cc819af5-98fa-4edd-88fa-2e3b021399dc.png)
@@ -120,7 +135,7 @@ If there were all 0s, then chronyc may need to be restarted
 
 ![image](https://user-images.githubusercontent.com/61421800/154372754-d20c41e3-dcdf-4a94-ad01-f75b2326104b.png)
 
-## Windows Logging
+## Sync time
 
 On the mgmt01 the following commands were used to sync the time on an administrator command prompt. 
 
@@ -131,7 +146,11 @@ net start w32time
 w32tm /resync
 w32tm /query /source
 ```
-After AD DS is installed, the gui can be used for installing which is pretty simple. There was also a powershell script for deployment as well.
+## AD DS 
+
+After AD DS is installed, the gui can be used for installing which is pretty simple. There was also a powershell script for deployment as well. Previous links to AD DS documentation [here](https://github.com/ecrawford-0/tech-journal/wiki/SYS-255-Week-5#part-2-set-up-dhcp-and-adds) and [here](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-1/#step-2-ad01-and-setup-of-emilylocal-domain)
+
+
 ```
 #
 # Windows PowerShell script for AD DS Deployment
@@ -157,9 +176,10 @@ After its possible there will need to be some restarts, this can take some time 
 Next before joining machines to the domain, the firewall rules need to be updated
 ```
 set firewall name LAN-TO-MGMT rule 30 action accept
-
+set firewall name LAN-TO-MGMT rule 30 description "Allow 172.16.150 -172.16.150.100 connection to MGMT"
+set firewall name LAN-TO-MGMT rule 30 destination address 172.16.200.11
+set firewall name LAN-TO-MGMT rule 30 source address 172.16.150.50-172.16.150.100
 ```
-## Join to domain 
 
 After join wks01 to the domain
 Change the dns server to the mgmt01's IP, then enter a domain admin credentials when prompted, after restart the machine.
