@@ -90,5 +90,9 @@ Now ssh should be setup, but rw01 does not know how to get to jump. The followin
 ![image](https://user-images.githubusercontent.com/61421800/155004546-f84deb36-4bb9-467f-9bc4-1db33ad62979.png)
 
 Then the firewall rule from WAN-to-DMZ was also updated
+![image](https://user-images.githubusercontent.com/61421800/155019350-3f7a42f7-81ac-4086-8e6f-dc73fde6d1f7.png)
 
+Then when sshing from rw01 to jump it will go through, but will show an error because the connection is going to another server. To fix this the known host file was deleted. 
+
+![image](https://user-images.githubusercontent.com/61421800/155019309-32931cec-0282-4a81-bd30-5870d257fda8.png)
 
