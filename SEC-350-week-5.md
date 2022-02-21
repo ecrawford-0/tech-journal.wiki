@@ -2,7 +2,7 @@
 There were two labs this week, in the first lab ssh was setup from mgmt01 to both the firewalls, logs from fw-mgmt was setup, NTP was allowed. In the second lab AD DS was installed on mgmt01, sidecar for graylog was installed to allow winlog beats to be ingested into the stack.
 
 - [Current Network Map](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#current-network-map)
-- [Updated fw01 and fw-mgmt configurations]() 
+- [Updated fw01 and fw-mgmt configurations](https://github.com/ecrawford-0/tech-journal/tree/master/SEC350/vyos-config/week5) 
 - [Allow ssh from mgmt to fw01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#allow-ssh-from-mgmt-to-fw01)
 - [Sending test message from fw01 to log01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#sending-test-message-from-fw01-to-log01)
 - [Vyos Syslog settings updated](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-5#sending-test-message-from-fw01-to-log01)
