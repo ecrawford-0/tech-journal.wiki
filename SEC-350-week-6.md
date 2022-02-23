@@ -87,12 +87,47 @@ After I changed the permissions for the authorized keys and ssh file to be more 
 
 Now ssh should be setup, but rw01 does not know how to get to jump. The following port forwarding rule was added on fw01
 
-![image](https://user-images.githubusercontent.com/61421800/155004546-f84deb36-4bb9-467f-9bc4-1db33ad62979.png)
+![image](https://user-images.githubusercontent.com/61421800/155244557-a28de4de-956a-4a3c-9bf3-ab550a51162a.png)
+
 
 Then the firewall rule from WAN-to-DMZ was also updated
 ![image](https://user-images.githubusercontent.com/61421800/155019350-3f7a42f7-81ac-4086-8e6f-dc73fde6d1f7.png)
+
+## Passwordless ssh
+
+First the user `emily` was created on jumpbox without a password using the following command
+```
+sudo adduser emily --disabled-password
+```
+![image](https://user-images.githubusercontent.com/61421800/155244811-242bd8ff-bf95-41e8-bac3-c26eb9315aaa.png)
+
+After that I created the .ssh folder for the `emily` user, and moved the keys over with copy paste via putty terminals open on both rw01 and jump, then finally changed the keys ownership to be appropriate
+
+![image](https://user-images.githubusercontent.com/61421800/155246933-a4af2902-1566-462c-879e-211f84272b58.png)
 
 Then when sshing from rw01 to jump it will go through, but will show an error because the connection is going to another server. To fix this the known host file was deleted. 
 
 ![image](https://user-images.githubusercontent.com/61421800/155019309-32931cec-0282-4a81-bd30-5870d257fda8.png)
 
+Finally passwordless ssh will work as expected.
+
+![image](https://user-images.githubusercontent.com/61421800/155246163-31694354-e9a3-4865-9809-63f4ef309751.png)
+
+
+## Creating passwordless user for mgmt01 
+
+A named admin account was created on jumpbox for mgmt to use. This account was named `emily-crawford`
+
+![image](https://user-images.githubusercontent.com/61421800/155248809-1432d662-615b-48ca-b7a7-cb3fe94caf42.png)
+
+## Rsyslog on jump
+
+Both auth and authpriv messages were sent to be logged. Also the [high precision timestamps](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-standardizing-timezones) were sent.
+
+![image](https://user-images.githubusercontent.com/61421800/155250837-135943fd-d933-4d6f-9a65-6ca2259d3c92.png)
+
+
+
+![image](https://user-images.githubusercontent.com/61421800/155250341-03eec588-ca6b-46f9-9d35-b74b1b9a9d36.png)
+
+  
