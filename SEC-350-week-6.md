@@ -133,6 +133,10 @@ Both auth and authpriv messages were sent to be logged. Also the [high precision
 
 ![image](https://user-images.githubusercontent.com/61421800/155250837-135943fd-d933-4d6f-9a65-6ca2259d3c92.png)
 
+On rw01 a few failed logins were made, before a successful one was made
+
+![image](https://user-images.githubusercontent.com/61421800/155442343-06fce8d0-d208-4ddf-924b-16f08aa016d2.png)
+
 Then when viewing on graylog both the success and failure logins are being captured.
 
 ![image](https://user-images.githubusercontent.com/61421800/155250341-03eec588-ca6b-46f9-9d35-b74b1b9a9d36.png)
