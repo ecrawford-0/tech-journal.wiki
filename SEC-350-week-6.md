@@ -1,12 +1,20 @@
 
 ## Introduction
 
+For this week rw01 was locked down by removing static route. Port forwarding was setup on fw01, a new jumpbox was setup and could be logged in via public keys. 
 
-![SEC350-week4 table drawio (3)](https://user-images.githubusercontent.com/61421800/153728094-987d4ed8-6b48-440e-be14-fba438f68755.png)
+![SEC350-week4 table drawio (3) drawio (1)](https://user-images.githubusercontent.com/61421800/155439119-c6a557ce-33fc-434c-865f-138e865ce107.png)
 
 - [Remove static routes on rw01]()
 - [Port forwarding]()
 - [Setup Jumpbox]() 
+   - [netplan config setup](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-5/#step-1-networking-and-rename-machine)
+- [Allow mgmt01 to ssh into any machine]()
+- [Setup ssh access from rw01 to jump]()
+- [SSH port forwarding]()
+- [Passwordless account]()
+- [Rsyslog on jump]()
+- [Reflection]()
 ## Remove static routes on rw01 
 
 At the moment rw01 has too much internal knowledge of the network with the static route, this needs to be removed with the following command 
@@ -93,7 +101,7 @@ Now ssh should be setup, but rw01 does not know how to get to jump. The followin
 Then the firewall rule from WAN-to-DMZ was also updated
 ![image](https://user-images.githubusercontent.com/61421800/155019350-3f7a42f7-81ac-4086-8e6f-dc73fde6d1f7.png)
 
-## Passwordless ssh
+## Passwordless account 
 
 First the user `emily` was created on jumpbox without a password using the following command
 ```
@@ -114,8 +122,6 @@ Finally passwordless ssh will work as expected.
 ![image](https://user-images.githubusercontent.com/61421800/155246163-31694354-e9a3-4865-9809-63f4ef309751.png)
 
 
-## Creating passwordless user for mgmt01 
-
 A named admin account was created on jumpbox for mgmt to use. This account was named `emily-crawford`
 
 ![image](https://user-images.githubusercontent.com/61421800/155248809-1432d662-615b-48ca-b7a7-cb3fe94caf42.png)
@@ -126,8 +132,11 @@ Both auth and authpriv messages were sent to be logged. Also the [high precision
 
 ![image](https://user-images.githubusercontent.com/61421800/155250837-135943fd-d933-4d6f-9a65-6ca2259d3c92.png)
 
-
+Then when viewing on graylog both the success and failure logins are being captured.
 
 ![image](https://user-images.githubusercontent.com/61421800/155250341-03eec588-ca6b-46f9-9d35-b74b1b9a9d36.png)
 
-  
+
+## Reflection
+
+For this lab it was pretty straight-forward. The only real issues was for the port forwarding I put the wrong IP address for ssh so it would try connect to the apache web server instead of the jumpbox. This was because I more or less copied the webserver port forwarding rule and forgot to change the IP address. Although this was a pretty easy fix. The only other small issue was that I mistyped the port to send the logs to, but I found the issue pretty quick from looking at the logs that showed it was being blocked because of the wrong port I wrote. Other than that this week was pretty easy. 
