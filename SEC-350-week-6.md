@@ -5,16 +5,16 @@ For this week rw01 was locked down by removing static route. Port forwarding was
 
 ![SEC350-week4 table drawio (3) drawio (1)](https://user-images.githubusercontent.com/61421800/155439119-c6a557ce-33fc-434c-865f-138e865ce107.png)
 
-- [Remove static routes on rw01]()
-- [Port forwarding]()
-- [Setup Jumpbox]() 
+- [Remove static routes on rw01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-6#remove-static-routes-on-rw01)
+- [Port forwarding](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-6#port-forwarding)
+- [Setup Jumpbox](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-6#setup-jumpbox) 
    - [netplan config setup](https://github.com/ecrawford-0/SYS265-tech-journal/wiki/Week-5/#step-1-networking-and-rename-machine)
-- [Allow mgmt01 to ssh into any machine]()
-- [Setup ssh access from rw01 to jump]()
-- [SSH port forwarding]()
-- [Passwordless account]()
-- [Rsyslog on jump]()
-- [Reflection]()
+- [Allow mgmt01 to ssh into any DMZ server](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-6/#allow-mgmt01-to-ssh-into-dmz-server)
+- [Setup ssh access from rw01 to jump](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-6#setup-ssh-access-from-rw01-to-jump)
+- [SSH port forwarding](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-6#ssh-port-forwarding)
+- [Passwordless account](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-6#passwordless-account)
+- [Rsyslog on jump](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-6#rsyslog-on-jump)
+- [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-6#reflection)
 ## Remove static routes on rw01 
 
 At the moment rw01 has too much internal knowledge of the network with the static route, this needs to be removed with the following command 
@@ -65,14 +65,15 @@ Then with everything setup this is what the following looks like
 
 ![image](https://user-images.githubusercontent.com/61421800/154991247-70417470-c654-4a3b-a88d-1393aac5c886.png)
 
-## Allow mgmt01 to ssh into any machine
-
+## Allow mgmt01 to ssh into DMZ server
 The firewall rule on fw-mgmt is edited to allow mgmt01 to ssh into any server on the dmz on fw01, the LAN-TO-DMZ on fw01 was edited slightly to have the entire destination address 
 
 ```
 delete firewall name LAN-TO-DMZ rule 20 destination address 
 set firewall name LAN-TO-DMZ rule 20 description "allow mgmt to dmz"
 ```
+![image](https://user-images.githubusercontent.com/61421800/155441320-b3f94041-1ce6-4c8e-ab56-f5ba19fcca58.png)
+
 
 ## Setup ssh access from rw01 to jump
 
