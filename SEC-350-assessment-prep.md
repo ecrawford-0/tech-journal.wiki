@@ -47,6 +47,12 @@ change the `/etc/hosts` file as well
 sudo hostnamectl set-hostname nginx01-emily
 ```
 
+A named admin user was created as well
+```
+sudo adduser emily-crawford
+sudo usermod -aG sudo emily-crawford
+sudo usermod -aG adm emily-crawford
+```
 
 change firewall rules to allow nginx01 through on fw1/edge01 to install nginx
 ```
@@ -79,23 +85,54 @@ sudo systemctl restart nginx
 
 ![image](https://user-images.githubusercontent.com/61421800/156026992-88493dad-c62b-42d9-897e-0222c674a903.png)
 
-Make sure mgmt01 can ssh into machine
+
+![image](https://user-images.githubusercontent.com/61421800/156475526-61242b05-b763-41d5-a3a2-5df33c1e4c96.png)
+
+Send user,auth, and authpriv log auth to log01/graylog 
+
+![image](https://user-images.githubusercontent.com/61421800/156479505-96217821-7f38-4115-82d2-4eb74d02ec1c.png)
+
+- Make sure mgmt01 can ssh into machine
 
 ![image](https://user-images.githubusercontent.com/61421800/156029463-2b9ee4b6-652d-4368-b74c-db502cd2fa80.png)
 
 
-Allow ping from 
+- Allow ping from nginx server to log01
 
-bash script for nginx setup? 
+```
+set firewall name LAN-TO-DMZ rule 30 action accept 
+set firewall name LAN-TO-DMZ rule 30 description "Allow ping from mgmt -> log01"
+set firewall name LAN-TO-DMZ rule 30 destination address 172.16.50.5
+set firewall name LAN-TO-DMZ rule 30 protocol icmp
+set firewall name LAN-TO-DMZ rule 30 source address 172.16.200.10
+```
+![image](https://user-images.githubusercontent.com/61421800/156475048-aa25d0cb-a98e-4beb-826e-c2fef65ee771.png)
+
+
+- todo: bash script for nginx setup? 
 
 
 
 ###  passwordless login from windows machine
-This was done on mgmt01 to web01. Putty Key Generator was used 
+This was done on mgmt01 to web01. The following command was used 
+```
+ssh-keygen
+``` 
+![image](https://user-images.githubusercontent.com/61421800/156491724-261c2302-6ef3-436b-984b-93a2acd9b113.png)
 
-![image](https://user-images.githubusercontent.com/61421800/156015793-9a0ce1a1-0608-415b-964a-4df039066522.png)
 
-The public and private keys were generated
+Then the public key was uploaded to github 
 
-![image](https://user-images.githubusercontent.com/61421800/156015902-5116d644-7215-4c78-b6f9-1561b43e17d0.png)
+![image](https://user-images.githubusercontent.com/61421800/156493681-1d0133f5-2f89-4f33-9d29-065b76f966ff.png)
+
+
+Then stuff for copying the key over to a linux system I modified a [pre-existing bash script](https://github.com/ecrawford-0/tech-journal/blob/master/SEC350/assessment-prep/mgmt01/create-ssh-user.sh) that would create a user that could be logged in via ssh keys. 
+
+![image](https://user-images.githubusercontent.com/61421800/156493295-9ed0fd50-e24c-4a46-af9c-af823ac62125.png)
+
+
+
+from mgmt passwordless ssh login to rw01 which worked 
+
+![image](https://user-images.githubusercontent.com/61421800/156492348-ed890d72-0882-481c-a3e1-e97401585dcd.png)
 
