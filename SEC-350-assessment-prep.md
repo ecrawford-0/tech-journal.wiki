@@ -239,7 +239,7 @@ Then when viewing on graylog when a dhcp lease is renewed the following is found
 
 ## edge01
 
-
+- follow commands from [here](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-edge01)
 get networking up, making mgmt and wks01 can ping out to google.com
 
 ## dhcp01
