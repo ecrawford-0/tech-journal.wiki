@@ -137,7 +137,6 @@ Then stuff for copying the key over to a linux system I modified a [pre-existing
 ![image](https://user-images.githubusercontent.com/61421800/156493295-9ed0fd50-e24c-4a46-af9c-af823ac62125.png)
 
 
-
 from mgmt passwordless ssh login to rw01 which worked 
 
 ![image](https://user-images.githubusercontent.com/61421800/156492348-ed890d72-0882-481c-a3e1-e97401585dcd.png)
@@ -221,6 +220,23 @@ Then when viewing on graylog when a dhcp lease is renewed the following is found
 
 - turn on all machines, start moving them to the correct interfaces
 
+
+## traveler
+
+- login with champuser
+- do any setup when login in
+- set ip address:`10.0.17.13/24`, default gateway 
+
+![image](https://user-images.githubusercontent.com/61421800/156972214-f1a25205-8e52-450e-aaa0-dba72fcf2b78.png)
+
+-  control panel -> network and internet -> network and sharing center -> ethernet0 status -> properties
+- add local admin user: type `lusrmgr` 
+- change hostname
+- restart
+- finish setting up `edge01`
+- generate ssh keys
+- login to github, upload the public keys
+
 ## edge01
 
 
@@ -240,7 +256,6 @@ get networking up, making mgmt and wks01 can ping out to google.com
 
 ## nginx01 
 
-
 - move to dmz interface
 - set ips with netplan
 - `sudo netplan apply`
@@ -250,16 +265,7 @@ get networking up, making mgmt and wks01 can ping out to google.com
 - `chmod +x dhcp-setup.sh`
 - `reboot
 
-## traveler
 
-- login with champuser
-- do any setup when login in
-- set ip address: control panel -> network and internet -> network and sharing center -> ethernet0 status -> properties
-- add local admin user: type `lusrmgr` 
-- change hostname
-- restart
-- generate ssh keys
-- login to github, upload the public keys
 
 
 
