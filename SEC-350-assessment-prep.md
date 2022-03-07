@@ -1,8 +1,12 @@
+New network map to follow 
 
-Current network map 
+![SEC350-week4 table drawio (3) drawio (1) drawio](https://user-images.githubusercontent.com/61421800/156954545-b619ad13-d547-4db5-98a5-63fc4c8cbc42.png)
 
-![SEC350-week4 table drawio (3) drawio (1)](https://user-images.githubusercontent.com/61421800/155439119-c6a557ce-33fc-434c-865f-138e865ce107.png)
-
+- [possible steps to follow](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-assessment-prep/#steps-for-assessment-to-follow) 
+  - [edge01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-assessment-prep/#edge01)
+  - [dhcp01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-assessment-prep/#dhcp01)
+  - [traveler](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-assessment-prep/#traveler)
+# Practice
 
 Worked with: 
 - fw01-emily (acted as edge)
@@ -106,6 +110,7 @@ set firewall name LAN-TO-DMZ rule 30 destination address 172.16.50.5
 set firewall name LAN-TO-DMZ rule 30 protocol icmp
 set firewall name LAN-TO-DMZ rule 30 source address 172.16.200.10
 ```
+
 ![image](https://user-images.githubusercontent.com/61421800/156475048-aa25d0cb-a98e-4beb-826e-c2fef65ee771.png)
 
 
@@ -118,6 +123,7 @@ This was done on mgmt01 to web01. The following command was used
 ```
 ssh-keygen
 ``` 
+
 ![image](https://user-images.githubusercontent.com/61421800/156491724-261c2302-6ef3-436b-984b-93a2acd9b113.png)
 
 
@@ -135,4 +141,126 @@ Then stuff for copying the key over to a linux system I modified a [pre-existing
 from mgmt passwordless ssh login to rw01 which worked 
 
 ![image](https://user-images.githubusercontent.com/61421800/156492348-ed890d72-0882-481c-a3e1-e97401585dcd.png)
+
+
+
+## DHCP server setup
+
+- move to LAN interface
+- change IP address 
+
+`/etc/netplan0/00-installer-config.yaml`
+
+![image](https://user-images.githubusercontent.com/61421800/156959638-6f776b37-ef5a-416a-b691-4ea0e05f8fc1.png)
+
+```
+sudo netplan apply
+```
+
+- change hostname
+
+![image](https://user-images.githubusercontent.com/61421800/156943597-5945574b-2058-4084-8e6f-18f5b4ead73c.png)
+
+![image](https://user-images.githubusercontent.com/61421800/156943619-4f6d45f1-3651-462c-8b1a-6c9c89a022f6.png)
+
+```
+sudo hostnamectl set-hostname dhcp01-emily
+```
+
+- make named sudo user
+
+```
+sudo adduser emily-crawford
+sudo usermod -aG sudo emily-crawford
+sudo usermod -aG adm emily-crawford
+```
+
+### install DHCP 
+
+```
+sudo apt install isc-dhcp-server -y
+```
+
+edit `/etc/dhcp/dhcpd.conf`
+
+![image](https://user-images.githubusercontent.com/61421800/156946008-f322553a-8942-47f6-9c33-c34819001837.png)
+
+edit `/etc/default/isc-dhcp-server`
+
+![image](https://user-images.githubusercontent.com/61421800/156946088-a1530b32-524d-4e97-b1d8-f99ac4cfec08.png)
+
+
+After dhcp was setup and running did a test with wks01. The screenshot below is of wks01 network config info before using dhcp 
+
+![image](https://user-images.githubusercontent.com/61421800/156946630-7277e753-9fff-434b-8050-a8b2d008bf1c.png)
+
+Then after 
+
+![image](https://user-images.githubusercontent.com/61421800/156953221-0f8328c3-aac6-413c-8504-87925daff46f.png)
+
+
+### send log events to log01
+
+- `/etc/dhcp/dhcpd/conf`
+
+![image](https://user-images.githubusercontent.com/61421800/156953054-448960e9-40ef-4a72-8811-3da173d8d3fd.png)
+
+
+
+-`/etc/rsyslog.d/sec350.conf`
+
+![image](https://user-images.githubusercontent.com/61421800/156952984-9a98f882-03cb-4c3a-9ab2-104aa4dcbd9b.png)
+
+
+Then when viewing on graylog when a dhcp lease is renewed the following is found on graylog
+
+![image](https://user-images.githubusercontent.com/61421800/156952768-342a621c-da41-475d-b994-314e5c748e0f.png)
+
+
+# Steps for assessment to follow 
+
+- turn on all machines, start moving them to the correct interfaces
+
+## edge01
+
+
+get networking up, making mgmt and wks01 can ping out to google.com
+
+## dhcp01
+
+- move to lan interface
+- set ips with netplan
+
+- `sudo netplan apply`
+- make sure there is networking 
+- `git clone https://github.com/ecrawford-0/tech-journal`
+- `cd tech-journal/SEC350/assessment/prep/dhcp/`
+- `chmod +x dhcp-setup.sh`
+- `reboot
+
+## nginx01 
+
+
+- move to dmz interface
+- set ips with netplan
+- `sudo netplan apply`
+- make sure there is networking 
+- `git clone https://github.com/ecrawford-0/tech-journal`
+- `cd tech-journal/SEC350/assessment/prep/dhcp/`
+- `chmod +x dhcp-setup.sh`
+- `reboot
+
+## traveler
+
+- login with champuser
+- do any setup when login in
+- set ip address: control panel -> network and internet -> network and sharing center -> ethernet0 status -> properties
+- add local admin user: type `lusrmgr` 
+- change hostname
+- restart
+- generate ssh keys
+- login to github, upload the public keys
+
+
+
 
