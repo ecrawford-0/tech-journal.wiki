@@ -88,9 +88,10 @@ set system syslog global facility protocols level 'debug'
 set system syslog host 172.16.200.10 facility kern level 'debug'
 set system syslog host 172.16.200.10 format octet-counted
 set system syslog host 172.16.200.10 port '1514'
+set service ssh listen-address '172.16.150.2'
 ```
 
-## Firewalls 
+## Set the firewalls up 
 
 ## WAN-TO-DMZ
 ```
