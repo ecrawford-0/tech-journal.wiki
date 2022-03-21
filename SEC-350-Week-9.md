@@ -2,6 +2,21 @@
 
 For this week wireguard was installed on traveler and when connected to the vpn, it can rdp into mgmt. Below is current network map including vpn connection. 
 
+![network-map drawio (1)](https://user-images.githubusercontent.com/61421800/159336671-3834519b-008e-4f4b-999a-3378c2e89836.png)
+
+
+
+- [Install and config wireguard client on traveler](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#install-and-config-wireguard-client-on-traveler)
+- [Create new firewall rules on edge01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#create-new-firewall-rules)
+- [Set VPN zones](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#set-vpn-zones)
+- [fw-mgmt](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#fw01-mgmt)
+- [Allow RDP on mgmt](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#allow-rdp)
+- [RDP traveler ->mgmt-emily](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#rdp-traveler---mgmt-emily)
+- [Command to pull configuration that can be used to rebuild the firewall](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#rdp-traveler---mgmt-emily)
+    - [edge01 configuration commands](https://github.com/ecrawford-0/tech-journal/blob/master/SEC350/vyos-config/week9/edge01-configuration-commands.txt)
+    - [edge01 all configuration](https://github.com/ecrawford-0/tech-journal/blob/master/SEC350/vyos-config/week9/edge01-configuration-all.txt)
+    - [fw-mgmt configuration commands](https://github.com/ecrawford-0/tech-journal/blob/master/SEC350/vyos-config/week9/fw-mgmt-configurations-commands.txt)
+    - [fw-mgmt all configuration](https://github.com/ecrawford-0/tech-journal/blob/master/SEC350/vyos-config/week9/fw-mgmt-configuration.txt)
 ## Install and config wireguard client on traveler 
 
 Wireguard was installed on traveler
