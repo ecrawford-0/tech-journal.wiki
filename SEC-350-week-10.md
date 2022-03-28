@@ -59,8 +59,38 @@ sudo ./easyrsa init-pki
 
 ![image](https://user-images.githubusercontent.com/61421800/160440251-d3cbe026-9ba2-4474-a441-7586593d3f92.png)
 
+Then edit the `openssl-easyrsa.conf` file as `root` and change it so countryName, stateOrProvinceName, localityName, organizationName, organizationalUnitName, and emailAddress are all switched to be supplied, so when the CA cert is generated these values will be asked. Finally build the CA with the following command 
+
+ 
 
 ```
-sudo ./easyrsa build-ca
+sudo ./easyrsa --req-c="US" --req-st="Vermont" --req-city="Burlington" --req-org="Champlain College" --req-email="admin@sec350.net" --req-ou="SEC350" build-ca
 ```
-![image](https://user-images.githubusercontent.com/61421800/160441367-9d1615fd-72b1-4587-bac4-755a299de958.png)
+![image](https://user-images.githubusercontent.com/61421800/160468238-c7237420-4cf2-4f64-913f-d3b49f8781cd.png)
+
+## generate CRS on nginx
+
+Allow nginx server outside connectivity to download packages. Edge01 was updated 
+
+![image](https://user-images.githubusercontent.com/61421800/160470631-8205b79b-d735-4041-878c-dbc6aeb7ca70.png)
+
+Then install `easy-rsa` onto the machine 
+
+```
+sudo apt install easy-rsa
+```
+
+Create a directory in `/etc/easy-rsa/, Then move the scripts to the `/etc/easy-rsa/` directory with the command
+```
+sudo cp -air /usr/share/easy-rsa/* /etc/easy-rsa/
+``` 
+initiate pki
+```
+sudo ./easyrsa init-pki
+```
+generate the certificate request
+```
+sudo ./easyrsa gen-req nginx01-emily nopass
+```
+
+![image](https://user-images.githubusercontent.com/61421800/160474555-0b6f929d-f0c2-484a-9f63-ff04faf189c7.png)
