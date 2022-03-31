@@ -7,13 +7,13 @@ Network Map:
   
 ![network-map drawio (1) drawio](https://user-images.githubusercontent.com/61421800/160949976-bd14b141-f759-4822-ab66-c32d32a66b4c.png)
 
-- [Setup CA]()
-  - [Setup Firewall]()
-  - [setup linux certificate authority with easy-rsa]()
-  - [Signing CRS]()
-- [Generate CRS on nginx01]()
-- [configuring nginx for ssl/tls]()
-- [Add CA certificate to Trusted Root Authorities on Windows]()
+- [Setup CA](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#basic-setup-ca)
+  - [Setup Firewall with rich rules](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#setup-firewall-with-rich-rules)
+  - [Installation and Setup linux certificate authority with easy-rsa](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#installation-and-setup-of-linux-certificate-authority-using-easy-rsa)
+  - [Signing CRS](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#signing-certificate-requests)
+- [Generate CRS on nginx01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#generate-crs-on-nginx)
+- [configuring nginx for ssl/tls](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#configuring-nginx-to-use-ssltls)
+- [Add CA certificate to Trusted Root Authorities on Windows](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#add-ca-certificate-to-trusted-root-authorities-on-windows)
    
 
 
@@ -32,7 +32,7 @@ Finally on mgmt01, a dns record was added for the ca-server and nginx server
 ![image](https://user-images.githubusercontent.com/61421800/160947482-a55408f4-f660-4875-867a-63f7096972c5.png)
  
 
-## Setup firewall
+## Setup firewall with rich rules
 Next on the ca-server a rich firewall rule was added that would only allow ssh from mgmt01 into the ca-server. The following command was run
 
 ```
@@ -50,7 +50,7 @@ sudo firewall-cmd --permanent --zone=public --remove-rich-rule='rule family="ipv
 ```
 
 
-## create linux certificate authority
+## Installation and setup of linux certificate authority using easy-rsa
 
 
 sources: https://www.centlinux.com/2021/05/install-easyrsa-certificate-authority-on-centos-rhel-8.html, https://kifarunix.com/setup-openvpn-server-on-rocky-linux-8/
@@ -101,6 +101,7 @@ sudo ./easyrsa --req-c="US" --req-st="Vermont" --req-city="Burlington" --req-org
 ![image](https://user-images.githubusercontent.com/61421800/160468238-c7237420-4cf2-4f64-913f-d3b49f8781cd.png)
 
 ## generate CRS on nginx
+
 The next step is to generate a certificate request from the nginx server. But first the nginx server needs to have outside connectivity to download the `easy-rsa` scripts. Edge01 was updated 
 
 ![image](https://user-images.githubusercontent.com/61421800/160470631-8205b79b-d735-4041-878c-dbc6aeb7ca70.png)
@@ -127,7 +128,7 @@ sudo ./easyrsa gen-req nginx01-emily nopass
 
 ![image](https://user-images.githubusercontent.com/61421800/160474555-0b6f929d-f0c2-484a-9f63-ff04faf189c7.png)
 
-## Signing the certificate 
+## Signing certificate requests 
 
 Next to sign the certificate from nginx, the csr needed to be moved to the ca somehow. To do this I simply copied and pasted using 2 putty terminals. The certificate request needed to be placed in under the `pki/reqs` directory or else it wouldn't work. Then the following command was used to sign the request    
 
@@ -141,7 +142,7 @@ Next the signed certificate needed to be moved back over to the nginx server
 
 ![image](https://user-images.githubusercontent.com/61421800/160914486-282828b2-5260-4e72-b7ba-cd7db2ece244.png)
 
-## configure nginx to use ssl
+## configuring nginx to use ssl/tls
 
 sources: https://docs.nginx.com/nginx/admin-guide/security-controls/terminating-ssl-http/#:~:text=To%20set%20up%20an%20HTTPS,example.com. https://phoenixnap.com/kb/letsencrypt-nginx
 
@@ -165,7 +166,7 @@ Then restart nginx to apply the changes
 sudo systemctl restart nginx
 ```
 
-## configuring mgmt to trust the CA's public certificate 
+## Add CA certificate to Trusted Root Authorities on Windows
 
 sources: https://docs.microsoft.com/en-us/skype-sdk/sdn/articles/installing-the-trusted-root-certificate.
 
