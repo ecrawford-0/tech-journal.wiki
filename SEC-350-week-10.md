@@ -1,3 +1,20 @@
+## Introduction
+
+For this week the new machine `ca-emily-crawford` was created. It is a Rocky linux machine which will be setup as a certificate authority. 
+
+
+Network Map:
+  
+![network-map drawio (1) drawio](https://user-images.githubusercontent.com/61421800/160949976-bd14b141-f759-4822-ab66-c32d32a66b4c.png)
+
+- [Setup CA]()
+  - [Setup Firewall]()
+  - [setup linux certificate authority with easy-rsa]()
+  - [Signing CRS]()
+- [Generate CRS on nginx01]()
+- [configuring nginx for ssl/tls]()
+- [Add CA certificate to Trusted Root Authorities on Windows]()
+   
 
 
 ## Basic Setup ca
@@ -94,7 +111,7 @@ Then install `easy-rsa` onto the nginx
 sudo apt install easy-rsa
 ```
 
-Again, create a directory in `/etc/easy-rsa/, Then move the scripts to the `/etc/easy-rsa/` directory with the command
+Again, create a directory in `/etc/easy-rsa/`, Then move the scripts to the `/etc/easy-rsa/` directory with the command
 ```
 sudo mkdir /etc/easy-rsa
 sudo cp -air /usr/share/easy-rsa/* /etc/easy-rsa/
@@ -150,7 +167,7 @@ sudo systemctl restart nginx
 
 ## configuring mgmt to trust the CA's public certificate 
 
-sources: https://docs.druva.com/Knowledge_Base/inSync/How_To/How_to_add_the_CA_certificate_as_a_trusted_root_authority_on_a_Windows_device#:~:text=Expand%20Policies%20%3E%20Windows%20Settings%20%3E%20Security,Click%20Finish%20and%20then%20OK.
+sources: https://docs.microsoft.com/en-us/skype-sdk/sdn/articles/installing-the-trusted-root-certificate.
 
 
 At this point it is possible to browse to nginx01 via https, but the certificate isn't trusted 
