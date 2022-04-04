@@ -160,3 +160,13 @@ Next a Zeek IDS Stream was created
 Then a new stream rule was created and edited 
 
 ![image](https://user-images.githubusercontent.com/61421800/161618829-b55f062f-9e4f-44f4-be52-eb2df254ace2.png)
+
+Then on zeek the `/etc/rsyslog.conf` the `$PrivDropToGroup` to be zeek
+
+![image](https://user-images.githubusercontent.com/61421800/161649035-f19d03ab-42d8-424c-9b7b-9c7efbd78232.png)
+
+
+Then add the drop file in `/etc/rsyslog.d`
+```
+wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/rsyslog_00-zeek.conf
+```
