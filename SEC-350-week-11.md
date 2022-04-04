@@ -73,3 +73,48 @@ curl -fsSL https://download.opensuse.org/repositories/security:zeek/xUbuntu_20.0
 sudo apt update
 sudo apt install zeek
 ```
+![e](https://user-images.githubusercontent.com/61421800/161580850-d7bc0c34-d703-476b-b0f1-b26a1ae059ec.PNG)
+
+During installation there was a menu for configuring postfix, all the defaults were selected 
+
+![image](https://user-images.githubusercontent.com/61421800/161581081-1dc7857d-3c37-4709-98a4-3d501c84afe5.png)
+
+![image](https://user-images.githubusercontent.com/61421800/161581113-07b3bbde-c4cb-42ca-95a8-6f6b18189109.png)
+
+When installation has finished zeek will be installed in `/opt/zeek`
+
+![image](https://user-images.githubusercontent.com/61421800/161581644-a343ab20-8ee3-4dcf-a122-682f1f90ea69.png)
+
+
+After the file in `/opt/zeek/etc/node.cfg` was edited 
+
+![image](https://user-images.githubusercontent.com/61421800/161582555-d21641fd-9cee-45df-a7fb-fca44338fe50.png)
+
+
+Then the file in `/opt/zeek/etc/networks.cfg` was edited 
+
+![image](https://user-images.githubusercontent.com/61421800/161583514-83674db5-cf35-4d2f-b407-eafc81c617d0.png)
+
+Then the file in ` /opt/zeek/share/zeek/site/local.zeek` was edited to have the following at the end of the file
+
+![image](https://user-images.githubusercontent.com/61421800/161583918-4e3d5a45-ce2c-46a8-973b-f0a19f974437.png)
+
+Then the file in `/opt/zeek/etc/zeelctl.cfg` was edited so the `LogRotationInterval` was set to 86400 which is one day
+
+![image](https://user-images.githubusercontent.com/61421800/161584921-626a0683-e1a6-4902-904b-82f3cc20f17d.png)
+
+## Editing Root's PATH 
+```
+source .profile
+echo $PATH
+export PATH=$PATH:/opt/zeek/bin
+```
+![image](https://user-images.githubusercontent.com/61421800/161586161-47768bb2-aaec-4b61-a739-6178438a4b38.png)
+
+
+After run zeek with the following command. It should bring a menu for deploying zeek 
+```
+zeekctl
+```
+
+![image](https://user-images.githubusercontent.com/61421800/161591532-d07f7b93-93d6-4c5b-80c8-3ef59fbe2ad0.png)
