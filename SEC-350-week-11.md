@@ -170,3 +170,141 @@ Then add the drop file in `/etc/rsyslog.d`
 ```
 wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/rsyslog_00-zeek.conf
 ```
+
+The target ip address was updated to be log01's ip 
+
+![image](https://user-images.githubusercontent.com/61421800/161649955-5094f6f2-a273-444e-8532-a396d457ce1e.png)
+
+
+Then rsyslog is restarted 
+
+![image](https://user-images.githubusercontent.com/61421800/161650091-1272b5a4-b339-4021-b0d4-c60605e08542.png)
+
+Then to test everything was working I sshed from traveler into jump
+
+![image](https://user-images.githubusercontent.com/61421800/161650603-c7b3cdd8-bf75-43c7-a245-5b4d7228c520.png)
+
+Then I checked to make sure an ssh log on zeek was created 
+
+![image](https://user-images.githubusercontent.com/61421800/161650921-380fce6a-3c57-4a42-8a64-91b62f3f349e.png)
+
+
+
+Then to make the zeek logs coming into graylog more readable a new exacter was added to the input 
+
+![image](https://user-images.githubusercontent.com/61421800/161653763-31bb479d-7d1c-4d5c-b3f5-81add90d9f83.png)
+
+Then click where it says `Load Message` a message should appear, 
+
+![image](https://user-images.githubusercontent.com/61421800/161653952-e8f2a89b-9fbb-420b-86b4-cf7dc3562b28.png)
+
+Then select message click select extractor type and choose `JSON`
+
+![image](https://user-images.githubusercontent.com/61421800/161654004-0f83d778-97ef-4075-bf3b-094eb686d376.png)
+
+Then use the defaults and save the extractor 
+
+![image](https://user-images.githubusercontent.com/61421800/161653657-84a4b147-692e-42a1-92c1-07d23efee686.png)
+
+
+Then view the logs on graylog 
+
+![image](https://user-images.githubusercontent.com/61421800/161655506-ed46dc95-1362-448f-9c5b-65282a259892.png)
+
+
+## Graylog tls
+
+Before doing anything a snapshot of log01 was created in the case something was messed up.
+
+First the packages were updated, and then the epel-release packages were installed 
+```
+sudo yum update -y; sudo yum epel-release -y; 
+```
+Then the openvpn package was installed 
+```
+sudo yum install -y openvpn
+```
+
+download the scripts on github
+```
+wget https://github.com/OpenVPN/easy-rsa/releases/download/v3.0.8/EasyRSA-3.0.8.tgz
+```
+extract the file
+```
+tar -xf EasyRSA-3.0.8.tgz
+```
+
+Then make a new directory, and copy the files over with the commands 
+```
+sudo mkdir /etc/easy-rsa/
+sudo cp -air EasyRSA-3.0.8/* /etc/easy-rsa/
+```
+
+After initiate pki and generate the CRS 
+```
+sudo ./easyrsa init-pki
+sudo ./easyrsa gen-req log01 nopass
+```
+
+![image](https://user-images.githubusercontent.com/61421800/161843275-f046d956-0526-44be-9a03-e88e6fa803a2.png)
+
+After send the request to the ca, to do this I simply used putty to copy and paste the request to `ca-emily-crawford`. The file was placed in `/etc/easy-rsa/pki/reqs`
+
+![image](https://user-images.githubusercontent.com/61421800/161844265-a19bb992-45a8-41b4-99b1-ec0568ccc40b.png)
+
+Then to sign the cert, the following command was run
+```
+sudo ./easyrsa sign-req server log01
+```
+
+![image](https://user-images.githubusercontent.com/61421800/161844784-e5ffe55c-2fe0-4483-9e1e-4f8ba432b06f.png)
+
+
+After the signed cert was copied and pasted back over to log01 
+
+![image](https://user-images.githubusercontent.com/61421800/161845253-71aeecf2-8d81-4257-8c10-b01f905d77fd.png)
+
+
+Next all the certs were copied over to a new directory located at `/etc/ssl/certs/graylog/`
+
+![image](https://user-images.githubusercontent.com/61421800/161846756-0f9d6e75-cb3a-416f-8096-ef5cef35cf61.png)
+
+Next the default Java keystore was copied, the following commands were used 
+```
+cd /etc/pki/ca-trust/extracted/java/
+cp cacerts /etc/ssl/certs/graylog
+sudo chown root:graylog *
+sudo chmod 640 *
+```
+![image](https://user-images.githubusercontent.com/61421800/161847259-300f023d-a172-4c39-aa47-b27724d12110.png)
+
+Then rename the java keystore and import the ca's public key  
+```
+mv cacerts graylog.jks
+keytool -importcert -keystore graylog.jks -storepass changeit -alias sec350-ca -file ca.crt
+```
+When prompted to trust the certificate type `yes`
+
+![image](https://user-images.githubusercontent.com/61421800/161848186-7ecd7793-9956-459a-ae06-c404b9c4cdcd.png)
+
+Next the graylog service start was edited in `/etc/sysconfig/graylog-server`
+The following was added to the file 
+
+![image](https://user-images.githubusercontent.com/61421800/161848905-6581cf22-31b7-4559-b397-94e84b92e0e8.png)
+
+Next the server.conf file located at `/etc/graylog/server` was modified. But first a backup is created 
+
+![image](https://user-images.githubusercontent.com/61421800/161849295-93d361fc-006f-4251-8533-fa421f80e884.png)
+
+The following changes were made 
+```
+http_publish_uri = https://log01:9000/
+http_enable_tls = true
+http_tls_cert_file = /etc/ssl/certs/graylog/log01.crt
+http_tls_key_file = /etc/ssl/certs/graylog/log01.key
+```
+![image](https://user-images.githubusercontent.com/61421800/161849660-5968af7b-352a-4f92-8b52-38ed5c582548.png)
+
+
+![image](https://user-images.githubusercontent.com/61421800/161850069-406e29c9-470c-46aa-969a-f4aba6e72710.png)
+
