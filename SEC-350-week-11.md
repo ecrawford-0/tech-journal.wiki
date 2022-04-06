@@ -290,8 +290,7 @@ When prompted to trust the certificate type `yes`
 Next the graylog service start was edited in `/etc/sysconfig/graylog-server`
 The following was added to the file 
 
-![image](https://user-images.githubusercontent.com/61421800/161848905-6581cf22-31b7-4559-b397-94e84b92e0e8.png)
-
+![image](https://user-images.githubusercontent.com/61421800/161866034-7a10fb4a-1086-480e-8013-0014cb1f824e.png)
 Next the server.conf file located at `/etc/graylog/server` was modified. But first a backup is created 
 
 ![image](https://user-images.githubusercontent.com/61421800/161849295-93d361fc-006f-4251-8533-fa421f80e884.png)
@@ -308,3 +307,12 @@ http_tls_key_file = /etc/ssl/certs/graylog/log01.key
 
 ![image](https://user-images.githubusercontent.com/61421800/161850069-406e29c9-470c-46aa-969a-f4aba6e72710.png)
 
+Then restart the graylog server 
+```
+sudo systemctl restart graylog-server
+```
+
+Then when navigating back to log01 it should show that tls is being enabled!
+
+
+![image](https://user-images.githubusercontent.com/61421800/161865892-09d4d6fb-88d7-44c0-9a8b-fb3d3992c978.png)
