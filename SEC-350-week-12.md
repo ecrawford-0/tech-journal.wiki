@@ -1,6 +1,11 @@
 ## Introduction 
 
-This week's lab covered log visualization.
+This week's lab covered log visualization. As the raw message of the logs don't provide as much useful information. To fix this extractors were used to to pull out information and make new fields. 
+
+- [Setting up the authentication stream](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-12/#setting-up-the-authentication-stream)
+- [Creating a stream ruleset and testing it](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-12/#creating-a-stream-ruleset-and-testing-it)
+- [Adding an Extractor with grok pattern for failed logins](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-12/#adding-an-extractor-with-grok-pattern-for-failed-logins)
+- [Adding an Extractor with grok pattern for successful logins](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-12/#adding-an-extractor-with-grok-pattern-for-successful-logins) 
 
 ## Setting up the Authentication stream
 
@@ -49,12 +54,9 @@ The same was tested on both jump-emily and dhcp01-emily
 ![image](https://user-images.githubusercontent.com/61421800/163055127-80ac9976-c9bb-428d-9ab4-328154d9957c.png)
 
 
-## Adding an Extractor with grok pattern
+## Adding an Extractor with grok pattern for failed logins 
 
 Under the `System` menu `Grok Patterns` was selected
-
-
-
 
 First a failed login event was created, then the ID from the log was copied as well as the source index
 
@@ -92,7 +94,7 @@ Then to test the extractor an invalid user was tested and it shows that the `ssh
 
 ![image](https://user-images.githubusercontent.com/61421800/163093476-0f4f7e53-3673-437b-8506-ec7d38929638.png)
 
-## Successful ssh login extractor 
+## Adding an Extractor with grok pattern for successful logins 
 
 Next an extractor was created for a successful ssh logins. The same process was used as creating the invalid user login detected. Although the stream rule was modified to allow successful logins as well. But first the authentication stream was edited to include successful logins as well as the failed authentications.
 
