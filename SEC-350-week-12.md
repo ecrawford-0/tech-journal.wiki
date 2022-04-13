@@ -114,7 +114,7 @@ The Grok pattern was selected
 
 The following was set for the pattern
 ```
-
+(?<sshd_result>Accepted) %{WORD:sshd_auth_type} for %{USERNAME:sshd_user} from %{IP:sshd_client_ip} port %{NUMBER:sshd_port} %{WORD:sshd_protocol}
 ```
 
 ![image](https://user-images.githubusercontent.com/61421800/163097495-f908f8f2-9451-4895-ac3e-5988f49da641.png)
