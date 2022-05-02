@@ -1,5 +1,5 @@
 ## Introduction
-![SEC350-week4 table drawio (3) drawio (1)](https://user-images.githubusercontent.com/61421800/155439119-c6a557ce-33fc-434c-865f-138e865ce107.png)
+![network-map drawio (1) drawio](https://user-images.githubusercontent.com/61421800/160949976-bd14b141-f759-4822-ab66-c32d32a66b4c.png)
 
 # Week by Week
 
@@ -92,3 +92,53 @@
 - [Passwordless account](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-6#passwordless-account)
 - [Rsyslog on jump](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-6#rsyslog-on-jump)
 - [Reflection](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-6#reflection)
+
+# Assessment Prep
+
+
+- [Practice](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-assessment-prep/#practice)
+
+- [steps to follow](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-assessment-prep/#steps-for-assessment-to-follow) 
+
+
+# Week 9
+
+- [Install and config wireguard client on traveler](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#install-and-config-wireguard-client-on-traveler)
+- [Create new firewall rules on edge01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#create-new-firewall-rules)
+- [Set VPN zones](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#set-vpn-zones)
+- [fw-mgmt](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#fw01-mgmt)
+- [Allow RDP on mgmt](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#allow-rdp)
+- [RDP traveler ->mgmt-emily](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#rdp-traveler---mgmt-emily)
+- [Command to pull configuration that can be used to rebuild the firewall](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-Week-9#rdp-traveler---mgmt-emily)
+    - [edge01 configuration commands](https://github.com/ecrawford-0/tech-journal/blob/master/SEC350/vyos-config/week9/edge01-configuration-commands.txt)
+    - [edge01 all configuration](https://github.com/ecrawford-0/tech-journal/blob/master/SEC350/vyos-config/week9/edge01-configuration-all.txt)
+    - [fw-mgmt configuration commands](https://github.com/ecrawford-0/tech-journal/blob/master/SEC350/vyos-config/week9/fw-mgmt-configurations-commands.txt)
+    - [fw-mgmt all configuration](https://github.com/ecrawford-0/tech-journal/blob/master/SEC350/vyos-config/week9/fw-mgmt-configuration.txt)
+
+# week 10
+
+- [Setup CA](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#basic-setup-ca)
+  - [Setup Firewall with rich rules](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#setup-firewall-with-rich-rules)
+  - [Installation and Setup linux certificate authority with easy-rsa](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#installation-and-setup-of-linux-certificate-authority-using-easy-rsa)
+  - [Signing CRS](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#signing-certificate-requests)
+- [Generate CRS on nginx01](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#generate-crs-on-nginx)
+- [configuring nginx for ssl/tls](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#configuring-nginx-to-use-ssltls)
+- [Add CA certificate to Trusted Root Authorities on Windows](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-10/#add-ca-certificate-to-trusted-root-authorities-on-windows)
+
+# Week 11 
+- [Setup Zeek machine](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-11/_edit#setup-zeek-machine)
+- [Updating DNS and Firewall](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-11/_edit#updating-dns-and-firewall)
+-[Install NTP](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-11/_edit#install-ntp)
+- [Install Zeek](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-11/_edit#install-zeek)
+- [Editing Root's PATH](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-11/_edit#editing-roots-path)
+- [Creating a Graylog GELF input source](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-11/_edit#creating-a-graylog-gelf-input-source)
+- [Graylog TLS](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-11/_edit#graylog-tls)
+
+# Week 12
+
+
+- [Setting up the authentication stream](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-12/#setting-up-the-authentication-stream)
+- [Creating a stream ruleset and testing it](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-12/#creating-a-stream-ruleset-and-testing-it)
+- [Adding an Extractor with grok pattern for failed logins](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-12/#adding-an-extractor-with-grok-pattern-for-failed-logins)
+- [Adding an Extractor with grok pattern for successful logins](https://github.com/ecrawford-0/tech-journal/wiki/SEC-350-week-12/#adding-an-extractor-with-grok-pattern-for-successful-logins) 
+
