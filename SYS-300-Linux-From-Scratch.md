@@ -1,0 +1,1 @@
+This will document my progress following Linux From Scratch
