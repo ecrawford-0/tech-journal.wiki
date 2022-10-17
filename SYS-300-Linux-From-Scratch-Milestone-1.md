@@ -2,12 +2,14 @@
 
 This is the first milestone, I followed directions up to chapter 2 from the [linux from scratch guide](https://www.linuxfromscratch.org/lfs/view/stable-systemd/)
 
-- [Virtualization Platform]()
-- [Check-version.sh]()
-- [Root and User environmental variable]()
-- [Lsblk]()
-
-
+- [Build Environment](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-1/#build-environment)
+- [Verifying Host System Requirements with check-version.sh script](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-1/#verifying-host-system-requirements-with-check-versionsh-script)
+- [Creating a new partition](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-1/#creating-a-new-partition)
+- [Creating a filesystem on the partition](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-1/#creating-a-file-system-on-the-partition)
+- [Setting the $LFS variable](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-1/#setting-the-lfs-variable)
+- [Mounting the new partition](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-1/#mounting-the-new-partition)
+- [Notes](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-1/#notes)
+- [🏠 home](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch/)
 ## Build Environment
 
 I utilized VMware Workstation pro version 15.5 and created an xubuntu version 20.04.5 machine. Below are all the specifications:
@@ -218,3 +220,4 @@ Upon rebooting the machine, the host boot partition changed back to sda, but the
 
 ![image](https://user-images.githubusercontent.com/61421800/196057103-6e16c1cd-9577-464d-84de-b7352c60cec2.png)
 
+[🏠 home](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch/)
