@@ -49,7 +49,7 @@ https://ftp.gnu.org/gnu/dejagnu/dejagnu-1.6.3.tar.gz
 https://ftp.gnu.org/gnu/diffutils/diffutils-3.8.tar.xz
 https://downloads.sourceforge.net/project/e2fsprogs/e2fsprogs/v1.46.5/e2fsprogs-1.46.5.tar.gz
 https://sourceware.org/ftp/elfutils/0.187/elfutils-0.187.tar.bz2
-https://sourceforge.net/projects/expat/files/expat/2.5.0/expat-2.5.0.tar.xz/download
+https://sourceforge.net/projects/expat/files/expat/2.5.0/expat-2.5.0.tar.xz
 https://prdownloads.sourceforge.net/expect/expect5.45.4.tar.gz
 https://astron.com/pub/file/file-5.42.tar.gz
 https://ftp.gnu.org/gnu/findutils/findutils-4.9.0.tar.xz
@@ -142,10 +142,15 @@ Version 1.2.13 of zlib was downloaded
 
 ![image](https://user-images.githubusercontent.com/61421800/198694600-a0103c7d-270a-426e-98c2-6f44f61a997a.png)
 
-Finally all the files downloaded md5 was checked. However because python and expat changed the mda checksum file was updated to reflect these changes. 
+Finally all the files downloaded md5 was checked. However because python, zlib and expat changed the mda checksum file was updated to reflect these changes. 
+
+![image](https://user-images.githubusercontent.com/61421800/198711738-fc5c1554-a064-4621-a9a2-a08c1c83bf0f.png)
 
 ![image](https://user-images.githubusercontent.com/61421800/198697581-1397a74c-f444-46b8-b801-508f10d558fb.png)
 
+![image](https://user-images.githubusercontent.com/61421800/198714183-b3a5a581-88f9-441d-a3ed-206112415ace.png)
+
+![image](https://user-images.githubusercontent.com/61421800/198710055-156d3fb6-572d-4c9a-9920-71989b85cf37.png)
 
 
 Finally when everything is fixed, the following is run to make sure all the other packages are clean.
@@ -156,6 +161,30 @@ pushd $LFS/sources
 popd
 ```
 
+![image](https://user-images.githubusercontent.com/61421800/198714342-e675d8df-953e-4229-85cb-5f000756dfa6.png)
+
 ## Chapter 4
+Next a limited file directory hierarchy was created using the following command as root
+
+```
+mkdir -pv $LFS/{etc,var} $LFS/usr/{bin,lib,sbin}
+
+for i in bin lib sbin; do
+  ln -sv usr/$i $LFS/$i
+done
+
+case $(uname -m) in
+  x86_64) mkdir -pv $LFS/lib64 ;;
+esac
+```
+![image](https://user-images.githubusercontent.com/61421800/198715565-03732bb5-3b69-474e-b181-83d35646fe66.png)
+
+A tools directory was also created for later use
+
+```
+mkdir -pv $LFS/tools
+```
+![image](https://user-images.githubusercontent.com/61421800/198715628-b8c39d86-fc9c-46f3-af23-a3de88a2aae9.png)
+
 
 ## Chapter 5
