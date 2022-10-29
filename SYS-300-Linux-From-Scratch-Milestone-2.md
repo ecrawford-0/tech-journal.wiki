@@ -186,5 +186,282 @@ mkdir -pv $LFS/tools
 ```
 ![image](https://user-images.githubusercontent.com/61421800/198715628-b8c39d86-fc9c-46f3-af23-a3de88a2aae9.png)
 
+Next the LFS user was created, and their password was set
+```
+groupadd lfs
+useradd -s /bin/bash -g lfs -m -k /dev/null lfs
+passwd lfs
+```
+
+![image](https://user-images.githubusercontent.com/61421800/198840896-13af0085-1f9c-4078-8818-bf3eecf53b5e.png)
+
+Then the lfs user was given full access to all the directories under `$LFS`
+
+```
+chown -v lfs $LFS/{usr{,/*},lib,var,etc,bin,sbin,tools}
+case $(uname -m) in
+  x86_64) chown -v lfs $LFS/lib64 ;;
+esac
+```
+
+![image](https://user-images.githubusercontent.com/61421800/198840979-94e4da19-c261-4ff8-95fb-47be7a5337ee.png)
+
+While logged in as the lfs user, the `bash_profile` and `.bashrc` file was created
+```
+cat > ~/.bash_profile << "EOF"
+exec env -i HOME=$HOME TERM=$TERM PS1='\u:\w\$ ' /bin/bash
+EOF
+```
+
+```
+cat > ~/.bashrc << "EOF"
+set +h
+umask 022
+LFS=/mnt/lfs
+LC_ALL=POSIX
+LFS_TGT=$(uname -m)-lfs-linux-gnu
+PATH=/usr/bin
+if [ ! -L /bin ]; then PATH=/bin:$PATH; fi
+PATH=$LFS/tools/bin:$PATH
+CONFIG_SITE=$LFS/usr/share/config.site
+export LFS LC_ALL LFS_TGT PATH CONFIG_SITE
+EOF
+```
+![image](https://user-images.githubusercontent.com/61421800/198841497-bac171e4-bd6a-4d6e-bd0d-18a11d106425.png)
+
+The file at `/etc/bash.bashrc` has the potential to modify the LFS user's environment and impact the building of critical package, and so the file was renamed so it wouldn't impact the build process. 
+
+```
+[ ! -e /etc/bash.bashrc ] || mv -v /etc/bash.bashrc /etc/bash.bashrc.NOUSE
+```
+
+![image](https://user-images.githubusercontent.com/61421800/198841671-a8e863b4-de3a-4a5f-958d-eae0d5b9ab3e.png)
+
+```
+source ~/.source_profile
+```
+
+
+```
+export MAKEFLAGS='-j4'
+```
 
 ## Chapter 5
+
+Binutils-2.39 
+
+First extract the binutils. The LFS user performed the following commands
+
+```
+tar -xf binutils-2.39.tar.xz 
+cd binutils-2.39
+```
+
+Then another build directory was created 
+```
+mkdir -v build
+cd build
+```
+
+The following command was run to configure, make, and install binutils. For this setup 1SBU was equal 4m9.165s. 
+```
+time { ../configure --prefix=$LFS/tools \
+              --with-sysroot=$LFS \
+              --target=$LFS_TGT   \
+              --disable-nls       \
+              --enable-gprofng=no \
+              --disable-werror 
+&& make && make install; }
+
+```
+
+![image](https://user-images.githubusercontent.com/61421800/198845047-2447d44e-09b2-432a-8751-e969cd9619ea.png)
+
+### GCC compiling 
+
+First unzip GCC and move the the new directory
+```
+tar -xf gcc-12.2.0.tar.xz 
+cd gcc-12.2.0
+```
+Several packages built into GCC need to be unzipped and renamed so that the GCC build process will automatically use them
+```
+tar -xf ../mpfr-4.1.0.tar.xz
+mv -v mpfr-4.1.0 mpfr
+tar -xf ../gmp-6.2.1.tar.xz
+mv -v gmp-6.2.1 gmp
+tar -xf ../mpc-1.2.1.tar.gz
+mv -v mpc-1.2.1 mpc
+```
+
+![image](https://user-images.githubusercontent.com/61421800/198845421-b91e9e82-e9fe-4ee5-9861-2391065fbbb3.png)
+
+Then set the default directory name for he 64-bit libraries to "lib"
+
+```
+case $(uname -m) in
+  x86_64)
+    sed -e '/m64=/s/lib64/lib/' \
+        -i.orig gcc/config/i386/t-linux64
+ ;;
+esac
+```
+![image](https://user-images.githubusercontent.com/61421800/198845498-264d3aad-ffd9-44cb-a557-e580e24f81d2.png)
+
+Finally a dedicated build directory for GCC was created
+```
+mkdir -v build
+cd       build
+```
+Then GCC was compiled, and installed 
+```
+time { ../configure                  \
+    --target=$LFS_TGT         \
+    --prefix=$LFS/tools       \
+    --with-glibc-version=2.36 \
+    --with-sysroot=$LFS       \
+    --with-newlib             \
+    --without-headers         \
+    --disable-nls             \
+    --disable-shared          \
+    --disable-multilib        \
+    --disable-decimal-float   \
+    --disable-threads         \
+    --disable-libatomic       \
+    --disable-libgomp         \
+    --disable-libquadmath     \
+    --disable-libssp          \
+    --disable-libvtv          \
+    --disable-libstdcxx       \
+    --enable-languages=c,c++ && make && make install;}
+```
+The total time was 45 minutes
+
+![image](https://user-images.githubusercontent.com/61421800/198847520-80f8287d-8f14-45a0-80c0-b8d2d8410a54.png)
+
+
+After GCC was finished 
+```
+cd ..
+cat gcc/limitx.h gcc/glimits.h gcc/limity.h > \
+  `dirname $($LFS_TGT-gcc -print-libgcc-file-name)`/install-tools/include/limits.h
+```
+
+![image](https://user-images.githubusercontent.com/61421800/198848225-9fceb7ba-b996-416d-9127-6f6a0fca48fd.png)
+
+### Linux 5.19.2 API Headers
+
+Extract the linux-5.19.2 package
+```
+tar -xf linux-5.19.2.tar.xz 
+cd linux-5.19.2
+```
+Then make sure there aren't stale files embedded in the package
+```
+make mrproper
+```
+```
+make headers
+find usr/include -type f ! -name '*.h' -delete
+cp -rv usr/include $LFS/usr
+```
+
+### Glibc-2.36
+
+glibc-2.36 was unzipped
+```
+tar -xf glibc-2.36.tar.xz 
+cd glibc-2.36
+```
+A symbolic link for LSB compliance was created 
+```
+case $(uname -m) in
+    i?86)   ln -sfv ld-linux.so.2 $LFS/lib/ld-lsb.so.3
+    ;;
+    x86_64) ln -sfv ../lib/ld-linux-x86-64.so.2 $LFS/lib64
+            ln -sfv ../lib/ld-linux-x86-64.so.2 $LFS/lib64/ld-lsb-x86-64.so.3
+    ;;
+esac
+```
+
+```
+patch -Np1 -i ../glibc-2.36-fhs-1.patch
+```
+
+![image](https://user-images.githubusercontent.com/61421800/198849017-0b06c98b-e63d-4444-8e43-232e2a2c2600.png)
+
+A build directory for glibc was created and the ldconfig and sln utilities were set to be installed into `/usr/sbin`
+```
+mkdir -v build
+cd build
+echo "rootsbindir=/usr/sbin" > configparms
+```
+![image](https://user-images.githubusercontent.com/61421800/198849120-79e09bbc-23e7-4545-bd8b-943f5b27c5b9.png)
+
+Glibc was prepared for compilation
+```
+../configure                             \
+      --prefix=/usr                      \
+      --host=$LFS_TGT                    \
+      --build=$(../scripts/config.guess) \
+      --enable-kernel=3.2                \
+      --with-headers=$LFS/usr/include    \
+      libc_cv_slibdir=/usr/lib
+```
+
+The package was compiled and installed
+```
+make
+make DESTDIR=$LFS install
+```
+
+The hardcoded path to the executable loader in the ldd script was fixed
+```
+sed '/RTLDLIST=/s@/usr@@g' -i $LFS/usr/bin/ldd
+```
+
+A sanity check was run to make sure the basic functions of compiling and linking were done 
+
+```
+echo 'int main(){}' | gcc -xc -
+readelf -l a.out | grep ld-linux
+```
+
+![image](https://user-images.githubusercontent.com/61421800/198850073-d5def71a-8479-4d45-86ff-ae578c810a3e.png)
+
+The test file was then deleted after 
+```
+rm -v a.out
+```
+
+The installation of the limits.h was finalized with the following command
+```
+$LFS/tools/libexec/gcc/$LFS_TGT/12.2.0/install-tools/mkheaders
+```
+###  Libstdc++ from GCC-12.2.0
+
+libstdc++ is apart of the gcc library, and so another build directory for Libstdc++ was created within the gcc directory 
+```
+cd gcc-12.2.0
+mkdir lib-build
+cd lib-build 
+```
+libbstdc++ was compiled and installed 
+
+```
+../libstdc++-v3/configure           \
+    --host=$LFS_TGT                 \
+    --build=$(../config.guess)      \
+    --prefix=/usr                   \
+    --disable-multilib              \
+    --disable-nls                   \
+    --disable-libstdcxx-pch         \
+    --with-gxx-include-dir=/tools/$LFS_TGT/include/c++/12.2.0
+make
+make DESTDIR=$LFS install
+```
+The libtool archived files were deleted
+```
+rm -v $LFS/usr/lib/lib{stdc++,stdc++fs,supc++}.la
+``` 
+![image](https://user-images.githubusercontent.com/61421800/198850725-b5492509-76e3-464e-b4e1-b0fb4001ad4f.png)
