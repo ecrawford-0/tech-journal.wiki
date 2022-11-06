@@ -469,3 +469,33 @@ The libtool archived files were deleted
 rm -v $LFS/usr/lib/lib{stdc++,stdc++fs,supc++}.la
 ``` 
 ![image](https://user-images.githubusercontent.com/61421800/198850725-b5492509-76e3-464e-b4e1-b0fb4001ad4f.png)
+
+
+## Milestone 2 check
+
+A new script called `milestone2.cpp` was created located in `$LFS/sources/gblic-2.36`
+```
+#include <iostream>
+using namespace std;
+
+int main()
+{
+   cout << "testing milestone 2 functionality" << endl;
+   return 0;
+}
+
+```
+
+![image](https://user-images.githubusercontent.com/61421800/200189598-9e50790c-3e8a-47cc-9f0b-bc0ffa3708e6.png)
+
+
+g++ was used to compile the script, the script was run, and readelf was run to verify that the binary was linked correctly.
+```
+g++ milestone 2.cpp -o milestone2
+./milestone2
+readelf -l milestone2 | grep ld-linux
+rm milestone2.cpp
+rm milestone2
+``` 
+
+![image](https://user-images.githubusercontent.com/61421800/200189649-4be65efd-d215-45e1-b187-42a6656b0288.png)
