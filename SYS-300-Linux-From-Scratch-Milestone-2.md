@@ -248,7 +248,7 @@ export MAKEFLAGS='-j4'
 
 ## Chapter 5
 
-Binutils-2.39 
+Binutils-2.39 pass 1
 
 First extract the binutils. The LFS user performed the following commands
 
@@ -277,7 +277,7 @@ time { ../configure --prefix=$LFS/tools \
 
 ![image](https://user-images.githubusercontent.com/61421800/198845047-2447d44e-09b2-432a-8751-e969cd9619ea.png)
 
-### GCC compiling 
+### GCC compiling-12.2.0 - pass 1
 
 First unzip GCC and move the the new directory
 ```
@@ -340,7 +340,7 @@ The total time was 45 minutes
 ![image](https://user-images.githubusercontent.com/61421800/198847520-80f8287d-8f14-45a0-80c0-b8d2d8410a54.png)
 
 
-After GCC was finished 
+After GCC was finished it installed internal system headers, one called `limits.h`. During the initial build GCC `limits.h` did not exist. Now create a full version of the internal headers using the following command. 
 ```
 cd ..
 cat gcc/limitx.h gcc/glimits.h gcc/limity.h > \
@@ -356,10 +356,12 @@ Extract the linux-5.19.2 package
 tar -xf linux-5.19.2.tar.xz 
 cd linux-5.19.2
 ```
-Then make sure there aren't stale files embedded in the package
+Then make sure there aren't stale files embedded in the package first
 ```
 make mrproper
 ```
+
+Next use the following commands to extract the headers from the source. 
 ```
 make headers
 find usr/include -type f ! -name '*.h' -delete
@@ -373,7 +375,7 @@ glibc-2.36 was unzipped
 tar -xf glibc-2.36.tar.xz 
 cd glibc-2.36
 ```
-A symbolic link for LSB compliance was created 
+A symbolic link for LSB compliance was created. 
 ```
 case $(uname -m) in
     i?86)   ln -sfv ld-linux.so.2 $LFS/lib/ld-lsb.so.3
@@ -384,6 +386,8 @@ case $(uname -m) in
 esac
 ```
 
+
+Some Glibc programs use non compliant directory to store runtime data. To fix this run the following command 
 ```
 patch -Np1 -i ../glibc-2.36-fhs-1.patch
 ```
