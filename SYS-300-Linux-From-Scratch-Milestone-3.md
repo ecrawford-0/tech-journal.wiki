@@ -535,10 +535,12 @@ Then prepare GCC for compilation, compile the package, install the package
 make
 make DESTDIR=$LFS install
 ```
+![image](https://user-images.githubusercontent.com/61421800/201546653-62e24fbc-6796-4652-bf4e-d3b8eb29cc28.png)
 
 Then create a utility symlink
 ```
 ln -sv gcc $LFS/usr/bin/cc
 ```
+![image](https://user-images.githubusercontent.com/61421800/201546667-a49374d4-1e34-490b-9987-02d249315e76.png)
 
 ## Chapter 7 Entering Chroot and Building Additional Temporary Tools
