@@ -21,7 +21,21 @@ The following covers chapter 6 and 7 of [LFS](https://www.linuxfromscratch.org/l
   - [Binutils-2.39 - Pass 2](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3#binutils-239---pass-2)
   - [GCC-12.2.0 - Pass 2](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3#gcc-1220---pass-2)
 - [Chapter 7 Entering Chroot and Building Additional Temporary Tools](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3#chapter-7-entering-chroot-and-building-additional-temporary-tools)
-   
+   - [Changing ownership](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#changing-ownership)
+   - [Preparing Virtual Kernel File Systems](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#changing-ownership)
+   - [Entering the Chroot Environment](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#entering-the-chroot-environment)
+  - [Required Directories](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#creating-directories)
+  - [Creating Essential Files and Symlinks](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#creating-essential-files-and-symlinks)
+  - [Gettext-0.21](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#gettext-021)
+  - [Bison-3.8.2](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#bison-382) 
+  - [Perl-5.36.0](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#perl-5360)
+  - [Python-3.10.7](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#python-3107)
+  - [Texinfo](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#texinfo)
+  - [Util-linux](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#util-linux)
+  - [Clean up and save the temporary system](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#clean-up-and-save-the-temporary-system)
+     - [Creating a Backup](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#creating-a-backup)
+     - [Restoring](https://github.com/ecrawford-0/tech-journal/wiki/SYS-300-Linux-From-Scratch-Milestone-3/#restoring)
+
 ## Chapter 6 Cross Compiling Temporary Tools 
 
 ### M4-1.4.19
@@ -870,7 +884,7 @@ make install
 ```
 ![image](https://user-images.githubusercontent.com/61421800/201561679-ad6158a0-004e-4f94-894d-e8df8925084a.png)
 
-### Clean up and save the the temporary system
+### Clean up and save the temporary system
 Remove currently installed documentation to save about 35 MB.
 ```
 rm -rf /usr/share/{info,man,doc}/*
@@ -889,7 +903,7 @@ rm -rf /tools
 ![image](https://user-images.githubusercontent.com/61421800/201562107-ae6e9e6b-167e-4199-98bc-57899cf5ef1b.png)
 
 #### Creating a Backup
-Next a backup will be created for later reuse. This is all optional but is a good idea to backup to current system in the event something goes wrong later down the line. If snapshots are being used then its not super necessary to do this backup step since it takes a long time.
+Next a backup will be created for later reuse. This is all optional but is a good idea to backup to current system in the event something goes wrong later down the line. If snapshots are being used then its not super necessary to do this backup step since it takes a long time. _In my case I relied on snapshots so I did not create a backup this way._
 
 
 First exit out the chroot environment 
@@ -897,14 +911,12 @@ First exit out the chroot environment
 ```
 exit
 ```
-![image](https://user-images.githubusercontent.com/61421800/201562444-484cfe0d-e207-4bd3-8766-cfea36ea18a4.png)
 
 Then unmount the virtual file systems
 ```
 umount $LFS/dev/pts
 umount $LFS/{sys,proc,run,dev}
 ```
-![image](https://user-images.githubusercontent.com/61421800/201562563-631a1784-b159-4553-8336-229925e7fa6c.png)
 
 Create the backup with the following command, this will take a relatively long time 
 ```
