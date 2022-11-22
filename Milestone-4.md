@@ -87,8 +87,19 @@ make check
 ```
 Generally a few tests will fail, to check which ones failed use the following command. The following are some failures which are not harmful. 
 
+- io/tst-lchmod is known to fail in the LFS chroot environment.
 
+- misc/tst-ttyname is known to fail in the LFS chroot environment.
 
-In my test 5019 tests passed, 18 failed, 124 tests were unsupported, 16 unexpectedly failed and 4 unexpectedly passed. 
+- The nss/tst-nss-files-hosts-long test is known to fail if the system has no non-loopback IP addresses.
+
+- The stdlib/tst-arc4random-thread test is known to fail if the host kernel is relatively old.
+
+- Some tests, for example nss/tst-nss-files-hosts-multi, are known to fail on relatively slow systems due to an internal timeout.
+
+In my test 5019 tests passed, 18 failed, 124 tests were unsupported, 16 unexpectedly failed and 4 unexpectedly passed. [Here](https://github.com/ecrawford-0/tech-journal/blob/master/LFS/milestone-3/make-check-results) is a link to the results from the tests that did not pass.
 
 ![image](https://user-images.githubusercontent.com/61421800/203223227-e866bedc-9509-4024-b032-d11b799220ac.png)
+
+Several of the failures were errors found on the list, so it is safe to continue. 
+
