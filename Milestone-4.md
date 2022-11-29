@@ -774,16 +774,271 @@ rm -fv /usr/lib/lib{bfd,ctf,ctf-nobfd,opcodes}.a
 
 ### GMP-6.2.1
 
+Extract the gmp package, and create generic libraries by running the following 
+```
+tar -xf gmp-6.2.1.tar.xz 
+cd gmp-6.2.1
+
+cp -v configfsf.guess config.guess
+cp -v configfsf.sub   config.sub
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204555483-2ab3a63c-6eb8-4f55-8dd1-a4733c5efb08.png)
+
+
+Prepare GMP for compilation, compile the package, and generate the html documentation 
+```
+./configure --prefix=/usr    \
+            --enable-cxx     \
+            --disable-static \
+            --docdir=/usr/share/doc/gmp-6.2.1
+make
+make html 
+``` 
+
+![image](https://user-images.githubusercontent.com/61421800/204558968-8f8c26d2-22d6-4997-90ba-d5bcacaec159.png)
+
+Test the results and make sure all the 197 tests passed
+```
+make check 2>&1 | tee gmp-check-log
+awk '/# PASS:/{total+=$3} ; END{print total}' gmp-check-log
+```
+![image](https://user-images.githubusercontent.com/61421800/204560282-06f01eab-7138-4252-a4f4-13a79860dea9.png)
+
+
+Install the package and documentation
+```
+make install
+make install-html
+```
+![image](https://user-images.githubusercontent.com/61421800/204560638-ba70df43-59a3-4593-b434-81ebeee30de8.png)
+
 ### MPFR-4.1.0
+Extract the MPFR package
+```
+tar -xf mpfr-4.1.0.tar.xz
+cd mpfr-4.1.0
+```
+![image](https://user-images.githubusercontent.com/61421800/204560842-4b41a6cb-f0c2-47a7-a82f-036849694115.png)
+
+Prepare the package for compilation, compile it, and generate the html documentation
+```
+./configure --prefix=/usr        \
+            --disable-static     \
+            --enable-thread-safe \
+            --docdir=/usr/share/doc/mpfr-4.1.0
+
+make
+make html
+```
+![image](https://user-images.githubusercontent.com/61421800/204561912-d9c2845e-ea21-4bc5-9a40-305c7f8e404f.png)
+
+Test the results 
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/204562999-5bad0e77-5bd3-44a5-98c2-d702f93fe6f5.png)
+
+![image](https://user-images.githubusercontent.com/61421800/204563105-05837ca1-8add-4bc9-b867-cd9918aa87fb.png)
+
+Install the package and its documentation
+```
+make install
+make install-html
+```
+![image](https://user-images.githubusercontent.com/61421800/204563348-657a9a96-1b96-4604-8298-71e55a61f305.png)
 
 ### MPC-1.2.1
+extract the mpc package 
+```
+tar -xf mpc-1.2.1.tar.gz
+cd mpc-1.2.1
+```
+![image](https://user-images.githubusercontent.com/61421800/204563473-0669a351-c2d5-4c26-b79c-1e08323f69f0.png)
+
+
+```
+./configure --prefix=/usr    \
+            --disable-static \
+            --docdir=/usr/share/doc/mpc-1.2.1
+make 
+make html
+```
+![image](https://user-images.githubusercontent.com/61421800/204563844-51475a81-a393-47f6-bfb9-0c1055205b02.png)
+
+test the results 
+
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/204564255-cb95b9c6-c6bc-409c-9950-56ad4e2a2761.png)
+
+install the package
+```
+make install
+make install-html
+```
+![image](https://user-images.githubusercontent.com/61421800/204564346-c690d91b-908a-4240-b89e-1a35b25b1def.png)
 
 ### Attr-2.5.1
+extract the package
+```
+tar -xf attr-2.5.1.tar.gz
+cd attr-2.5.1
+```
+![image](https://user-images.githubusercontent.com/61421800/204564716-72f44ac7-4c33-42e3-8c5f-f098bf37b9bd.png)
+
+prepare the package for compilation and compile it
+```
+./configure --prefix=/usr     \
+            --disable-static  \
+            --sysconfdir=/etc \
+            --docdir=/usr/share/doc/attr-2.5.1
+
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/204565185-155193b0-4be4-4cc1-8698-b93e192557f0.png)
+
+test the results 
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/204565475-ff7c77e7-ba59-4b71-9109-ddf719f1a9fd.png)
+
+Install the package
+```
+make install
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204565585-dbe77db8-2b36-48b4-998f-42e58d17eed3.png)
 
 ### Acl-2.3.1
+Extract the acl package
+```
+tar -xf acl-2.3.1.tar.xz
+cd acl-2.3.1
+```
+![image](https://user-images.githubusercontent.com/61421800/204565939-4c39c209-4677-4531-a581-24f7046a7fb0.png)
+
+prepare the package for compilation, compile it, and install the package
+```
+./configure --prefix=/usr         \
+            --disable-static      \
+            --docdir=/usr/share/doc/acl-2.3.1
+make
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/204566426-2165386d-a71d-4216-8319-431b4c6bd8e2.png)
 
 ### Libcap-2.65
 
+Extract the package and prevent static libraries from being installed
+```
+tar -xf libcap-2.65.tar.xz
+cd libcap-2.65
+
+sed -i '/install -m.*STA/d' libcap/Makefile
+```
+![image](https://user-images.githubusercontent.com/61421800/204567092-598c1e03-43a0-4b00-aae6-33c785bc2049.png)
+
+compile the package
+```
+make prefix=/usr lib=lib
+```
+![image](https://user-images.githubusercontent.com/61421800/204567628-ea409c93-1116-4cf6-a8a1-4cf02ebcafe1.png)
+
+test the results
+```
+make test
+```
+![image](https://user-images.githubusercontent.com/61421800/204567897-ab145f83-09bf-40d5-90f0-6bcdce9baa2c.png)
+
+Install the package
+```
+make prefix=/usr lib=lib install
+```
+![image](https://user-images.githubusercontent.com/61421800/204568065-d62f3519-7976-40fe-b0ab-195090cde1c3.png)
+
 ### Shadow-4.12.2
+Extract the package and then disable the installation of the groups program and its man pages
+```
+tar -xf shadow-4.12.2.tar.xz
+cd shadow-4.12.2
+
+sed -i 's/groups$(EXEEXT) //' src/Makefile.in
+find man -name Makefile.in -exec sed -i 's/groups\.1 / /'   {} \;
+find man -name Makefile.in -exec sed -i 's/getspnam\.3 / /' {} \;
+find man -name Makefile.in -exec sed -i 's/passwd\.5 / /'   {} \;
+```
+![image](https://user-images.githubusercontent.com/61421800/204569658-c34bfe24-a6cf-44be-92b8-33ea07b50413.png)
+
+Run the following to use SHA514 password encryption, change the /var/spool/mail location, and get rid of the /bin from sbin
+```
+sed -e 's:#ENCRYPT_METHOD DES:ENCRYPT_METHOD SHA512:' \
+    -e 's:/var/spool/mail:/var/mail:'                 \
+    -e '/PATH=/{s@/sbin:@@;s@/bin:@@}'                \
+    -i etc/login.defs
+```
+![image](https://user-images.githubusercontent.com/61421800/204570445-c5a784cc-9e2b-4f38-8ca4-ed0ac77b314b.png)
+
+
+Prepare the package for compilation, compile it, and then install the package 
+
+```
+touch /usr/bin/passwd
+./configure --sysconfdir=/etc \
+            --disable-static  \
+            --with-group-name-max-length=32
+make
+make exec_prefix=/usr install
+make -C man install-man
+```
+![image](https://user-images.githubusercontent.com/61421800/204571235-61eb569e-6f0a-4f68-a4f9-7fbc32d88506.png)
+
+Enable shadowed passwords and enable shadowed group passwords
+```
+pwconv
+grpconv
+```
+Change the default parameters, create the /etc/default/useradd, and set it so the mailbox files are not created by useradd 
+```
+mkdir -p /etc/default
+useradd -D --gid 999
+sed -i '/MAIL/s/yes/no/' /etc/default/useradd
+```
+![image](https://user-images.githubusercontent.com/61421800/204572186-6f8fec79-101d-43f4-9341-0e225de2d0bd.png)
+
+Create the password for root that will be for the new LFS system _make sure to remember this password_
+![image](https://user-images.githubusercontent.com/61421800/204572390-740a1894-3a99-4182-8682-9c227f3c7fc7.png)
 
 ### GCC-12.2.0
+Extract the gcc package
+```
+tar -xf gcc-12.2.0.tar.xz 
+cd gcc-12.2.0
+```
+
+change the default directory name for the 64-bit libraries
+```
+case $(uname -m) in
+  x86_64)
+    sed -e '/m64=/s/lib64/lib/' \
+        -i.orig gcc/config/i386/t-linux64
+  ;;
+esac
+```
+![image](https://user-images.githubusercontent.com/61421800/204574161-5749fdc3-4a7c-4710-9997-9689307a1207.png)
+
+create a build directory if there isn't one already, if there are contents delete them 
+
+![image](https://user-images.githubusercontent.com/61421800/204574451-59c13b93-4a05-4adb-a7e6-99077e023fc9.png)
+
+Prepare gcc for compilation and compile the package
+```
+time { ../configure --prefix=/usr            \
+             LD=ld                    \
+             --enable-languages=c,c++ \
+             --disable-multilib       \
+             --disable-bootstrap      \
+             --with-system-zlib && make; }
+```
