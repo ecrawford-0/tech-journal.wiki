@@ -280,7 +280,510 @@ mkdir -pv /etc/ld.so.conf.d
 
 extract the zlib package
 ```
+tar -xf zlib-1.2.13.tar.xz 
 ```
 ![image](https://user-images.githubusercontent.com/61421800/204410713-3f4715c0-a44f-4740-a299-2e539c219e8d.png)
 
+prepare and compile zlib
+```
+./configure --prefix=/usr
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/204410962-fa2e366c-adf4-47e0-aa69-bc0beca91ac3.png)
+
+
+test the results 
+```
+make check
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204410997-5760527d-9069-42fe-8bd8-27c25c091e16.png)
+
+install the package, and remove a useless static library
+```
+make install
+rm -fv /usr/lib/libz.a
+```
+![image](https://user-images.githubusercontent.com/61421800/204411081-8557bf90-7b24-4104-be46-f743c1aa9e80.png)
+
 ### Bzip2-1.0.8
+
+extract the bzip package
+```
+tar -xf bzip2-1.0.8.tar.gz
+cd bzip2-1.0.8
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204411288-ea603bde-af96-4beb-aa05-fe2b8066d3bf.png)
+
+Apply the patch that will install the documentation for the package
+```
+patch -Np1 -i ../bzip2-1.0.8-install_docs-1.patch
+```
+
+Run the following command to ensure installation of symbolic links are relative
+```
+sed -i 's@\(ln -s -f \)$(PREFIX)/bin/@\1@' Makefile
+```
+Make sure the man pages are installed in the correct location
+```
+sed -i "s@(PREFIX)/man@(PREFIX)/share/man@g" Makefile
+```
+![image](https://user-images.githubusercontent.com/61421800/204411578-a300c96b-5b78-4f3b-ac0e-1478e89661f9.png)
+
+prepare bzip for compilation, and then compile the package 
+```
+make -f Makefile-libbz2_so
+make clean
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/204412021-4c619f6e-8617-4b69-aa92-3b9849c8e156.png)
+Install the programs
+```
+make PREFIX=/usr install
+```
+![image](https://user-images.githubusercontent.com/61421800/204412076-4febadae-3b18-4f68-b45b-2c6d0bd51665.png)
+
+Install the shared library
+```
+cp -av libbz2.so.* /usr/lib
+ln -sv libbz2.so.1.0.8 /usr/lib/libbz2.so
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204412475-0b7a3c32-c653-4be2-a26a-2197d751269a.png)
+
+Install the shared bzip binary into the /usr/bin directory and replace 2 copies with symlinks 
+
+```
+cp -v bzip2-shared /usr/bin/bzip2
+for i in /usr/bin/{bzcat,bunzip2}; do
+  ln -sfv bzip2 $i
+done
+```
+
+Finally remove a useless static library
+```
+rm -fv /usr/lib/libbz2.a
+``` 
+
+![image](https://user-images.githubusercontent.com/61421800/204412680-bd8d97cf-81ff-4684-ae04-af1d2f78527e.png)
+
+### Xz-5.2.6
+
+extract the xz package
+```
+tar -xf xz-5.2.6.tar.xz 
+cd xz-5.2.6.tar
+```
+![image](https://user-images.githubusercontent.com/61421800/204412945-5e5367b6-be5c-4328-8091-af46c6627505.png)
+
+prepare the package for compilation, and compile the package
+```
+./configure --prefix=/usr    \
+            --disable-static \
+            --docdir=/usr/share/doc/xz-5.2.6
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/204413701-6d19d70d-c0ee-4b9a-93ee-4932dd570aa1.png)
+
+
+Test results 
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/204413969-447734f8-3108-4d42-b4f7-d835f618f374.png)
+
+install the package
+```
+make install 
+```
+![image](https://user-images.githubusercontent.com/61421800/204414095-3955a79d-d2f8-4700-80c3-a89518cc2b1d.png)
+
+### Zstd-1.5.2
+
+extract the zstd package, and apply the patch 
+```
+tar -xf zstd-1.5.2.gz
+cd zstd-1.5.2
+
+patch -Np1 -i ../zstd-1.5.2-upstream_fixes-1.patch
+```
+![image](https://user-images.githubusercontent.com/61421800/204414240-a9591c72-e8f6-487d-892c-bdee54588dd9.png)
+
+compile the package, and test the results 
+```
+make prefix=/usr
+make check 
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204416349-1c16c0c1-cf25-4d6e-ba1c-8b1df6794c48.png)
+
+Install the package and remove the static library if the file exists
+```
+make prefix=/usr install
+rm -v /usr/lib/libzstd.a
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204416783-8b5d90ab-aaff-40ac-acfd-e39ccaf69a57.png)
+
+
+### File-5.42
+extract the file package
+```
+tar file-5.42.tar.gz 
+cd file-5.42
+```
+![image](https://user-images.githubusercontent.com/61421800/204416910-cafdaee0-d5fd-42a7-9505-301cf287f725.png)
+
+prepare the package for compilation, compile the package, and test the results
+```
+./configure --prefix=/usr
+make
+make check
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204417477-8ced7a77-e2b2-496e-b7ba-ad9bf490f8c8.png)
+
+Install the package
+```
+make install 
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204417574-142095c1-bd4b-46c6-9af6-4a2a15b7a8ee.png)
+
+### Readline-8.1.2
+
+Extract the readline package. Re-installing readline will cause old libraries to be moved in, this can cause bugs. To avoid this run the following sed commands 
+```
+tar -xf  readline-8.1.2.tar.gz 
+cd readline-8.1.2.tar 
+
+sed -i '/MV.*old/d' Makefile.in
+sed -i '/{OLDSUFF}/c:' support/shlib-install
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204417948-57bfa230-3813-40fa-8fd2-0949603266d7.png)
+
+
+Prepare realine for compilation, compile the package, and install the package
+
+```
+./configure --prefix=/usr    \
+            --disable-static \
+            --with-curses    \
+            --docdir=/usr/share/doc/readline-8.1.2
+
+make SHLIB_LIBS="-lncursesw"
+make SHLIB_LIBS="-lncursesw" install
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204418355-20f18e1f-7a68-4f51-a0a0-814a52808be6.png)
+
+If desired install the documentation
+```
+install -v -m644 doc/*.{ps,pdf,html,dvi} /usr/share/doc/readline-8.1.2
+```
+![image](https://user-images.githubusercontent.com/61421800/204418417-7fcca7cc-de23-49dd-8b8a-592594228c87.png)
+
+### M4-1.4.19
+Extract the m4 package
+```
+tar -xf m4-1.4.19.tar.xz
+cd m4-1.4.19.tar
+```
+![image](https://user-images.githubusercontent.com/61421800/204418516-4a4b7f91-1fdb-4725-be5a-b9b512d8f975.png)
+
+Prepare m4 for compilation, and compile the package.
+```
+./configure --prefix=/usr
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/204419572-61b224f1-21ff-4039-bf28-33b4398c07a5.png)
+
+Test the results 
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/204420507-4c780f41-e58b-4c27-8aa1-cfa5eea8078d.png)
+
+Install the package
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/204420627-5ee1f4b3-e8b6-4a33-b24d-40d63978cddd.png)
+
+### Bc-6.0.1
+
+Extract the Bc package
+```
+tar -xf bc-6.0.1.tar.xz 
+cd bc-6.0.1
+```
+![image](https://user-images.githubusercontent.com/61421800/204420714-cc17c380-8e71-4934-96e4-dad0a0b93587.png)
+
+Prepare Bc for compilation, and compile the package
+```
+CC=gcc ./configure --prefix=/usr -G -O3 -r
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/204421010-a40a26fc-556d-4b19-b6ff-1d96d20a600f.png)
+
+Test the package
+```
+make test
+```
+![image](https://user-images.githubusercontent.com/61421800/204421449-2a43a8ff-8861-4000-86c3-c7ddd697e00e.png)
+
+Install the package
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/204421580-8b953c8a-2f84-4c4f-9e1b-4080594b037a.png)
+
+
+### Flex-2.6.4
+
+extract the flex package
+```
+tar -xf flex-2.6.4.tar.gz
+cd flex-2.6.4
+```
+![image](https://user-images.githubusercontent.com/61421800/204421669-b25c266b-6fac-4e77-b0e0-2a6d1ee4a7f7.png)
+
+Prepare flex for compilation, compile the package, and check the results 
+```
+./configure --prefix=/usr \
+            --docdir=/usr/share/doc/flex-2.6.4 \
+            --disable-static
+make 
+make check
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204422818-8451bc22-c70d-4637-a77f-5c71aaa1645f.png)
+
+Install the package
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/204422945-d04c6cd9-812d-4ec4-866f-c046b97368ee.png)
+
+
+Create a symbolic link to flex
+```
+ln -sv flex /usr/bin/lex
+```
+![image](https://user-images.githubusercontent.com/61421800/204423004-f287ed47-6ea8-4e6a-bfb5-2528e2d4a9bc.png)
+
+### Tcl-8.6.12
+extract the tcl package and documentation 
+```
+tar -xf tcl8.6.12-src.tar.gz 
+cd tcl8.6.12
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204423817-2382e758-cc13-4144-bd7e-fa5c94e8f9ce.png)
+
+
+Prepare tcl for compilation and build the package
+```
+SRCDIR=$(pwd)
+cd unix
+./configure --prefix=/usr           \
+            --mandir=/usr/share/man
+make
+
+sed -e "s|$SRCDIR/unix|/usr/lib|" \
+    -e "s|$SRCDIR|/usr/include|"  \
+    -i tclConfig.sh
+
+sed -e "s|$SRCDIR/unix/pkgs/tdbc1.1.3|/usr/lib/tdbc1.1.3|" \
+    -e "s|$SRCDIR/pkgs/tdbc1.1.3/generic|/usr/include|"    \
+    -e "s|$SRCDIR/pkgs/tdbc1.1.3/library|/usr/lib/tcl8.6|" \
+    -e "s|$SRCDIR/pkgs/tdbc1.1.3|/usr/include|"            \
+    -i pkgs/tdbc1.1.3/tdbcConfig.sh
+
+sed -e "s|$SRCDIR/unix/pkgs/itcl4.2.2|/usr/lib/itcl4.2.2|" \
+    -e "s|$SRCDIR/pkgs/itcl4.2.2/generic|/usr/include|"    \
+    -e "s|$SRCDIR/pkgs/itcl4.2.2|/usr/include|"            \
+    -i pkgs/itcl4.2.2/itclConfig.sh
+
+unset SRCDIR
+```
+![image](https://user-images.githubusercontent.com/61421800/204424475-c5bc0ffe-3504-428d-b79b-483949a5d9d1.png)
+
+Test the results
+```
+make test
+```
+![image](https://user-images.githubusercontent.com/61421800/204425250-4b770c64-1c68-4fbc-9077-76606b970ea2.png)
+
+Install the package
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/204425479-2a8a0631-d260-4d56-a03e-0376d784c17e.png)
+
+
+Make the installed library writable, install Tcl's headers, make the necessary symbolic link, and rename the man page. 
+```
+chmod -v u+w /usr/lib/libtcl8.6.so
+make install-private-headers
+ln -sfv tclsh8.6 /usr/bin/tclsh
+mv /usr/share/man/man3/{Thread,Tcl_Thread}.3
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204425532-da1f0964-3370-403b-8ff8-e0fda33b9be6.png)
+
+If the documentation was downloaded, install it with the following commands
+
+```
+mkdir -v -p /usr/share/doc/tcl-8.6.12
+cp -v -r  ../html/* /usr/share/doc/tcl-8.6.12
+```
+![image](https://user-images.githubusercontent.com/61421800/204425583-93a204c3-4217-49ca-97ca-a3e5decd6766.png)
+
+
+### Expect-5.45.4
+Extract the expect package
+```
+tar -xf expect5.45.4.tar.gz 
+cd expect5.45.4
+```
+
+prepare expect for compilation, and build the package
+```
+./configure --prefix=/usr           \
+            --with-tcl=/usr/lib     \
+            --enable-shared         \
+            --mandir=/usr/share/man \
+            --with-tclinclude=/usr/include
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/204425873-6c6eb3dc-63a7-4143-87fc-d5d6ef095d6c.png)
+
+Test the results 
+
+```
+make test
+```
+![image](https://user-images.githubusercontent.com/61421800/204426205-85ab97f3-f2d4-4f37-b703-122384e68a22.png)
+
+Install the package
+```
+make install
+ln -svf expect5.45.4/libexpect5.45.4.so /usr/lib
+```
+![image](https://user-images.githubusercontent.com/61421800/204426269-2560d44a-e368-4e43-a0f6-bb25081945dd.png)
+
+### DejaGNU-1.6.3
+
+
+Extract the DejaGNU package and create a dedicated build directory
+```
+tar -xf dejagnu-1.6.3.tar.gz 
+cd dejagnu-1.6.3
+
+mkdir -v build
+cd       build
+```
+![image](https://user-images.githubusercontent.com/61421800/204426673-12bdb954-c546-4633-8dc6-f667984c88cb.png)
+
+Prepare the DejaGNU for compilation, build, and install the package
+```
+../configure --prefix=/usr
+makeinfo --html --no-split -o doc/dejagnu.html ../doc/dejagnu.texi
+makeinfo --plaintext       -o doc/dejagnu.txt  ../doc/dejagnu.texi
+
+make install
+install -v -dm755  /usr/share/doc/dejagnu-1.6.3
+install -v -m644   doc/dejagnu.{html,txt} /usr/share/doc/dejagnu-1.6.3
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204427170-6562cbfb-0087-46af-ad39-adb49403f31c.png)
+
+Test the results 
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/204427322-7ce93e79-bd92-4015-999b-3d1ac5ee3e31.png)
+
+### Binutils-2.39
+
+Extract the binutils package again
+```
+tar -xf binutils-2.39.tar.xz 
+cd binutils-2.39
+```
+
+Verify the PTYs are working correctly in the chroot environment
+```
+expect -c "spawn ls"
+```
+It should say `spawn ls` as the output 
+
+![image](https://user-images.githubusercontent.com/61421800/204428796-2a98d96d-32c8-46bd-b57f-67d5ec6cea91.png)
+
+Move to the build directory, delete all the contents of this directory
+```
+cd build 
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204429009-de16752e-59d5-4a6a-9afd-84c5366009c0.png)
+
+Prepare binutils for compilation, then build the package
+```
+../configure --prefix=/usr       \
+             --sysconfdir=/etc   \
+             --enable-gold       \
+             --enable-ld=default \
+             --enable-plugins    \
+             --enable-shared     \
+             --disable-werror    \
+             --enable-64-bit-bfd \
+             --with-system-zlib
+make tooldir=/usr
+```
+![image](https://user-images.githubusercontent.com/61421800/204432425-7172f387-ce44-4638-acff-eb5948537417.png)
+
+Test the results
+```
+make -k check
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204437606-787055bf-4bed-4238-9c9c-03198945745f.png)
+
+![image](https://user-images.githubusercontent.com/61421800/204437661-006fcfde-df18-4fb1-b0db-468f7a207d0c.png)
+
+![image](https://user-images.githubusercontent.com/61421800/204437744-b2811cc7-76a7-4136-b670-6acffbe400ff.png)
+
+![image](https://user-images.githubusercontent.com/61421800/204437815-4abbb0ce-9677-4572-adf6-e5ac66add2e0.png)
+
+Install the package
+```
+make tooldir=/usr install
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204438210-d5583d32-fbad-4bb5-b78b-8c437a6d6802.png)
+
+Remove the static libraries 
+```
+rm -fv /usr/lib/lib{bfd,ctf,ctf-nobfd,opcodes}.a
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204438268-5f9a6823-5248-462b-8366-ced49fcb5dbe.png)
+
+### GMP-6.2.1
+
+### MPFR-4.1.0
+
+### MPC-1.2.1
+
+### Attr-2.5.1
+
+### Acl-2.3.1
+
+### Libcap-2.65
+
+### Shadow-4.12.2
+
+### GCC-12.2.0
