@@ -1042,3 +1042,22 @@ time { ../configure --prefix=/usr            \
              --disable-bootstrap      \
              --with-system-zlib && make; }
 ```
+
+![image](https://user-images.githubusercontent.com/61421800/204671783-8d3bac75-102b-4b3f-bdbd-54cfb25216d5.png)
+
+One of the tests can exhaust the default stack, increase the stack size prior to running the test. 
+```
+ulimit -s 32768
+```
+![image](https://user-images.githubusercontent.com/61421800/204672185-9571bc98-678f-48f0-ac4a-6f50cbcd0de8.png)
+
+Next test the results as a non-privileged user
+```
+chown -Rv tester .
+su tester -c "PATH=$PATH make -k check"
+```
+
+To receive a summary of the test suite results run the following 
+```
+../contrib/test_summary
+```
