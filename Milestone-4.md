@@ -1056,8 +1056,438 @@ Next test the results as a non-privileged user
 chown -Rv tester .
 su tester -c "PATH=$PATH make -k check"
 ```
+In the libstdc++ tests there were 2 unexpected failures which seemed to be due my laptop which was housing the vm, closing and going to sleep which seemed make the tests fail
 
-To receive a summary of the test suite results run the following 
+![image](https://user-images.githubusercontent.com/61421800/204861839-2be0a82d-468d-415e-899e-a163a8fa0b2d.png)
+
+To receive a summary of the test suite results run the following. To only get the summaries grep the results  
 ```
-../contrib/test_summary
+../contrib/test_summary | grep -A7 Summ.
+```
+[Here](https://raw.githubusercontent.com/ecrawford-0/tech-journal/master/LFS/milstone-4/GCC-test-results) are summaries of the results to all my tests. [Here](https://raw.githubusercontent.com/ecrawford-0/tech-journal/master/LFS/milstone-4/GCC-test-results-full) are the full results from the tests. Compare results against these resources: 
+
+- [https://www.linuxfromscratch.org/lfs/build-logs/11.2/](https://www.linuxfromscratch.org/lfs/build-logs/11.2/)
+- [https://gcc.gnu.org/ml/gcc-testresults/](https://gcc.gnu.org/ml/gcc-testresults/) 
+
+Install the package
+```
+make install 
+```
+![image](https://user-images.githubusercontent.com/61421800/204941188-aba8cfed-5ce6-4d9b-8a5c-afb90fa8517b.png)
+
+Change the ownership of the GCC build directory back to root, create a symlink required for FHS, and add compatibility symlink to enable building programs with LTO.
+```
+chown -v -R root:root \
+    /usr/lib/gcc/$(gcc -dumpmachine)/12.2.0/include{,-fixed}
+
+ln -svr /usr/bin/cpp /usr/lib
+
+ln -sfv ../../libexec/gcc/$(gcc -dumpmachine)/12.2.0/liblto_plugin.so \
+        /usr/lib/bfd-plugins/
+```
+![image](https://user-images.githubusercontent.com/61421800/204941482-4504a778-7b0e-4c50-a5a0-e235bfa485bc.png)
+
+Run sanity check to make sure everything is working as expected
+```
+echo 'int main(){}' > dummy.c
+cc dummy.c -v -Wl,--verbose &> dummy.log
+readelf -l a.out | grep ': /lib'
+```
+The following screenshots shows no errors.
+
+![image](https://user-images.githubusercontent.com/61421800/204941619-487be6e3-5330-491c-aa2a-f2bd9642c2c7.png)
+
+Make sure the start file is correct, the output should say everything succeeded
+```
+grep -o '/usr/lib.*/crt[1in].*succeeded' dummy.log
+```
+![image](https://user-images.githubusercontent.com/61421800/204941803-44264d75-396f-4907-b497-16af4d9cb39d.png)
+
+Verify the compiler is searching for the correct header files
+```
+grep -B4 '^ /usr/include' dummy.log
+```
+![image](https://user-images.githubusercontent.com/61421800/204942012-c46e0244-127c-4277-851b-2605591abb3a.png)
+
+Verify the new linker is being used with the correct search paths
+```
+grep 'SEARCH.*/usr/lib' dummy.log |sed 's|; |\n|g'
+```
+![image](https://user-images.githubusercontent.com/61421800/204942131-19d93bd4-d9df-4dda-a7ea-f31a13606275.png)
+
+Make sure the correct libc is used and succeeded to open
+```
+grep "/lib.*/libc.so.6 " dummy.log
+```
+![image](https://user-images.githubusercontent.com/61421800/204942282-694e62b7-6217-4e3f-871e-1066e8b22119.png)
+
+Make sure GCC is using the correct dynamic linker 
+```
+grep found dummy.log
+```
+![image](https://user-images.githubusercontent.com/61421800/204942573-efef408f-fda8-4482-8a66-39b7654b121e.png)
+
+Once everything is working correctly, clean up the test files
+```
+rm -v dummy.c a.out dummy.log
+```
+![image](https://user-images.githubusercontent.com/61421800/204942662-906fe065-2af0-4673-b287-fb003da9680e.png)
+Lastly remove a misplaced file
+
+```
+mkdir -pv /usr/share/gdb/auto-load/usr/lib
+mv -v /usr/lib/*gdb.py /usr/share/gdb/auto-load/usr/lib
+```
+![image](https://user-images.githubusercontent.com/61421800/204942781-4c713335-943b-4e48-b0f9-3cf7a277d855.png)
+
+### Pkg-config-0.29.2
+Extract pkg config 
+```
+tar -xf pkg-config-0.29.2.tar.gz 
+cd  pkg-config-0.29.2.tar.gz 
+``` 
+![image](https://user-images.githubusercontent.com/61421800/204943012-eef11347-03cf-4501-bd0a-d1842aab59dc.png)
+
+Prepare the package for compilation and compile it
+```
+./configure --prefix=/usr              \
+            --with-internal-glib       \
+            --disable-host-tool        \
+            --docdir=/usr/share/doc/pkg-config-0.29.2
+make
+
+```
+![image](https://user-images.githubusercontent.com/61421800/204943583-1397ac1a-5446-4ed4-be3d-cdad8f97540a.png)
+
+Test the results
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/204943645-75a1f0ea-9a37-4aad-8249-2735491ca6ec.png)
+
+Install  the package 
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/204943681-22612ce9-4220-495b-a011-9a32570f9361.png)
+
+### Ncurses-6.3
+
+Extract the ncurses package
+```
+tar -xf ncurses-6.3.tar.gz 
+cd ncurses-6.3
+```
+
+Prepare ncurses for compilation, and compile the package 
+```
+./configure --prefix=/usr           \
+            --mandir=/usr/share/man \
+            --with-shared           \
+            --without-debug         \
+            --without-normal        \
+            --with-cxx-shared       \
+            --enable-pc-files       \
+            --enable-widec          \
+            --with-pkg-config-libdir=/usr/lib/pkgconfig
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/204944474-500e90ce-d155-4442-b6ea-b74166b4bf59.png)
+
+The installation of this package will overwrite libncursesw.so.6.3, so install the package with DESTDIR and replace the library file.
+
+```
+make DESTDIR=$PWD/dest install
+install -vm755 dest/usr/lib/libncursesw.so.6.3 /usr/lib
+rm -v  dest/usr/lib/libncursesw.so.6.3
+cp -av dest/* /
+```
+![image](https://user-images.githubusercontent.com/61421800/204944571-2068f345-aca7-490c-bd1c-d12e5e6098c4.png)
+
+Make it so applications will link with wide-character libraries using symlinks and linker scripts
+```
+for lib in ncurses form panel menu ; do
+    rm -vf                    /usr/lib/lib${lib}.so
+    echo "INPUT(-l${lib}w)" > /usr/lib/lib${lib}.so
+    ln -sfv ${lib}w.pc        /usr/lib/pkgconfig/${lib}.pc
+done
+```
+![image](https://user-images.githubusercontent.com/61421800/204944712-4715fd64-b277-45d5-bd29-8fb86bdb99ac.png)
+
+Make sure old applications that look for lcurses are still buildable
+
+```
+rm -vf                     /usr/lib/libcursesw.so
+echo "INPUT(-lncursesw)" > /usr/lib/libcursesw.so
+ln -sfv libncurses.so      /usr/lib/libcurses.so
+```
+![image](https://user-images.githubusercontent.com/61421800/204944932-dd01d6bd-49ad-4496-ad01-5e672d6b61f0.png)
+
+Install ncurses documentation 
+
+```
+mkdir -pv      /usr/share/doc/ncurses-6.3
+cp -v -R doc/* /usr/share/doc/ncurses-6.3
+```
+![image](https://user-images.githubusercontent.com/61421800/204944984-e56e48fe-62ef-4422-b239-0576611e19ca.png)
+
+### Sed-4.8
+
+Extract sed package
+```
+tar -xf sed-4.8
+cd sed-4.8
+```
+
+Prepare sed for installation, compile the package, and generate the html documentation 
+
+```
+./configure --prefix=/usr
+make
+make html
+```
+![image](https://user-images.githubusercontent.com/61421800/204945665-b8f3a328-a1ae-4d13-96c6-94a8b107fd02.png)
+
+Test the results
+```
+chown -Rv tester .
+su tester -c "PATH=$PATH make check"
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204946123-50ea234c-f613-4723-ad24-fdc063a2a2d2.png)
+
+Install the package and documentation
+```
+make install
+install -d -m755           /usr/share/doc/sed-4.8
+install -m644 doc/sed.html /usr/share/doc/sed-4.8
+```
+![image](https://user-images.githubusercontent.com/61421800/204946197-3b96ff9a-cada-4fac-a934-9758581bb5a6.png)
+
+### Psmisc-23.5
+Extract the psmisc package
+```
+tar -xf
+cd 
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204946455-44f03d2f-1748-4432-a026-85cd4295d6e0.png)
+
+Prepare the package for compilation, compile it and install the package
+```
+./configure --prefix=/usr
+make
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/204946651-4b12c8e7-f1f4-441e-a8f9-511c494b204e.png)
+
+### Gettext-0.21
+Extract the gettext package
+```
+tar gettext-0.21.tar.gz
+cd gettext-0.21
+```
+
+Prepare the package for compilation and compile the package
+```
+./configure --prefix=/usr    \
+            --disable-static \
+            --docdir=/usr/share/doc/gettext-0.21
+make
+```
+
+![image](https://user-images.githubusercontent.com/61421800/204959224-8dfc437f-0b47-4847-b6a5-9731c79e91f1.png)
+
+test the results
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/204961151-def4b5f6-f6e1-476b-beac-6f5959284512.png)
+
+
+Install the package
+```
+make install
+chmod -v 0755 /usr/lib/preloadable_libintl.so
+```
+![image](https://user-images.githubusercontent.com/61421800/204961404-f9b2e6be-ea78-4fbd-92ab-1b76507f87c7.png)
+
+### Bison-3.8.2
+Extract the bison package
+```
+tar -xf
+cd 
+```
+
+Prepare the package for compilation, compile the package
+```
+./configure --prefix=/usr --docdir=/usr/share/doc/bison-3.8.2
+make 
+
+
+```
+Test the results 
+```
+time make check
+```
+
+install the package
+```
+make install 
+```
+### Grep-3.7
+Extract the package
+```
+tar -xf bison-3.8.2.tar.xz 
+cd bison-3.8.2
+```
+![image](https://user-images.githubusercontent.com/61421800/204961534-ef23aba0-1774-47d2-9b5a-cf243da46dc3.png)
+
+Prepare the package for compilation, and compile the package
+```
+./configure --prefix=/usr
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/204961879-40140214-7217-4cdc-9a04-e882f99c85c5.png)
+
+test the results
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/204967196-f73c4326-deaf-44d0-9722-1c0635f67764.png)
+
+Install the package
+```
+make install 
+```
+![image](https://user-images.githubusercontent.com/61421800/204967249-60e3a58d-1b2c-456e-9fdc-d22baab6263f.png)
+
+### Bash-5.1.16
+Extract the bash package
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile the package 
+```
+./configure --prefix=/usr                      \
+            --docdir=/usr/share/doc/bash-5.1.16 \
+            --without-bash-malloc              \
+            --with-installed-readline
+make 
+
+
+```
+Run the test suite
+```
+chown -Rv tester .
+
+su -s /usr/bin/expect tester << EOF
+set timeout -1
+spawn make tests
+expect eof
+lassign [wait] _ _ _ value
+exit $value
+EOF
+
+```
+
+Install the package
+```
+make install 
+```
+
+Run the bash program
+```
+exec /usr/bin/bash --login
+```
+### Libtool-2.4.7
+Extract the package
+```
+tar -xf
+cd 
+```
+### GDBM-1.23
+Extract the package
+```
+tar -xf
+cd 
+```
+### Gperf-3.1
+Extract the package
+```
+tar -xf
+cd 
+```
+### Expat-2.4.8
+Extract the package
+```
+tar -xf
+cd 
+```
+### Inetutils-2.3
+Extract the package
+```
+tar -xf
+cd 
+```
+### Less-590
+Extract the package
+```
+tar -xf
+cd 
+```
+### Perl-5.36.0
+Extract the package
+```
+tar -xf
+cd 
+```
+### XML::Parser-2.46
+Extract the package
+```
+tar -xf
+cd 
+```
+### Intltool-0.51.0
+Extract the package
+```
+tar -xf
+cd 
+```
+### Autoconf-2.71
+Extract the package
+```
+tar -xf
+cd 
+```
+### Automake-1.16.5
+Extract the package
+```
+tar -xf
+cd 
+```
+### OpenSSL-3.0.5
+Extract the package
+```
+tar -xf
+cd 
+```
+### Kmod-30
+Extract the package
+```
+tar -xf
+cd 
+```
+### Libelf from Elfutils-0.187
+Extract the package
+```
+tar -xf
+cd 
+```
+### Libffi-3.4.2
+Extract the package
+```
+tar -xf
+cd 
 ```
