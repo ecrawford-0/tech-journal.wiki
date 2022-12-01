@@ -1313,35 +1313,11 @@ chmod -v 0755 /usr/lib/preloadable_libintl.so
 ![image](https://user-images.githubusercontent.com/61421800/204961404-f9b2e6be-ea78-4fbd-92ab-1b76507f87c7.png)
 
 ### Bison-3.8.2
-Extract the bison package
-```
-tar -xf
-cd 
-```
-
-Prepare the package for compilation, compile the package
-```
-./configure --prefix=/usr --docdir=/usr/share/doc/bison-3.8.2
-make 
-
-
-```
-Test the results 
-```
-time make check
-```
-
-install the package
-```
-make install 
-```
-### Grep-3.7
 Extract the package
 ```
 tar -xf bison-3.8.2.tar.xz 
 cd bison-3.8.2
 ```
-![image](https://user-images.githubusercontent.com/61421800/204961534-ef23aba0-1774-47d2-9b5a-cf243da46dc3.png)
 
 Prepare the package for compilation, and compile the package
 ```
@@ -1362,11 +1338,37 @@ make install
 ```
 ![image](https://user-images.githubusercontent.com/61421800/204967249-60e3a58d-1b2c-456e-9fdc-d22baab6263f.png)
 
+
+### Grep-3.7
+Extract the grep package
+```
+tar -xf grep-3.7.tar.xz
+cd grep-3.7
+```
+Prepare the package for compilation, and compile it
+```
+./configure --prefix=/usr
+make 
+```
+![image](https://user-images.githubusercontent.com/61421800/205071295-b00da4a3-656b-4e64-a18f-1d7311a3ef38.png)
+
+Test the results
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205074374-82351eef-9b3f-4913-9253-c6e43c7c4d41.png)
+
+Install the package
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/205074479-07c11030-5ad4-49e1-aadf-e11e3e988251.png)
+
 ### Bash-5.1.16
 Extract the bash package
 ```
-tar -xf
-cd 
+tar -xf bash-5.1.16.tar.gz 
+cd bash-5.1.16
 ```
 Prepare the package for compilation, and compile the package 
 ```
@@ -1375,9 +1377,10 @@ Prepare the package for compilation, and compile the package
             --without-bash-malloc              \
             --with-installed-readline
 make 
-
-
 ```
+
+![image](https://user-images.githubusercontent.com/61421800/205077740-dd06fc01-77aa-4e9a-bb15-fccbd5ffa32f.png)
+
 Run the test suite
 ```
 chown -Rv tester .
@@ -1389,77 +1392,297 @@ expect eof
 lassign [wait] _ _ _ value
 exit $value
 EOF
-
 ```
+![image](https://user-images.githubusercontent.com/61421800/205087922-4e16b8e0-6a60-46b1-a47e-54157332ac00.png)
 
 Install the package
 ```
 make install 
 ```
+![image](https://user-images.githubusercontent.com/61421800/205088157-2a478072-c0e9-4bea-a296-d3bd5b5e8b44.png)
 
 Run the bash program
 ```
 exec /usr/bin/bash --login
 ```
+![image](https://user-images.githubusercontent.com/61421800/205088351-7da88627-fbb0-40df-b93f-a4e37b71db92.png)
+
 ### Libtool-2.4.7
 Extract the package
 ```
-tar -xf
-cd 
+tar -xf libtool-2.4.7.tar.xz
+cd libtool-2.4.7
 ```
+
+Prepare the package for compilation and compile it. 
+```
+./configure --prefix=/usr
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/205089575-2ae7641f-f027-450c-86af-48e1391eb303.png)
+
+test the results, note that 5 tests are known to fail, but all tests should succeed after automake is installed. 
+```
+time make check
+```
+
+![image](https://user-images.githubusercontent.com/61421800/205096679-439697f9-4eac-4600-adff-fd079d35d808.png)
+
+install the package and remove a static library 
+```
+make install
+rm -fv /usr/lib/libltdl.a
+```
+![image](https://user-images.githubusercontent.com/61421800/205097083-42498eb8-e964-4609-b90f-a523ff230adc.png)
+
 ### GDBM-1.23
-Extract the package
+Extract the GDBM package
 ```
-tar -xf
-cd 
+tar -xf gdbm-1.23.tar.gz 
+cd gdbm-1.23.tar
 ```
+
+prepare the package for compilation and compile it
+```
+./configure --prefix=/usr    \
+            --disable-static \
+            --enable-libgdbm-compat
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/205098916-72eb9565-3b50-428d-b489-ecbc1ef3a31f.png)
+
+test the results
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205099603-7c1768d1-9e2b-4c19-a1d0-ba75ce40825a.png)
+
+Install the package
+```
+make install 
+```
+![image](https://user-images.githubusercontent.com/61421800/205099673-0e3f789a-2395-4b53-b65c-946b3b6e48f8.png)
+
 ### Gperf-3.1
-Extract the package
+Extract the gperf package
 ```
-tar -xf
-cd 
+tar -xf gperf-3.1.tar.gz
+cd gperf-3.1
 ```
-### Expat-2.4.8
-Extract the package
+
+Configure the package for compilation, and compile it
 ```
-tar -xf
-cd 
+./configure --prefix=/usr --docdir=/usr/share/doc/gperf-3.1
+make 
 ```
+
+![image](https://user-images.githubusercontent.com/61421800/205100666-9298964c-4c45-4726-bee7-d5b4fe4b174f.png)
+
+Test the results 
+```
+make -j1 check
+```
+![image](https://user-images.githubusercontent.com/61421800/205100769-01a260d2-e854-4e1e-9402-eb29057d9768.png)
+
+Install the package
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/205100829-9252a631-1056-423e-a3c8-68572bcc3fd7.png)
+
+### Expat-2.5.0
+Extract the expat package
+```
+tar -xf expat-2.5.0.tar.xz
+cd expat-2.5.0
+```
+prepare the package for compilation, and compile it.
+```
+./configure --prefix=/usr    \
+            --disable-static \
+            --docdir=/usr/share/doc/expat-2.5.0
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/205101945-e4fbffd7-8d2a-4887-bd4c-63f2f594e0fa.png)
+Test the package
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205102172-36e5b822-f149-49c7-8ef8-b8fa16a4e54b.png)
+
+
+Install the package
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/205102348-9c759e01-7c63-4a5d-9591-db14e0bad012.png)
+
+Install the documentation
+```
+install -v -m644 doc/*.{html,css} /usr/share/doc/expat-2.5.0
+```
+![image](https://user-images.githubusercontent.com/61421800/205102442-90e07249-fd96-4955-a7f3-144c45767cf1.png)
+
 ### Inetutils-2.3
-Extract the package
+Extract the inetutils package
 ```
-tar -xf
-cd 
+tar -xf inetutils-2.3.tar.xz
+cd inetutils-2.3.tar.xz
 ```
+prepare the package for compilation, and compile it
+```
+./configure --prefix=/usr        \
+            --bindir=/usr/bin    \
+            --localstatedir=/var \
+            --disable-logger     \
+            --disable-whois      \
+            --disable-rcp        \
+            --disable-rexec      \
+            --disable-rlogin     \
+            --disable-rsh        \
+            --disable-servers
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/205103503-bcb005ac-860b-4748-be29-4d8c0b788ce3.png)
+
+test the results
+```
+time make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205103581-63c164c7-83cd-4b7a-bb9a-94b0479d9a08.png)
+
+install the package and move a program to the correct location
+```
+make install
+mv -v /usr/{,s}bin/ifconfig
+```
+![image](https://user-images.githubusercontent.com/61421800/205103796-dd41afc1-4aef-448d-a28e-5b7bca8e838a.png)
+
+
 ### Less-590
 Extract the package
 ```
-tar -xf
-cd 
+tar -xf less-590.tar.gz
+cd less-590
 ```
+prepare the package for compilation, compile it, and install it.
+```
+./configure --prefix=/usr --sysconfdir=/etc
+make
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/205104274-15ae9955-d016-44b6-8e7c-ee26e1c48631.png)
+
 ### Perl-5.36.0
-Extract the package
+
+Extract the perl package. Then run the following commands so perl will use libraries installed on the system
 ```
-tar -xf
-cd 
+tar -xf perl-5.36.0.tar.xz
+cd perl-5.36.0
+
+export BUILD_ZLIB=False
+export BUILD_BZIP2=0
 ```
+![image](https://user-images.githubusercontent.com/61421800/205113862-0c5b6e14-1fef-4786-8405-e3616509deb5.png)
+
+Prepare the package for compilation and compile it.
+```
+sh Configure -des                                         \
+             -Dprefix=/usr                                \
+             -Dvendorprefix=/usr                          \
+             -Dprivlib=/usr/lib/perl5/5.36/core_perl      \
+             -Darchlib=/usr/lib/perl5/5.36/core_perl      \
+             -Dsitelib=/usr/lib/perl5/5.36/site_perl      \
+             -Dsitearch=/usr/lib/perl5/5.36/site_perl     \
+             -Dvendorlib=/usr/lib/perl5/5.36/vendor_perl  \
+             -Dvendorarch=/usr/lib/perl5/5.36/vendor_perl \
+             -Dman1dir=/usr/share/man/man1                \
+             -Dman3dir=/usr/share/man/man3                \
+             -Dpager="/usr/bin/less -isR"                 \
+             -Duseshrplib                                 \
+             -Dusethreads
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/205116919-6194a928-6d97-426c-9212-bf9817207714.png)
+
+Test the results, this can take up to 11 SBUs, speed it up by adding -j4 to it
+```
+time make -j4 check
+```
+
+Install the package and clean up 
+```
+make install
+unset BUILD_ZLIB BUILD_BZIP2
+```
+
 ### XML::Parser-2.46
 Extract the package
 ```
 tar -xf
 cd 
 ```
+Prepare the package for compilation, and compile it.
+```
+perl Makefile.PL
+make
+
+```
+Run tests
+```
+time make test
+```
+
+Install the package
+```
+make install
+```
+
 ### Intltool-0.51.0
 Extract the package
 ```
 tar -xf
 cd 
 ```
+Fix an error caused by perl
+```
+sed -i 's:\\\${:\\\$\\{:' intltool-update.in
+```
+Prepare the package for compilation, and compile it.
+```
+./configure --prefix=/usr
+make
+```
+Run the tests
+```
+make check
+```
+Install the package
+```
+make install
+install -v -Dm644 doc/I18N-HOWTO /usr/share/doc/intltool-0.51.0/I18N-HOWTO
+```
+
+
 ### Autoconf-2.71
 Extract the package
 ```
 tar -xf
 cd 
+```
+Prepare the package for compilation, and compile it.
+```
+./configure --prefix=/usr
+make
+
+```
+Test the results
+```
+time make -j4 check
+```
+Install the package
+```
+make install
 ```
 ### Automake-1.16.5
 Extract the package
@@ -1467,11 +1690,52 @@ Extract the package
 tar -xf
 cd 
 ```
+
+Prepare the package for compilation, and compile it.
+```
+./configure --prefix=/usr --docdir=/usr/share/doc/automake-1.16.5
+make
+
+```
+Run the tests
+```
+make -j4 tests
+```
+Install the package
+```
+make install
+```
 ### OpenSSL-3.0.5
 Extract the package
 ```
 tar -xf
 cd 
+```
+
+Prepare the package for compilation, and compile it.
+```
+./config --prefix=/usr         \
+         --openssldir=/etc/ssl \
+         --libdir=lib          \
+         shared                \
+         zlib-dynamic
+make
+
+```
+test the results
+```
+make test
+```
+Install the package and add the version documentary directory name
+```
+sed -i '/INSTALL_LIBS/s/libcrypto.a libssl.a//' Makefile
+make MANSUFFIX=ssl install
+mv -v /usr/share/doc/openssl /usr/share/doc/openssl-3.0.5
+```
+
+Install additional documentation
+```
+cp -vfr doc/* /usr/share/doc/openssl-3.0.5
 ```
 ### Kmod-30
 Extract the package
@@ -1479,15 +1743,366 @@ Extract the package
 tar -xf
 cd 
 ```
+Prepare the package for compilation, and compile it.
+```
+./configure --prefix=/usr          \
+            --sysconfdir=/etc      \
+            --with-openssl         \
+            --with-xz              \
+            --with-zstd            \
+            --with-zlib
+make
+```
+
+Install the package and create symlinks
+```
+make install
+
+for target in depmod insmod modinfo modprobe rmmod; do
+  ln -sfv ../bin/kmod /usr/sbin/$target
+done
+
+ln -sfv kmod /usr/bin/lsmod
+```
 ### Libelf from Elfutils-0.187
-Extract the package
+Extract the elfutils package
 ```
 tar -xf
 cd 
 ```
+Prepare the package for compilation, and compile it.
+```
+./configure --prefix=/usr                \
+            --disable-debuginfod         \
+            --enable-libdebuginfod=dummy
+make
+```
+Test the results
+```
+time make check
+```
+Only install libelf
+
+prepare the package for compilation, and compile it.
 ### Libffi-3.4.2
 Extract the package
 ```
 tar -xf
 cd 
 ```
+
+prepare the package for compilation, and compile it.
+```
+./configure --prefix=/usr          \
+            --disable-static       \
+            --with-gcc-arch=native \
+            --disable-exec-static-tram
+make
+```
+
+test the results 
+```
+make check
+```
+
+install the package
+```
+make install 
+```
+
+### Python-3.10.6
+Extract the package
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+### Wheel-0.37.1
+
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+### Ninja-1.11.0
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Meson-0.63.1
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Coreutils-9.1
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Check-0.15.2
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Diffutils-3.8
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Gawk-5.1.1
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Findutils-4.9.0
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Groff-1.22.4
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### GRUB-2.06
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Gzip-1.12
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### IPRoute2-5.19.0
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Kbd-2.5.1
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Libpipeline-1.5.6
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Make-4.3
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Patch-2.7.6
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Tar-1.34
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Texinfo-6.8
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Vim-9.0.0228
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Eudev-3.2.11
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Man-DB-2.10.2
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Procps-ng-4.0.0
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Util-linux-2.38.1
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### E2fsprogs-1.46.5
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Sysklogd-1.5.1
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
+
+### Sysvinit-3.04
+```
+tar -xf
+cd 
+```
+Prepare the package for compilation, and compile it.
+```
+
+```
+
