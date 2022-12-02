@@ -2477,48 +2477,114 @@ EOF
 ```
 ![image](https://user-images.githubusercontent.com/61421800/205318338-ff1fada4-fc2e-415d-93fa-52a013438954.png)
 
-### Eudev-3.2.11
+### MarkupSafe-2.1.1
 Extract the package
 
 ```
-tar -xf eudev-3.2.11.tar.gz
-cd eudev-3.2.11.tar.gz
+tar -xf MarkupSafe-2.1.1.tar.gz
+cd MarkupSafe-2.1.1
 ```
-Prepare the package for compilation, and compile it.
+Compile and install the package
 ```
-./configure --prefix=/usr           \
-            --bindir=/usr/sbin      \
-            --sysconfdir=/etc       \
-            --enable-manpages       \
-            --disable-static
+pip3 wheel -w dist --no-build-isolation --no-deps $PWD
+pip3 install --no-index --no-user --find-links dist Markupsafe
+```
 
+![image](https://user-images.githubusercontent.com/61421800/205376559-8fd209dc-71d1-4efb-8e18-73f445999a9c.png)
+
+### Jinja2-3.1.2
+
+Extract the package
+
+```
+tar -xf Jinja2-3.1.2.tar.gz
+cd Jinja2-3.1.2
+```
+Compile and install the package
+```
+pip3 wheel -w dist --no-build-isolation --no-deps $PWD
+pip3 install --no-index --no-user --find-links dist Jinja2
+```
+![image](https://user-images.githubusercontent.com/61421800/205377074-96105602-cdef-4165-894c-5690cae3ec47.png)
+
+### Systemd-251
+
+Extract the package
+```
+tar -xf systemd-251.tar.gz
+cd systemd-251
+```
+Fix a glibc issue and remove two unneeded groups 
+```
+patch -Np1 -i ../systemd-251-glibc_2.36_fix-1.patch
+
+sed -i -e 's/GROUP="render"/GROUP="video"/' \
+       -e 's/GROUP="sgx", //' rules.d/50-udev-default.rules.in
+```
+![image](https://user-images.githubusercontent.com/61421800/205377462-97e4f288-c22c-475d-8efc-24abf56aca11.png)
+
+Prepare the package for compilation, and compile it. and install the packages and man pages.
+```
+mkdir -p build
+cd       build
+
+meson --prefix=/usr                 \
+      --buildtype=release           \
+      -Ddefault-dnssec=no           \
+      -Dfirstboot=false             \
+      -Dinstall-tests=false         \
+      -Dldconfig=false              \
+      -Dsysusers=false              \
+      -Drpmmacrosdir=no             \
+      -Dhomed=false                 \
+      -Duserdb=false                \
+      -Dman=false                   \
+      -Dmode=release                \
+      -Dpamconfdir=no               \
+      -Ddocdir=/usr/share/doc/systemd-251 \
+      ..
+ninja
+
+ninja install
+
+tar -xf ../../systemd-man-pages-251.tar.xz --strip-components=1 -C /usr/share/man
+```
+![image](https://user-images.githubusercontent.com/61421800/205379489-c1937579-9c41-46f7-a4f7-99e0e968580b.png)
+
+Create the /etc/machine-id file, setup the basic target structure, and disable a service for upgrading binary distros  
+```
+systemd-machine-id-setup
+systemctl preset-all
+systemctl disable systemd-sysupdate
+``` 
+![image](https://user-images.githubusercontent.com/61421800/205379811-5d0e6be2-7b06-4c4f-be1d-f0e55deaa8e6.png)
+
+### D-Bus-1.14.0
+
+Extract the package
+```
+tar -xf  dbus-1.14.0.tar.xz
+cd dbus-1.14.0
+```
+Prepare the package for compilation, compile it, and install it.
+```
+./configure --prefix=/usr                        \
+            --sysconfdir=/etc                    \
+            --localstatedir=/var                 \
+            --runstatedir=/run                   \
+            --disable-static                     \
+            --disable-doxygen-docs               \
+            --disable-xml-docs                   \
+            --docdir=/usr/share/doc/dbus-1.14.0 \
+            --with-system-socket=/run/dbus/system_bus_socket
 make
-```
-![image](https://user-images.githubusercontent.com/61421800/205324347-ddac93cf-54b0-4c2f-8430-1f79a8d74c9b.png)
-
-Create directories needed for tests and installation, then test the results
-```
-mkdir -pv /usr/lib/udev/rules.d
-mkdir -pv /etc/udev/rules.d
-
-time make check
-```
-![image](https://user-images.githubusercontent.com/61421800/205324456-11320b11-cf43-4cd2-9c8f-11b77a295bd9.png)
-
-Install the package and install custom rules and support files useful for the LFS environment
-```
 make install 
-
-tar -xvf ../udev-lfs-20171102.tar.xz
-make -f udev-lfs-20171102/Makefile.lfs install
 ```
-
-Create the initial database
+Create a symlink so d-bus and systemd can use the same machine-id file
 ```
-udevadm hwdb --update
+ln -sfv /etc/machine-id /var/lib/dbus
 ```
-
-![image](https://user-images.githubusercontent.com/61421800/205325801-0f4a7e9f-8887-4bcb-b905-ed6772130f2d.png)
+![image](https://user-images.githubusercontent.com/61421800/205380553-c34cc75c-fb68-4b66-92fa-c96f52e84c44.png)
 
 ### Man-DB-2.10.2
 Extract the package
@@ -2535,24 +2601,23 @@ Prepare the package for compilation, and compile it.
             --enable-cache-owner=bin              \
             --with-browser=/usr/bin/lynx          \
             --with-vgrind=/usr/bin/vgrind         \
-            --with-grap=/usr/bin/grap             \
-            --with-systemdtmpfilesdir=            \
-            --with-systemdsystemunitdir=
+            --with-grap=/usr/bin/grap
 make
 ```
-![image](https://user-images.githubusercontent.com/61421800/205327010-bf67f581-8aa3-42b2-893f-e1d913d8268f.png)
+![image](https://user-images.githubusercontent.com/61421800/205381139-ca99bd5d-b151-4018-9a92-f349d3816e05.png)
 
 Test the results
 ```
 time make check
 ```
-![image](https://user-images.githubusercontent.com/61421800/205327262-5e158f78-3b22-4a14-b7a7-5070fe922ed2.png)
+![image](https://user-images.githubusercontent.com/61421800/205381289-e8254a20-a309-47eb-99b4-1f6958c18538.png)
 
 Install the package
 ```
 make install
 ```
-![image](https://user-images.githubusercontent.com/61421800/205327395-12e09c86-4971-40f3-b35f-57e7a4fd2843.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205381348-951c18dd-eb7e-4b44-884a-b9d6547905c9.png)
 
 ### Procps-ng-4.0.0
 Extract the package
@@ -2565,7 +2630,8 @@ Prepare the package for compilation, and compile it.
 ./configure --prefix=/usr                            \
             --docdir=/usr/share/doc/procps-ng-4.0.0 \
             --disable-static                         \
-            --disable-kill
+            --disable-kill                           \
+            --with-systemd
 make
 ```
 ![image](https://user-images.githubusercontent.com/61421800/205327922-8004c1ad-8fc9-412b-9f0a-ee317722ba00.png)
@@ -2585,8 +2651,8 @@ make install
 ### Util-linux-2.38.1
 Extract the package
 ```
-tar -xf
-cd 
+tar -xf util-linux-2.38.1.tar.xz
+cd util-linux-2.38.1
 ```
 Prepare the package for compilation, and compile it.
 ```
@@ -2603,27 +2669,35 @@ Prepare the package for compilation, and compile it.
             --disable-runuser    \
             --disable-pylibmount \
             --disable-static     \
-            --without-python     \
-            --without-systemd    \
-            --without-systemdsystemunitdir
-
+            --without-python
 make
 ```
 
-Run the tests as a non-root user 
+![image](https://user-images.githubusercontent.com/61421800/205383885-f96a6ef7-8426-4c16-8e05-d066982c6db3.png)
+
+Run the tests as a non-root user. 
 ```
 chown -Rv tester .
 su tester -c "make -k check"
 ```
+
+![image](https://user-images.githubusercontent.com/61421800/205384239-2c866062-4a74-4251-8b5b-884224171081.png)
+
+
 Install the package
 ```
 make install 
 ```
+
+![image](https://user-images.githubusercontent.com/61421800/205352309-d3d45085-e910-4037-be6c-633b44bdb874.png)
+
+
 ### E2fsprogs-1.46.5
-Extract the package
+
+Extract the e2fsprogs package
 ```
-tar -xf
-cd 
+tar -xf e2fsprogs-1.46.5.tar.gz
+cd e2fsprogs-1.46.5.tar.gz
 ```
 
 Create a build directory 
@@ -2631,6 +2705,9 @@ Create a build directory
 mkdir -v build
 cd       build
 ```
+![image](https://user-images.githubusercontent.com/61421800/205355416-d0fea9a2-9785-4401-af31-1455af4efc34.png)
+
+
 Prepare the package for compilation, and compile it.
 ```
 ../configure --prefix=/usr           \
@@ -2642,34 +2719,32 @@ Prepare the package for compilation, and compile it.
              --disable-fsck
 make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205357966-fbccbbb0-3080-425d-8b47-b02b506d377a.png)
+
 
 Run tests
 ```
 time make check
 ```
-Install the package and remove
+![image](https://user-images.githubusercontent.com/61421800/205385482-7ccd1cf6-4d0b-4104-91e5-e1442c7bbca8.png)
 
-### Sysklogd-1.5.1
-Extract the package
+Install the package and remove a static library
 ```
-tar -xf
-cd 
+make install 
+rm -fv /usr/lib/{libcom_err,libe2p,libext2fs,libss}.a
+``` 
+![image](https://user-images.githubusercontent.com/61421800/205385621-a3cc2999-cb65-4774-9608-ea45dd7287e3.png)
+
+Unzip the info file and install additional documentation 
 ```
+gunzip -v /usr/share/info/libext2fs.info.gz
+install-info --dir-file=/usr/share/info/dir /usr/share/info/libext2fs.info
+
+makeinfo -o      doc/com_err.info ../lib/et/com_err.texinfo
+install -v -m644 doc/com_err.info /usr/share/info
+install-info --dir-file=/usr/share/info/dir /usr/share/info/com_err.info
+```
+![image](https://user-images.githubusercontent.com/61421800/205385682-d4a0767d-607c-4ccd-b29a-10365ddc2c2a.png)
 
 
-Prepare the package for compilation, and compile it.
-```
-
-```
-
-
-### Sysvinit-3.04
-Extract the package```
-tar -xf
-cd 
-```
-Prepare the package for compilation, and compile it.
-```
-
-```
 
