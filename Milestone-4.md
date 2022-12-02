@@ -1607,88 +1607,105 @@ make
 
 Test the results, this can take up to 11 SBUs, speed it up by adding -j4 to it
 ```
-time make -j4 check
+time make -j4 test
 ```
+![image](https://user-images.githubusercontent.com/61421800/205146847-6ac16746-c51c-4079-93ba-21b380ae9b20.png)
 
 Install the package and clean up 
 ```
 make install
 unset BUILD_ZLIB BUILD_BZIP2
 ```
+![image](https://user-images.githubusercontent.com/61421800/205147198-a48438a7-3710-4481-860f-f6fb97fd789a.png)
 
 ### XML::Parser-2.46
 Extract the package
 ```
-tar -xf
-cd 
+tar -xf XML-Parser-2.46.tar.gz 
+cd XML-Parser-2.46
 ```
 Prepare the package for compilation, and compile it.
 ```
 perl Makefile.PL
 make
-
 ```
+![image](https://user-images.githubusercontent.com/61421800/205147543-c558e930-47ba-4b0a-aa10-89b60b657b74.png)
+
 Run tests
 ```
 time make test
 ```
+![image](https://user-images.githubusercontent.com/61421800/205147858-8ec7ace2-9898-4f26-9ba8-e772bace046e.png)
 
 Install the package
 ```
 make install
 ```
+![image](https://user-images.githubusercontent.com/61421800/205147902-ee36dbd2-9743-413a-8199-af7f3988ce3d.png)
 
 ### Intltool-0.51.0
 Extract the package
 ```
-tar -xf
-cd 
+tar -xf intltool-0.51.0.tar.gz
+cd intltool-0.51.0.tar.gz
 ```
 Fix an error caused by perl
 ```
 sed -i 's:\\\${:\\\$\\{:' intltool-update.in
 ```
+![image](https://user-images.githubusercontent.com/61421800/205148103-5dab94f3-855f-4af8-a288-c27170f56d5d.png)
+
 Prepare the package for compilation, and compile it.
 ```
 ./configure --prefix=/usr
 make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205148192-e90fafd3-fc99-475f-ba4b-d2440d0b809b.png)
+
 Run the tests
 ```
 make check
 ```
+![image](https://user-images.githubusercontent.com/61421800/205148301-c0503dd5-205f-4b7f-b5cd-b3ff65a3ca32.png)
+
 Install the package
 ```
 make install
 install -v -Dm644 doc/I18N-HOWTO /usr/share/doc/intltool-0.51.0/I18N-HOWTO
 ```
+![image](https://user-images.githubusercontent.com/61421800/205148380-6f0d25ce-dda3-4ebd-8b54-df64c42143a9.png)
 
 
 ### Autoconf-2.71
 Extract the package
 ```
-tar -xf
-cd 
+tar -xf autoconf-2.71.tar.xz
+cd autoconf-2.71.tar.xz
 ```
 Prepare the package for compilation, and compile it.
 ```
 ./configure --prefix=/usr
 make
-
 ```
+![image](https://user-images.githubusercontent.com/61421800/205148698-db5c7ec5-9977-4e02-b5aa-73c82d400397.png)
+
 Test the results
 ```
 time make -j4 check
 ```
+![image](https://user-images.githubusercontent.com/61421800/205162255-dd512324-a889-4b93-82ed-5267b3b03b32.png)
+
 Install the package
 ```
 make install
 ```
+![image](https://user-images.githubusercontent.com/61421800/205162348-3b1430b3-2db9-496b-99cb-a812e71b75a5.png)
+
 ### Automake-1.16.5
 Extract the package
 ```
-tar -xf
-cd 
+tar -xf automake-1.16.5.tar.xz
+cd automake-1.16.5.tar.xz
 ```
 
 Prepare the package for compilation, and compile it.
@@ -1697,19 +1714,26 @@ Prepare the package for compilation, and compile it.
 make
 
 ```
+![image](https://user-images.githubusercontent.com/61421800/205162659-b88f9686-fa52-466c-812d-cd827c010ca3.png)
+
 Run the tests
 ```
-make -j4 tests
+time make -j4 check
 ```
+![image](https://user-images.githubusercontent.com/61421800/205174688-4a9431d8-2282-4742-9645-a91d675547b3.png)
+
+
 Install the package
 ```
 make install
 ```
+![image](https://user-images.githubusercontent.com/61421800/205174948-e5b81680-330e-4370-bee0-ce26d1d44ba0.png)
+
 ### OpenSSL-3.0.5
 Extract the package
 ```
-tar -xf
-cd 
+tar -xf openssl-3.0.5.tar.gz
+cd openssl-3.0.5.tar.gz
 ```
 
 Prepare the package for compilation, and compile it.
@@ -1722,26 +1746,28 @@ Prepare the package for compilation, and compile it.
 make
 
 ```
+![image](https://user-images.githubusercontent.com/61421800/205180249-56e6cc1a-87cb-4f50-b7c1-5c3b1cdcbdd0.png)
+
 test the results
 ```
 make test
 ```
+![image](https://user-images.githubusercontent.com/61421800/205188098-27c9d6a0-36c8-4ccd-8c29-2d3ca2695792.png)
+
 Install the package and add the version documentary directory name
 ```
 sed -i '/INSTALL_LIBS/s/libcrypto.a libssl.a//' Makefile
 make MANSUFFIX=ssl install
 mv -v /usr/share/doc/openssl /usr/share/doc/openssl-3.0.5
 ```
+![image](https://user-images.githubusercontent.com/61421800/205191173-2a2c0c96-530e-482e-8b28-054adae34496.png)
 
-Install additional documentation
-```
-cp -vfr doc/* /usr/share/doc/openssl-3.0.5
-```
+
 ### Kmod-30
 Extract the package
 ```
-tar -xf
-cd 
+tar -xf kmod-30.tar.xz
+cd kmod-30
 ```
 Prepare the package for compilation, and compile it.
 ```
@@ -1753,6 +1779,7 @@ Prepare the package for compilation, and compile it.
             --with-zlib
 make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205194201-7daf20be-8f0f-468a-8ee3-cdd19260e606.png)
 
 Install the package and create symlinks
 ```
@@ -1764,11 +1791,13 @@ done
 
 ln -sfv kmod /usr/bin/lsmod
 ```
+![image](https://user-images.githubusercontent.com/61421800/205194251-cd3ae69f-f5d1-48fe-ae78-a0d717262691.png)
+
 ### Libelf from Elfutils-0.187
 Extract the elfutils package
 ```
-tar -xf
-cd 
+tar -xf elfutils-0.187.tar.bz2 
+cd elfutils-0.187.tar.bz2 
 ```
 Prepare the package for compilation, and compile it.
 ```
@@ -1777,18 +1806,27 @@ Prepare the package for compilation, and compile it.
             --enable-libdebuginfod=dummy
 make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205195532-62a29312-27fb-48e6-baff-02c254be29bc.png)
+
 Test the results
 ```
 time make check
 ```
-Only install libelf
 
-prepare the package for compilation, and compile it.
-### Libffi-3.4.2
-Extract the package
+Only install libelf
 ```
-tar -xf
-cd 
+make -C libelf install
+install -vm644 config/libelf.pc /usr/lib/pkgconfig
+rm /usr/lib/libelf.a
+```
+![image](https://user-images.githubusercontent.com/61421800/205196074-94c96ea4-ef26-46b4-a39f-3a1fb096f5c7.png)
+
+
+### Libffi-3.4.2
+Extract the libffi package
+```
+tar -xf libffi-3.4.2.tar.gz
+cd libffi-3.4.2.tar.gz
 ```
 
 prepare the package for compilation, and compile it.
@@ -1799,51 +1837,95 @@ prepare the package for compilation, and compile it.
             --disable-exec-static-tram
 make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205196337-e5a71683-b2e6-4e96-ab4b-8f56bfcd0bc7.png)
 
 test the results 
 ```
 make check
 ```
+![image](https://user-images.githubusercontent.com/61421800/205197697-38c8ae76-29fa-47de-abf2-a7e615bf4632.png)
 
 install the package
 ```
 make install 
 ```
+![image](https://user-images.githubusercontent.com/61421800/205197727-5a512129-6ecb-4654-8ef9-927af276285a.png)
 
-### Python-3.10.6
+### Python-3.10.7
+Extract the python package
+```
+tar -xf Python-3.10.7.tar.xz 
+cd Python-3.10.7
+```
+Prepare the package for compilation, compile it, and install it.
+```
+./configure --prefix=/usr        \
+            --enable-shared      \
+            --with-system-expat  \
+            --with-system-ffi    \
+            --enable-optimizations
+make
+make install
+```
+
+
+Run the following to supress errors when running pip as root
+```
+cat > /etc/pip.conf << EOF
+[global]
+root-user-action = ignore
+disable-pip-version-check = true
+EOF
+```
+
+Install documentation
+```
+install -v -dm755 /usr/share/doc/python-3.10.6/html
+
+tar --strip-components=1  \
+    --no-same-owner       \
+    --no-same-permissions \
+    -C /usr/share/doc/python-3.10.7/html \
+    -xvf ../python-3.10.7-docs-html.tar.bz2
+``` 
+### Wheel-0.37.1
+Extract the wheel package
+```
+tar -xf
+cd 
+```
+Install wheel
+```
+pip3 install --no-index $PWD
+```
+
+### Ninja-1.11.0
 Extract the package
 ```
 tar -xf
 cd 
 ```
-Prepare the package for compilation, and compile it.
+
+Limit how many processes ninja can run in parallel.
+```
+export NINJAJOBS=4
 ```
 
+Add capability to use the environment variable NINJAJOBS
 ```
-
-### Wheel-0.37.1
-
+sed -i '/int Guess/a \
+  int   j = 0;\
+  char* jobs = getenv( "NINJAJOBS" );\
+  if ( jobs != NULL ) j = atoi( jobs );\
+  if ( j > 0 ) return j;\
+' src/ninja.cc
 ```
-tar -xf
-cd 
+Build ninja
 ```
-Prepare the package for compilation, and compile it.
 ```
-
-```
-
-### Ninja-1.11.0
-```
-tar -xf
-cd 
-```
-Prepare the package for compilation, and compile it.
-```
-
-```
-
 
 ### Meson-0.63.1
+Extract the package
 ```
 tar -xf
 cd 
@@ -1855,6 +1937,7 @@ Prepare the package for compilation, and compile it.
 
 
 ### Coreutils-9.1
+Extract the package
 ```
 tar -xf
 cd 
@@ -1866,6 +1949,7 @@ Prepare the package for compilation, and compile it.
 
 
 ### Check-0.15.2
+Extract the package
 ```
 tar -xf
 cd 
@@ -1877,6 +1961,7 @@ Prepare the package for compilation, and compile it.
 
 
 ### Diffutils-3.8
+Extract the package
 ```
 tar -xf
 cd 
