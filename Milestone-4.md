@@ -2411,28 +2411,39 @@ popd
 ![image](https://user-images.githubusercontent.com/61421800/205219607-25362265-8e54-4e62-85f2-bc6d90956f7e.png)
 
 ### Vim-9.0.0228
-Extract the package```
-tar -xf
-cd 
+Extract the package
 ```
+tar -xf vim-9.0.0228.tar.gz
+cd vim-9.0.0228.tar.gz
+```
+
 Change the default location of the vimrc configuration file
 ```
 echo '#define SYS_VIMRC_FILE "/etc/vimrc"' >> src/feature.h
 ```
+![image](https://user-images.githubusercontent.com/61421800/205314521-c6846590-c619-4677-99f8-0ff36a4c066d.png)
+
+
 Prepare the package for compilation, and compile it.
 ```
 ./configure --prefix=/usr
 make
 ```
-Run the tests as the tester user
+
+![image](https://user-images.githubusercontent.com/61421800/205315639-71943c38-7e97-4295-bacc-f6ab5a80fc9b.png)
+
+Run the tests as the tester user, and view the test results
 ```
 chown -Rv tester .
 time su tester -c "LANG=en_US.UTF-8 make -j1 test" &> vim-test.log
+cat vim-test.log
 ```
 install the package
 ```
 make install
 ```
+![image](https://user-images.githubusercontent.com/61421800/205318137-bc91704b-0ccf-438d-98e0-282ef1981839.png)
+
 Create a symlink so that when users enter vi, it will bind to vim. Update another symlink to allow documentation to be accessed via /usr/share/doc/vim-9.0.0228
 ```
 ln -sv vim /usr/bin/vi
@@ -2442,6 +2453,7 @@ done
 
 ln -sv ../vim/vim90/doc /usr/share/doc/vim-9.0.0228
 ```
+![image](https://user-images.githubusercontent.com/61421800/205318238-2825d7c3-1030-49a5-a9f4-75d0f5dd0c56.png)
 
 Configure vim with default configuration 
 ```
@@ -2463,67 +2475,188 @@ endif
 " End /etc/vimrc
 EOF
 ```
+![image](https://user-images.githubusercontent.com/61421800/205318338-ff1fada4-fc2e-415d-93fa-52a013438954.png)
 
 ### Eudev-3.2.11
-Extract the package```
-tar -xf
-cd 
+Extract the package
+
+```
+tar -xf eudev-3.2.11.tar.gz
+cd eudev-3.2.11.tar.gz
 ```
 Prepare the package for compilation, and compile it.
 ```
+./configure --prefix=/usr           \
+            --bindir=/usr/sbin      \
+            --sysconfdir=/etc       \
+            --enable-manpages       \
+            --disable-static
 
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/205324347-ddac93cf-54b0-4c2f-8430-1f79a8d74c9b.png)
+
+Create directories needed for tests and installation, then test the results
+```
+mkdir -pv /usr/lib/udev/rules.d
+mkdir -pv /etc/udev/rules.d
+
+time make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205324456-11320b11-cf43-4cd2-9c8f-11b77a295bd9.png)
+
+Install the package and install custom rules and support files useful for the LFS environment
+```
+make install 
+
+tar -xvf ../udev-lfs-20171102.tar.xz
+make -f udev-lfs-20171102/Makefile.lfs install
 ```
 
+Create the initial database
+```
+udevadm hwdb --update
+```
+
+![image](https://user-images.githubusercontent.com/61421800/205325801-0f4a7e9f-8887-4bcb-b905-ed6772130f2d.png)
 
 ### Man-DB-2.10.2
-Extract the package```
-tar -xf
-cd 
+Extract the package
+```
+tar -xf  man-db-2.10.2.tar.xz
+cd  man-db-2.10.2.tar.xz
 ```
 Prepare the package for compilation, and compile it.
 ```
-
+./configure --prefix=/usr                         \
+            --docdir=/usr/share/doc/man-db-2.10.2 \
+            --sysconfdir=/etc                     \
+            --disable-setuid                      \
+            --enable-cache-owner=bin              \
+            --with-browser=/usr/bin/lynx          \
+            --with-vgrind=/usr/bin/vgrind         \
+            --with-grap=/usr/bin/grap             \
+            --with-systemdtmpfilesdir=            \
+            --with-systemdsystemunitdir=
+make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205327010-bf67f581-8aa3-42b2-893f-e1d913d8268f.png)
 
+Test the results
+```
+time make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205327262-5e158f78-3b22-4a14-b7a7-5070fe922ed2.png)
+
+Install the package
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/205327395-12e09c86-4971-40f3-b35f-57e7a4fd2843.png)
 
 ### Procps-ng-4.0.0
-Extract the package```
-tar -xf
-cd 
+Extract the package
+```
+tar -xf procps-ng-4.0.0.tar.xz
+cd procps-ng-4.0.0
 ```
 Prepare the package for compilation, and compile it.
 ```
-
+./configure --prefix=/usr                            \
+            --docdir=/usr/share/doc/procps-ng-4.0.0 \
+            --disable-static                         \
+            --disable-kill
+make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205327922-8004c1ad-8fc9-412b-9f0a-ee317722ba00.png)
 
+Test the results
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205328426-0a7cda2c-987d-4e36-90ef-ca616be1eed4.png)
+
+Install the package
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/205328525-43d21c18-bb02-4ab9-abce-e8222f0070d5.png)
 
 ### Util-linux-2.38.1
-Extract the package```
+Extract the package
+```
 tar -xf
 cd 
 ```
 Prepare the package for compilation, and compile it.
 ```
+./configure ADJTIME_PATH=/var/lib/hwclock/adjtime   \
+            --bindir=/usr/bin    \
+            --libdir=/usr/lib    \
+            --sbindir=/usr/sbin  \
+            --docdir=/usr/share/doc/util-linux-2.38.1 \
+            --disable-chfn-chsh  \
+            --disable-login      \
+            --disable-nologin    \
+            --disable-su         \
+            --disable-setpriv    \
+            --disable-runuser    \
+            --disable-pylibmount \
+            --disable-static     \
+            --without-python     \
+            --without-systemd    \
+            --without-systemdsystemunitdir
 
+make
 ```
 
-
+Run the tests as a non-root user 
+```
+chown -Rv tester .
+su tester -c "make -k check"
+```
+Install the package
+```
+make install 
+```
 ### E2fsprogs-1.46.5
-Extract the package```
+Extract the package
+```
 tar -xf
 cd 
 ```
+
+Create a build directory 
+```
+mkdir -v build
+cd       build
+```
 Prepare the package for compilation, and compile it.
 ```
-
+../configure --prefix=/usr           \
+             --sysconfdir=/etc       \
+             --enable-elf-shlibs     \
+             --disable-libblkid      \
+             --disable-libuuid       \
+             --disable-uuidd         \
+             --disable-fsck
+make
 ```
 
+Run tests
+```
+time make check
+```
+Install the package and remove
 
 ### Sysklogd-1.5.1
-Extract the package```
+Extract the package
+```
 tar -xf
 cd 
 ```
+
+
 Prepare the package for compilation, and compile it.
 ```
 
