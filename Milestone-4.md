@@ -1877,10 +1877,11 @@ root-user-action = ignore
 disable-pip-version-check = true
 EOF
 ```
+![image](https://user-images.githubusercontent.com/61421800/205200293-dad65fc3-6394-4afd-b8c8-001085a14ad3.png)
 
 Install documentation
 ```
-install -v -dm755 /usr/share/doc/python-3.10.6/html
+install -v -dm755 /usr/share/doc/python-3.10.7/html
 
 tar --strip-components=1  \
     --no-same-owner       \
@@ -1888,22 +1889,26 @@ tar --strip-components=1  \
     -C /usr/share/doc/python-3.10.7/html \
     -xvf ../python-3.10.7-docs-html.tar.bz2
 ``` 
+
+![image](https://user-images.githubusercontent.com/61421800/205200442-a489968c-6455-46f9-9929-14d5945db355.png)
+
 ### Wheel-0.37.1
 Extract the wheel package
 ```
-tar -xf
-cd 
+tar -xf wheel-0.37.1.tar.gz
+cd wheel-0.37.1
 ```
 Install wheel
 ```
 pip3 install --no-index $PWD
 ```
+![image](https://user-images.githubusercontent.com/61421800/205200596-1d8dc09c-b1c8-42e3-989e-c3a41ca78cc7.png)
 
 ### Ninja-1.11.0
-Extract the package
+Extract the ninja package
 ```
-tar -xf
-cd 
+tar -xf ninja-1.11.0.tar.gz
+cd ninja-1.11.0.tar.gz
 ```
 
 Limit how many processes ninja can run in parallel.
@@ -1920,203 +1925,547 @@ sed -i '/int Guess/a \
   if ( j > 0 ) return j;\
 ' src/ninja.cc
 ```
+
 Build ninja
 ```
+python3 configure.py --bootstrap
 ```
+![image](https://user-images.githubusercontent.com/61421800/205201278-dfe87e2c-fc22-4d06-91bb-fdbe13aedf59.png)
+
+
+Test the results
+```
+./ninja ninja_test
+./ninja_test --gtest_filter=-SubprocessTest.SetWithLots
+```
+![image](https://user-images.githubusercontent.com/61421800/205201485-b7da6ba8-6380-4817-92ee-730ce12cfe83.png)
+
+Install the package
+```
+install -vm755 ninja /usr/bin/
+install -vDm644 misc/bash-completion /usr/share/bash-completion/completions/ninja
+install -vDm644 misc/zsh-completion  /usr/share/zsh/site-functions/_ninja
+```
+
+![image](https://user-images.githubusercontent.com/61421800/205201564-bcd53e85-4b16-4341-928b-20585f6a09f4.png)
 
 ### Meson-0.63.1
-Extract the package
+Extract the meson package
 ```
-tar -xf
-cd 
+tar -xf meson-0.63.1.tar.gz
+cd meson-0.63.1.tar.gz
 ```
-Prepare the package for compilation, and compile it.
+compile the package with the following command
+```
+pip3 wheel -w dist --no-build-isolation --no-deps $PWD
 ```
 
+Install the package
 ```
+pip3 install --no-index --find-links dist meson
+install -vDm644 data/shell-completions/bash/meson /usr/share/bash-completion/completions/meson
+install -vDm644 data/shell-completions/zsh/_meson /usr/share/zsh/site-functions/_meson
+```
+![image](https://user-images.githubusercontent.com/61421800/205201804-e512f114-216b-4efe-9396-40215e76536d.png)
 
 
 ### Coreutils-9.1
 Extract the package
 ```
-tar -xf
-cd 
+tar -xf coreutils-9.1.tar.xz
+cd coreutils-9.1.tar.xz
 ```
+Apply the patch
+```
+patch -Np1 -i ../coreutils-9.1-i18n-1.patch
+```
+![image](https://user-images.githubusercontent.com/61421800/205201973-62ff09b8-1692-4986-b1ba-ed8b785549d3.png)
+
 Prepare the package for compilation, and compile it.
 ```
+autoreconf -fiv
+FORCE_UNSAFE_CONFIGURE=1 ./configure \
+            --prefix=/usr            \
+            --enable-no-install-program=kill,uptime
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/205203063-7e77d90f-45e8-4535-a04a-9f618d2728be.png)
 
+Run the tests as root
+```
+make NON_ROOT_USERNAME=tester check-root
+```
+![image](https://user-images.githubusercontent.com/61421800/205203190-19de57de-4cf8-41a8-aa37-d11ef8dc757e.png)
+
+Then run the tests as a non root user. Add a temporary group and make the tester user part of it, note that the sort-NaN-infloop test is known to fail with GCC-12.
+```
+echo "dummy:x:102:tester" >> /etc/group
+chown -Rv tester . 
+su tester -c "PATH=$PATH make RUN_EXPENSIVE_TESTS=yes check"
 ```
 
+Remove the temporary group
+```
+sed -i '/dummy/d' /etc/group
+```
+![image](https://user-images.githubusercontent.com/61421800/205206149-e9c258d3-b7a2-4b09-a742-2c9f0ee8a503.png)
+
+Install the package
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/205206181-d57a9548-6380-4351-9ef6-21aaaf1031e1.png)
+
+Move programs to correct locations
+```
+mv -v /usr/bin/chroot /usr/sbin
+mv -v /usr/share/man/man1/chroot.1 /usr/share/man/man8/chroot.8
+sed -i 's/"1"/"8"/' /usr/share/man/man8/chroot.8
+```
+![image](https://user-images.githubusercontent.com/61421800/205206226-53b4f8ae-e542-44f6-93a9-fea221f2085b.png)
 
 ### Check-0.15.2
 Extract the package
 ```
-tar -xf
-cd 
+tar -xf check-0.15.2.tar.gz
+cd check-0.15.2
 ```
 Prepare the package for compilation, and compile it.
 ```
-
+./configure --prefix=/usr --disable-static
+make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205206458-b53f95ff-97d1-43e5-81e6-782b9d065c0b.png)
+
+Test the results
+```
+time make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205208085-b8cab270-ea1c-44f0-843c-13b82e3312bf.png)
+
+Install the package
+```
+make docdir=/usr/share/doc/check-0.15.2 install
+```
+![image](https://user-images.githubusercontent.com/61421800/205208205-f3af8bdf-845d-4c89-afbe-63271853049c.png)
 
 
 ### Diffutils-3.8
 Extract the package
 ```
-tar -xf
-cd 
+tar -xf diffutils-3.8.tar.xz
+cd diffutils-3.8
 ```
 Prepare the package for compilation, and compile it.
 ```
-
+./configure --prefix=/usr
+make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205208622-f4ee6dcb-33db-482f-b6a0-2faec4a1010c.png)
 
+test the results
+```
+time make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205209066-2f14de75-d378-47cf-8646-fa3dae395b90.png)
+
+install the package
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/205209116-8a617e84-111f-4f95-a8b3-81123228e914.png)
 
 ### Gawk-5.1.1
+Extract the package
 ```
-tar -xf
-cd 
+tar -xf gawk-5.1.1.tar.xz
+cd gawk-5.1.1
 ```
+
+Make sure unneeded files are not installed 
+```
+sed -i 's/extras//' Makefile.in
+```
+![image](https://user-images.githubusercontent.com/61421800/205209258-a42babba-c11d-483b-ae3d-f4e7e8659bf6.png)
+
 Prepare the package for compilation, and compile it.
 ```
-
+./configure --prefix=/usr
+make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205209542-4a7f1e1e-b537-4070-9db6-eb90785dee69.png)
 
+test the results
+```
+time make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205209740-39e11138-3300-446b-9c1f-f957d3f041e8.png)
+
+install the package and documentation
+```
+make install
+mkdir -pv                                   /usr/share/doc/gawk-5.1.1
+cp    -v doc/{awkforai.txt,*.{eps,pdf,jpg}} /usr/share/doc/gawk-5.1.1
+```
+![image](https://user-images.githubusercontent.com/61421800/205209838-cfbd0806-9003-402f-a53e-3110712288c8.png)
 
 ### Findutils-4.9.0
-```
-tar -xf
-cd 
+Extract the package```
+tar -xf findutils-4.9.0.tar.xz
+cd findutils-4.9.0
 ```
 Prepare the package for compilation, and compile it.
 ```
+case $(uname -m) in
+    i?86)   TIME_T_32_BIT_OK=yes ./configure --prefix=/usr --localstatedir=/var/lib/locate ;;
+    x86_64) ./configure --prefix=/usr --localstatedir=/var/lib/locate ;;
+esac
 
+make
+```
+![image](https://user-images.githubusercontent.com/61421800/205210729-b7b4e850-bbbc-48f9-95d7-ff4198e00ead.png)
+
+test the results
+```
+chown -Rv tester .
+time su tester -c "PATH=$PATH make check"
+```
+![image](https://user-images.githubusercontent.com/61421800/205211362-ad5300c3-fa34-4194-a261-898f9e81d26b.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205211387-9d3b8c41-25a6-43b6-9d0b-f9426aaf2389.png)
+
+install the package
+```
+make install
 ```
 
+![image](https://user-images.githubusercontent.com/61421800/205211435-aade1701-e692-4ebd-93c2-8b2aa0162d6c.png)
 
 ### Groff-1.22.4
+Extract the package
 ```
-tar -xf
-cd 
+tar -xf groff-1.22.4.tar.gz
+cd groff-1.22.4
 ```
-Prepare the package for compilation, and compile it.
+Prepare the Groff package for compilation, compile it, and install the package. Make sure to change the <paper_size> to be the default paper size in your country. For US users this will be Letter 
 ```
+PAGE=Letter ./configure --prefix=/usr
+make -j1
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/205212252-43cd8934-ec4c-47c8-bd44-a6b3b87381cb.png)
 
-```
 
 
 ### GRUB-2.06
+Extract the package
 ```
-tar -xf
-cd 
+tar -xf grub-2.06.tar.xz
+cd grub-2.06
 ```
-Prepare the package for compilation, and compile it.
+Prepare the package for compilation, compile it, and install it. It isn't recommended to use the test suite since most tests depend on packages that aren't available 
+```
+./configure --prefix=/usr          \
+            --sysconfdir=/etc      \
+            --disable-efiemu       \
+            --disable-werror
+make
+
+make install
+mv -v /etc/bash_completion.d/grub /usr/share/bash-completion/completions
 ```
 
-```
-
+![image](https://user-images.githubusercontent.com/61421800/205213240-95cf2c0d-74e7-4c5a-bf6a-bfa4886777f1.png)
 
 ### Gzip-1.12
+Extract the gzip package
 ```
-tar -xf
-cd 
+tar -xf gzip-1.12.tar.xz
+cd gzip-1.12.tar.xz
 ```
 Prepare the package for compilation, and compile it.
 ```
+./configure --prefix=/usr
+make
 
 ```
+![image](https://user-images.githubusercontent.com/61421800/205213603-6edad30d-eb98-4aa2-8e5c-871e346847d0.png)
 
+Test the results
+```
+time make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205213906-d5f23b42-142c-41ad-8834-3e3a076b4e59.png)
+
+Install the package
+```
+make install 
+```
+![image](https://user-images.githubusercontent.com/61421800/205213943-26b63628-9b06-48a4-a504-957e714190d9.png)
 
 ### IPRoute2-5.19.0
+Extract the package
 ```
-tar -xf
-cd 
+tar -xf iproute2-5.19.0.tar.xz
+cd iproute2-5.19.0
 ```
-Prepare the package for compilation, and compile it.
+During installation a directory for the arpd package may be installed, prevent this from running the following command
 ```
+sed -i /ARPD/d Makefile
+rm -fv man/man8/arpd.8
+```
+![image](https://user-images.githubusercontent.com/61421800/205214051-0d4f9c30-7711-431c-87c6-d11e73e61379.png)
 
+Compile the package and install the package, and install the documentation 
 ```
+make NETNS_RUN_DIR=/run/netns
+make SBINDIR=/usr/sbin install
 
+mkdir -pv             /usr/share/doc/iproute2-5.19.0
+cp -v COPYING README* /usr/share/doc/iproute2-5.19.0
+```
+![image](https://user-images.githubusercontent.com/61421800/205214265-291d919e-53c3-4722-9155-420538fe94fd.png)
 
 ### Kbd-2.5.1
+Extract the package
 ```
-tar -xf
-cd 
+tar -xf kbd-2.5.1.tar.xz
+cd kbd-2.5.1
 ```
+
+Apply the patch fixes
+```
+patch -Np1 -i ../kbd-2.5.1-backspace-1.patch
+```
+Remove redundant resizecons program
+```
+sed -i '/RESIZECONS_PROGS=/s/yes/no/' configure
+sed -i 's/resizecons.8 //' docs/man/man8/Makefile.in
+```
+![image](https://user-images.githubusercontent.com/61421800/205214536-ce731aba-fe25-4f2e-976f-1f7b0c9c58f7.png)
+
+
 Prepare the package for compilation, and compile it.
 ```
-
+./configure --prefix=/usr --disable-vlock
+make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205214719-88cc4879-f5f9-4874-85e1-a5a04fe75e44.png)
 
+test the results 
+```
+time make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205214767-b7e49e4d-f217-423a-881f-604a614a1d71.png)
+
+install the package and documentation
+```
+make install
+mkdir -pv           /usr/share/doc/kbd-2.5.1
+cp -R -v docs/doc/* /usr/share/doc/kbd-2.5.1
+```
+![image](https://user-images.githubusercontent.com/61421800/205214813-6b2ee8b2-a734-443a-8bc7-bf41d13e88c0.png)
 
 ### Libpipeline-1.5.6
+Extract the package
 ```
-tar -xf
-cd 
+tar -xf libpipeline-1.5.6.tar.gz
+cd libpipeline-1.5.6
 ```
 Prepare the package for compilation, and compile it.
 ```
-
+./configure --prefix=/usr
+make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205215090-7972381c-a37f-4e2f-aa62-fdecdca3e599.png)
 
+test the results
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205215135-0f57a61e-68e0-49d3-bcc7-ef4ce26ad25d.png)
+
+install the package
+```
+make install 
+```
+![image](https://user-images.githubusercontent.com/61421800/205215208-7ad95ef0-2974-4d52-9453-1bb69cadfb24.png)
 
 ### Make-4.3
+Extract the package
 ```
-tar -xf
-cd 
+tar -xf make-4.3.tar.gz
+cd make-4.3.tar.gz
 ```
 Prepare the package for compilation, and compile it.
 ```
-
+./configure --prefix=/usr
+make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205215482-50dccb9d-885c-48f4-8590-84d92ed222ca.png)
 
+test the results 
+```
+time make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205215648-b2e95a24-4de6-43c0-a6a0-598607e5f325.png)
+
+install the package
+```
+make install
+```
+![image](https://user-images.githubusercontent.com/61421800/205215673-9de95d3c-f3d9-4a38-a3e6-5e3a9ba0fbe9.png)
 
 ### Patch-2.7.6
-```
-tar -xf
-cd 
+Extract the package```
+tar -xf patch-2.7.6.tar.xz
+cd patch-2.7.6
 ```
 Prepare the package for compilation, and compile it.
 ```
-
+./configure --prefix=/usr
+make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205216006-814a6edd-9a16-437a-8bbb-968a5194b8eb.png)
 
+test the results 
+```
+time make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205216086-63fd395d-ddd8-4b81-b844-55bdcfeb3754.png)
+
+install the package
+```
+make install 
+```
+![image](https://user-images.githubusercontent.com/61421800/205216126-6de2bb20-94fb-4a6b-9238-7356e454326d.png)
 
 ### Tar-1.34
+Extract the package
 ```
-tar -xf
-cd 
+tar -xf tar-1.34.tar.xz
+cd tar-1.34
 ```
 Prepare the package for compilation, and compile it.
 ```
+FORCE_UNSAFE_CONFIGURE=1  \
+./configure --prefix=/usr
 
+make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205216718-3d216069-10c8-49fc-b3b1-ca2519fc0768.png)
 
+test the results
+```
+time make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205217378-581ed062-d2dc-440c-9a6b-7818b3984c14.png)
+
+install the package
+```
+make install
+make -C doc install-html docdir=/usr/share/doc/tar-1.34
+```
+![image](https://user-images.githubusercontent.com/61421800/205217656-a13e9c2e-67eb-46a2-af1e-4a8dd327491c.png)
 
 ### Texinfo-6.8
+Extract the package
 ```
-tar -xf
-cd 
+tar -xf texinfo-6.8.tar.xz
+cd texinfo-6.8
 ```
 Prepare the package for compilation, and compile it.
 ```
-
+./configure --prefix=/usr
+make
 ```
+![image](https://user-images.githubusercontent.com/61421800/205218405-c14f975f-6505-4aed-9e08-e9314ab80531.png)
 
+test the results
+```
+make check
+```
+![image](https://user-images.githubusercontent.com/61421800/205219138-4130e4c5-9dd2-4c63-9507-dca195f7fde8.png)
+![image](https://user-images.githubusercontent.com/61421800/205219158-003bf0b8-f5f9-4171-8782-af3c1f6cb2e6.png)
+![image](https://user-images.githubusercontent.com/61421800/205219184-633b50c4-9780-4f2a-a41b-a3b5445d650c.png)
+![image](https://user-images.githubusercontent.com/61421800/205219205-9772eddf-5202-4fe9-985b-309070d417f3.png)
+![image](https://user-images.githubusercontent.com/61421800/205219229-32e581fd-3601-499a-9766-ad764a6660d9.png)
+
+
+install the package and components belonging in the TeX installation
+```
+make install
+make TEXMF=/usr/share/texmf install-tex
+```
+![image](https://user-images.githubusercontent.com/61421800/205219513-5d43e835-5c52-402e-8186-8edb9202d279.png)
+
+To re-create the /usr/share/info/dir file run the following commands
+```
+pushd /usr/share/info
+  rm -v dir
+  for f in *
+    do install-info $f dir 2>/dev/null
+  done
+popd
+```
+![image](https://user-images.githubusercontent.com/61421800/205219607-25362265-8e54-4e62-85f2-bc6d90956f7e.png)
 
 ### Vim-9.0.0228
-```
+Extract the package```
 tar -xf
 cd 
 ```
+Change the default location of the vimrc configuration file
+```
+echo '#define SYS_VIMRC_FILE "/etc/vimrc"' >> src/feature.h
+```
 Prepare the package for compilation, and compile it.
 ```
+./configure --prefix=/usr
+make
+```
+Run the tests as the tester user
+```
+chown -Rv tester .
+time su tester -c "LANG=en_US.UTF-8 make -j1 test" &> vim-test.log
+```
+install the package
+```
+make install
+```
+Create a symlink so that when users enter vi, it will bind to vim. Update another symlink to allow documentation to be accessed via /usr/share/doc/vim-9.0.0228
+```
+ln -sv vim /usr/bin/vi
+for L in  /usr/share/man/{,*/}man1/vim.1; do
+    ln -sv vim.1 $(dirname $L)/vi.1
+done
 
+ln -sv ../vim/vim90/doc /usr/share/doc/vim-9.0.0228
 ```
 
+Configure vim with default configuration 
+```
+cat > /etc/vimrc << "EOF"
+" Begin /etc/vimrc
+
+" Ensure defaults are set before customizing settings, not after
+source $VIMRUNTIME/defaults.vim
+let skip_defaults_vim=1
+
+set nocompatible
+set backspace=2
+set mouse=
+syntax on
+if (&term == "xterm") || (&term == "putty")
+  set background=dark
+endif
+
+" End /etc/vimrc
+EOF
+```
 
 ### Eudev-3.2.11
-```
+Extract the package```
 tar -xf
 cd 
 ```
@@ -2127,7 +2476,7 @@ Prepare the package for compilation, and compile it.
 
 
 ### Man-DB-2.10.2
-```
+Extract the package```
 tar -xf
 cd 
 ```
@@ -2138,7 +2487,7 @@ Prepare the package for compilation, and compile it.
 
 
 ### Procps-ng-4.0.0
-```
+Extract the package```
 tar -xf
 cd 
 ```
@@ -2149,7 +2498,7 @@ Prepare the package for compilation, and compile it.
 
 
 ### Util-linux-2.38.1
-```
+Extract the package```
 tar -xf
 cd 
 ```
@@ -2160,7 +2509,7 @@ Prepare the package for compilation, and compile it.
 
 
 ### E2fsprogs-1.46.5
-```
+Extract the package```
 tar -xf
 cd 
 ```
@@ -2171,7 +2520,7 @@ Prepare the package for compilation, and compile it.
 
 
 ### Sysklogd-1.5.1
-```
+Extract the package```
 tar -xf
 cd 
 ```
@@ -2182,7 +2531,7 @@ Prepare the package for compilation, and compile it.
 
 
 ### Sysvinit-3.04
-```
+Extract the package```
 tar -xf
 cd 
 ```
