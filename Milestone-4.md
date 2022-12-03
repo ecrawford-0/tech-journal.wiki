@@ -2747,4 +2747,339 @@ install-info --dir-file=/usr/share/info/dir /usr/share/info/com_err.info
 ![image](https://user-images.githubusercontent.com/61421800/205385682-d4a0767d-607c-4ccd-b29a-10365ddc2c2a.png)
 
 
+##  Stripping
 
+Since this machine is not intended to be used by a programmer then some debugging files can be removed to save space. Run the following command 
+```
+save_usrlib="$(cd /usr/lib; ls ld-linux*[^g])
+             libc.so.6
+             libthread_db.so.1
+             libquadmath.so.0.0.0
+             libstdc++.so.6.0.30
+             libitm.so.1.0.0
+             libatomic.so.1.2.0"
+
+cd /usr/lib
+
+for LIB in $save_usrlib; do
+    objcopy --only-keep-debug $LIB $LIB.dbg
+    cp $LIB /tmp/$LIB
+    strip --strip-unneeded /tmp/$LIB
+    objcopy --add-gnu-debuglink=$LIB.dbg /tmp/$LIB
+    install -vm755 /tmp/$LIB /usr/lib
+    rm /tmp/$LIB
+done
+
+online_usrbin="bash find strip"
+online_usrlib="libbfd-2.39.so
+               libhistory.so.8.1
+               libncursesw.so.6.3
+               libm.so.6
+               libreadline.so.8.1
+               libz.so.1.2.12
+               $(cd /usr/lib; find libnss*.so* -type f)"
+
+for BIN in $online_usrbin; do
+    cp /usr/bin/$BIN /tmp/$BIN
+    strip --strip-unneeded /tmp/$BIN
+    install -vm755 /tmp/$BIN /usr/bin
+    rm /tmp/$BIN
+done
+
+for LIB in $online_usrlib; do
+    cp /usr/lib/$LIB /tmp/$LIB
+    strip --strip-unneeded /tmp/$LIB
+    install -vm755 /tmp/$LIB /usr/lib
+    rm /tmp/$LIB
+done
+
+for i in $(find /usr/lib -type f -name \*.so* ! -name \*dbg) \
+         $(find /usr/lib -type f -name \*.a)                 \
+         $(find /usr/{bin,sbin,libexec} -type f); do
+    case "$online_usrbin $online_usrlib $save_usrlib" in
+        *$(basename $i)* )
+            ;;
+        * ) strip --strip-unneeded $i
+            ;;
+    esac
+done
+
+unset BIN LIB save_usrlib online_usrbin online_usrlib
+```
+The strip errors can be ignored 
+![image](https://user-images.githubusercontent.com/61421800/205456515-1b12ba6f-1c2d-47b9-80d7-9aa26e7433ae.png)
+
+### Cleanup 
+
+Cleanup extra files from tests, remove the partially installed compiler from chapter 6 and 7, and remove the tester user 
+```
+rm -rf /tmp/*
+find /usr/lib /usr/libexec -name \*.la -delete
+find /usr -depth -name $(uname -m)-lfs-linux-gnu\* | xargs rm -rf
+userdel -r tester
+```
+
+![image](https://user-images.githubusercontent.com/61421800/205457374-6669f60a-7288-412f-b998-02d82509eeec.png)
+
+## Chapter 9
+
+### General Network Configuration
+
+To use the classic or customized network name run the following to mask the udev's link for the default policy
+```
+ln -s /dev/null /etc/systemd/network/99-default.link
+```
+
+Create a manual naming scheme for the interfaces. Make sure to change the MAC address to be the network device. Run an ifconfig command to see the address.
+```
+cat > /etc/systemd/network/10-ether0.link << "EOF"
+[Match]
+# Change the MAC address as appropriate for your network device
+MACAddress=00:0C:29:34:73:08
+
+[Link]
+Name=ether0
+EOF
+```
+![image](https://user-images.githubusercontent.com/61421800/205459205-6c4899ae-058f-4321-8f12-882f802849bc.png)
+
+Create a static ip configuration file next. For the name I set it to be the link name defined previously.  
+```
+cat > /etc/systemd/network/10-eth-static.network << "EOF"
+[Match]
+Name=ether0
+
+[Network]
+Address=192.168.0.2/24
+Gateway=192.168.0.1
+DNS=192.168.0.1
+Domains=<Your Domain Name>
+EOF
+```
+Create a basic DHCP configuration with the following command for IPv4
+```
+cat > /etc/systemd/network/10-eth-dhcp.network << "EOF"
+[Match]
+Name=<network-device-name>
+
+[Network]
+DHCP=ipv4
+
+[DHCP]
+UseDomains=true
+EOF
+```
+![image](https://user-images.githubusercontent.com/61421800/205459375-256b69d5-ce3c-47e0-8eda-98b8614fd40a.png)
+
+Configure the system hostname. The following will make it so it will be called LFS
+```
+echo "<lfs>" > /etc/hostname
+```
+![image](https://user-images.githubusercontent.com/61421800/205459430-8b637470-e02f-4f4e-a09c-ecbe9fc854d3.png)
+
+Create the /etc/hosts file. For this I left it fairly simple
+```
+cat > /etc/hosts << "EOF"
+# Begin /etc/hosts
+
+127.0.0.1 localhost
+192.168.0.2 lfs
+
+# End /etc/hosts
+EOF
+```
+![image](https://user-images.githubusercontent.com/61421800/205459603-8565aab8-eb10-48fc-b062-59e517f05940.png)
+
+Create the /etc/adjtime file 
+```
+cat > /etc/adjtime << "EOF"
+0.0 0 0.0
+0
+LOCAL
+EOF
+```
+![image](https://user-images.githubusercontent.com/61421800/205459937-bfb1a675-ab60-4a73-822b-70cdc077d2bd.png)
+
+Configure the Linux console with the following. This will set font to Lat2-Terminus16
+```
+cat > /etc/vconsole.conf << "EOF"
+FONT=Lat2-Terminus16
+EOF
+```
+
+Configure the system locale. First get a list of all locales supported by running the following command choose your local and then run
+```
+locale -a
+```
+Choose your local name and run the following, make sure to change the local name
+```
+LC_ALL=en_US.iso88591 locale charmap
+```
+Then add the local to the bash startup files
+```
+LC_ALL=en_US.iso88591 locale language
+LC_ALL=en_US.iso88591 locale charmap
+LC_ALL=en_US.iso88591 locale int_curr_symbol
+LC_ALL=en_US.iso88591 locale int_prefix
+```
+ 
+![image](https://user-images.githubusercontent.com/61421800/205460955-62aa17af-d286-4afa-9f2c-3e8d1f166a30.png)
+
+Then create the /etc/locale.conf file
+```
+cat > /etc/locale.conf << "EOF"
+LANG=en_US.ISO-8859-1
+EOF
+```
+![image](https://user-images.githubusercontent.com/61421800/205461110-ded2a9fc-309e-4284-b8a3-bc1ac2269069.png)
+
+Creating the /etc/inputrc file
+```
+cat > /etc/inputrc << "EOF"
+# Begin /etc/inputrc
+# Modified by Chris Lynn <roryo@roryo.dynup.net>
+
+# Allow the command prompt to wrap to the next line
+set horizontal-scroll-mode Off
+
+# Enable 8-bit input
+set meta-flag On
+set input-meta On
+
+# Turns off 8th bit stripping
+set convert-meta Off
+
+# Keep the 8th bit for display
+set output-meta On
+
+# none, visible or audible
+set bell-style none
+
+# All of the following map the escape sequence of the value
+# contained in the 1st argument to the readline specific functions
+"\eOd": backward-word
+"\eOc": forward-word
+
+# for linux console
+"\e[1~": beginning-of-line
+"\e[4~": end-of-line
+"\e[5~": beginning-of-history
+"\e[6~": end-of-history
+"\e[3~": delete-char
+"\e[2~": quoted-insert
+
+# for xterm
+"\eOH": beginning-of-line
+"\eOF": end-of-line
+
+# for Konsole
+"\e[H": beginning-of-line
+"\e[F": end-of-line
+
+# End /etc/inputrc
+EOF
+```
+![image](https://user-images.githubusercontent.com/61421800/205461153-a6e581c3-e601-46c5-8cd1-ae1343acac7e.png)
+
+Create the /etc/shells file with the following 
+```
+cat > /etc/shells << "EOF"
+# Begin /etc/shells
+
+/bin/sh
+/bin/bash
+
+# End /etc/shells
+EOF
+```
+![image](https://user-images.githubusercontent.com/61421800/205461181-7d5561d6-f2a4-4f18-806d-414e73d968c4.png)
+
+To disable screen clearing at boot time run the following 
+```
+mkdir -pv /etc/systemd/system/getty@tty1.service.d
+
+cat > /etc/systemd/system/getty@tty1.service.d/noclear.conf << EOF
+[Service]
+TTYVTDisallocate=no
+EOF
+```
+![image](https://user-images.githubusercontent.com/61421800/205461283-9cafbe6e-a262-4ea3-9699-3a9af9f72363.png)
+Run the following to disable /tmp created as a tmpfs 
+```
+ln -sfv /dev/null /etc/systemd/system/tmp.mount
+```
+![image](https://user-images.githubusercontent.com/61421800/205461324-e5bf61dc-d4f4-432a-82fa-3c470d1fb78e.png)
+
+Core dumps can be helpful for debugging crashed programs, make it so that core dumps can only use a maximum of 5G
+```
+mkdir -pv /etc/systemd/coredump.conf.d
+
+cat > /etc/systemd/coredump.conf.d/maxuse.conf << EOF
+[Coredump]
+MaxUse=5G
+EOF
+```
+![image](https://user-images.githubusercontent.com/61421800/205461475-d002d858-e56d-4027-80d7-530ffb99acff.png)
+
+## Chapter 10
+
+Create the /etc/ftab file. Make sure to change the `<xxx>`, `<yyy>`, and `<fff>` 
+```
+cat > /etc/fstab << "EOF"
+# Begin /etc/fstab
+
+# file system  mount-point  type     options             dump  fsck
+#                                                              order
+
+/dev/<xxx>     /            <fff>    defaults            1     1
+/dev/<yyy>     swap         swap     pri=1               0     0
+
+# End /etc/fstab
+EOF
+```
+The following is what my /etc/fstab file is 
+```
+cat > /etc/fstab << "EOF"
+# Begin /etc/fstab
+
+# file system  mount-point  type     options             dump  fsck
+#                                                              order
+
+/dev/sdba     /            ext4    defaults            1     1
+/dev/sdb5    swap         swap     pri=1               0     0
+
+# End /etc/fstab
+EOF
+```
+
+![image](https://user-images.githubusercontent.com/61421800/205461755-5a5b9bea-82a6-4e1e-afd6-d36c49b1c8f7.png)
+
+Install the kernel. This can take 1.5 - 130.0 SBU (typically about 12 SBU) 
+
+```
+cd /sources/
+tar -xf 
+cd 
+
+make mrproper
+```
+
+Then go into the menu
+```
+make menuconfig
+```
+
+![image](https://user-images.githubusercontent.com/61421800/205463164-655ac8ee-5b6d-4354-8ee0-90150fa49230.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205463329-1a1d6d54-93ae-4321-b234-2de51c651bf7.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205463316-e1fb2b07-95ad-4aa6-a3f5-d565b36e20a2.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205463391-6a8d0d19-e6dd-4370-b75f-f56a97bc05db.png)
+![image](https://user-images.githubusercontent.com/61421800/205463402-d04fae65-aa4f-4d2b-9ebf-5157e5370652.png)
+![image](https://user-images.githubusercontent.com/61421800/205463414-57a10272-f01f-4246-aa06-93d041aad987.png)
+![image](https://user-images.githubusercontent.com/61421800/205463430-f6f272c4-1a65-4e15-a88d-48cf6f6df3cd.png)
+![image](https://user-images.githubusercontent.com/61421800/205463493-b138ad29-0423-456f-b887-90b556d0a5ff.png)
+![image](https://user-images.githubusercontent.com/61421800/205463521-b97b0c41-7ee7-4377-8db6-109f19cc0a49.png)
+![image](https://user-images.githubusercontent.com/61421800/205463534-61c5ad1a-5187-4e9b-b7a4-05285c7248ee.png)
+![image](https://user-images.githubusercontent.com/61421800/205463546-e6fc3dff-9bcf-418a-9989-2e1e0b036d33.png)
