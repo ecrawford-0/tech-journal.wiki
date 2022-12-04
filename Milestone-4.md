@@ -3073,7 +3073,13 @@ make menuconfig
 
 ![image](https://user-images.githubusercontent.com/61421800/205463329-1a1d6d54-93ae-4321-b234-2de51c651bf7.png)
 
+![image](https://user-images.githubusercontent.com/61421800/205464217-97e5d6d9-da66-4aa7-b926-e1d05d645386.png)
+
+
 ![image](https://user-images.githubusercontent.com/61421800/205463316-e1fb2b07-95ad-4aa6-a3f5-d565b36e20a2.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205464281-2dd6c7f5-1263-4f2c-90f4-127d01b53a65.png)
+
 
 ![image](https://user-images.githubusercontent.com/61421800/205463391-6a8d0d19-e6dd-4370-b75f-f56a97bc05db.png)
 ![image](https://user-images.githubusercontent.com/61421800/205463402-d04fae65-aa4f-4d2b-9ebf-5157e5370652.png)
@@ -3083,3 +3089,167 @@ make menuconfig
 ![image](https://user-images.githubusercontent.com/61421800/205463521-b97b0c41-7ee7-4377-8db6-109f19cc0a49.png)
 ![image](https://user-images.githubusercontent.com/61421800/205463534-61c5ad1a-5187-4e9b-b7a4-05285c7248ee.png)
 ![image](https://user-images.githubusercontent.com/61421800/205463546-e6fc3dff-9bcf-418a-9989-2e1e0b036d33.png)
+![image](https://user-images.githubusercontent.com/61421800/205463559-e937cd97-6b38-488f-bd9e-de18c0fc19bb.png)
+![image](https://user-images.githubusercontent.com/61421800/205463625-c6c39fb4-a4c4-45a7-aeef-dc80b4335000.png)
+![image](https://user-images.githubusercontent.com/61421800/205463647-0df094b4-f194-4adc-b707-128636c7b4cd.png)
+![image](https://user-images.githubusercontent.com/61421800/205463659-4a260c98-48ef-4a29-bbfe-f4350ba7e750.png)
+![image](https://user-images.githubusercontent.com/61421800/205463675-43370eb6-fb00-4419-9b20-9e0d527ba1c6.png)
+![image](https://user-images.githubusercontent.com/61421800/205463683-0f2d3e21-852e-4351-8b0c-1776fe9ea56a.png)
+![image](https://user-images.githubusercontent.com/61421800/205463699-72b20d59-272f-49dc-921a-65db41815f84.png)
+![image](https://user-images.githubusercontent.com/61421800/205463763-2213a9dc-43eb-4259-b15e-c5b133c42c9e.png)
+![image](https://user-images.githubusercontent.com/61421800/205463775-ec8753a4-46ef-40a4-be45-6acd12faeaae.png)
+![image](https://user-images.githubusercontent.com/61421800/205463789-c9c6384e-66fd-49db-a38f-84f93328e428.png)
+![image](https://user-images.githubusercontent.com/61421800/205463800-07b777ab-85f2-410e-a05d-f9f4f49a0a06.png)
+![image](https://user-images.githubusercontent.com/61421800/205463822-4183a39a-5e93-4dc4-b928-2befd95a3176.png)
+![image](https://user-images.githubusercontent.com/61421800/205463825-47b85f29-56e2-4409-a920-0d526b043968.png)
+![image](https://user-images.githubusercontent.com/61421800/205463842-f8a8a8a3-e50d-4688-b447-dd9f7a0e8949.png)
+![image](https://user-images.githubusercontent.com/61421800/205463852-ac0051cb-a91a-4eab-b2c8-53aa2ecd078f.png)
+![image](https://user-images.githubusercontent.com/61421800/205463859-b88d904d-7b34-4d32-b0c0-e3dd064c3e09.png)
+
+Make sure to enable some additional features for 64-bit systems 
+
+![image](https://user-images.githubusercontent.com/61421800/205463893-d1ae71ec-ba6e-4c78-ba76-d251f9b34179.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205463887-b1475fea-1b14-4f17-b462-f6153ba99747.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205463901-064ebc43-496c-45ec-8b3d-cb86f03dc129.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205463947-44bf2ea0-9b9e-405e-b82a-6f54c777f182.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205463959-89054a94-5aca-44e8-add8-4fcb1a89f4f6.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205463969-d3e46b63-7b00-4d22-a4ff-283520fb4c3f.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205463996-ce6c69ec-ab17-4053-b2f9-174739bf3fc1.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205464038-a208fd08-67b5-4703-acd9-e2b7cfb829e2.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205464046-f95442a2-b055-4e6d-87e1-ae3eb8ea1f4c.png)
+
+click save then enter a backup filename to be saved
+
+![image](https://user-images.githubusercontent.com/61421800/205464090-4a27059d-35d8-49f6-a045-ecc07b8e0f79.png)
+
+Then press escape until you see this screen and select yes
+![image](https://user-images.githubusercontent.com/61421800/205464683-55cc6624-f388-4b97-a30d-686bf0c7c465.png)
+
+Compile the kernel image and modules
+```
+time make 
+```
+
+![image](https://user-images.githubusercontent.com/61421800/205467212-ee96189e-1d2b-4d8b-9945-2140a7a219a5.png)
+
+Then install the modules
+```
+make modules_install
+```
+![image](https://user-images.githubusercontent.com/61421800/205467237-4f7b0882-49db-43b7-9228-7bb77f9ff9c1.png)
+
+Some additional steps are needed to complete installation. 
+```
+cp -iv arch/x86/boot/bzImage /boot/vmlinuz-5.19.2-lfs-11.2-systemd
+cp -iv System.map /boot/System.map-5.19.2
+cp -iv .config /boot/config-5.19.2
+```
+
+Install the documentation for the linux kernel 
+```
+install -d /usr/share/doc/linux-5.19.2
+cp -r Documentation/* /usr/share/doc/linux-5.19.2
+```
+![image](https://user-images.githubusercontent.com/61421800/205467406-d4617354-2e4a-420c-8fa1-c3ffe8da2600.png)
+
+### Configuring linux module load order
+Create a new /etc/modprobe.d/usb.conf  file 
+```
+install -v -m755 -d /etc/modprobe.d
+cat > /etc/modprobe.d/usb.conf << "EOF"
+# Begin /etc/modprobe.d/usb.conf
+
+install ohci_hcd /sbin/modprobe ehci_hcd ; /sbin/modprobe -i ohci_hcd ; true
+install uhci_hcd /sbin/modprobe ehci_hcd ; /sbin/modprobe -i uhci_hcd ; true
+
+# End /etc/modprobe.d/usb.conf
+EOF
+```
+![image](https://user-images.githubusercontent.com/61421800/205467432-406057c6-1151-444f-b7fd-6bb1a27659ec.png)
+
+Either take a snapshot or run the following command to create an emergency boot disk 
+```
+cd /tmp
+grub-mkrescue --output=grub-img.iso
+xorriso -as cdrecord -v dev=/dev/cdrw blank=as_needed grub-img.iso
+```
+
+Install grub with the following
+```
+grub-install /dev/sda
+```
+![image](https://user-images.githubusercontent.com/61421800/205467594-ab0baac2-9bcd-4c88-8db6-be10a3d3381f.png)
+
+Generate the GRUB configuration file
+```
+cat > /boot/grub/grub.cfg << "EOF"
+# Begin /boot/grub/grub.cfg
+set default=0
+set timeout=5
+
+insmod ext2
+set root=(hd1,0)
+
+menuentry "GNU/Linux, Linux 5.19.2-lfs-11.2-systemd" {
+        linux   /vmlinuz-5.19.2-lfs-11.2-systemd root=/dev/sdb2 ro
+}
+EOF
+```
+![image](https://user-images.githubusercontent.com/61421800/205467777-66d69b6a-6019-48f8-a8be-f5d5000c6598.png)
+
+## Chapter 11
+
+At this point the entire LFS system should be made. Create a file to tell what LFS version was created
+```
+echo 11.2-systemd > /etc/lfs-release
+
+cat > /etc/lsb-release << "EOF"
+DISTRIB_ID="Linux From Scratch"
+DISTRIB_RELEASE="11.2-systemd"
+DISTRIB_CODENAME="Emily Crawford"
+DISTRIB_DESCRIPTION="Linux From Scratch"
+EOF
+
+cat > /etc/os-release << "EOF"
+NAME="Linux From Scratch"
+VERSION="11.2-systemd"
+ID=lfs
+PRETTY_NAME="Linux From Scratch 11.2-systemd"
+VERSION_CODENAME="Emily Crawford"
+EOF
+```
+
+![image](https://user-images.githubusercontent.com/61421800/205467852-ad9780f3-cbfc-433d-a578-14a2f62d64ab.png)
+
+### Reboot the system! 
+
+First logout of the chroot environment, unmount the virtual systems and partitions, and finally the entire LFS system 
+```
+logout 
+
+umount -v $LFS/dev/pts
+umount -v $LFS/dev
+umount -v $LFS/run
+umount -v $LFS/proc
+umount -v $LFS/sys
+umount -v $LFS/home
+
+cd ../.. 
+umount -v $LFS
+```
+![image](https://user-images.githubusercontent.com/61421800/205468138-1a65449a-b474-47c1-bebf-c00933d99af4.png)
+
+Finally shutdown the system 
+```
+shutdown -r now
+```
+
+After the system has rebooted it should go to a GRUB screen 
