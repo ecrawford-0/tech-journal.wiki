@@ -3146,6 +3146,8 @@ make modules_install
 ```
 ![image](https://user-images.githubusercontent.com/61421800/205467237-4f7b0882-49db-43b7-9228-7bb77f9ff9c1.png)
 
+⏸️ snapshot taken here
+
 Some additional steps are needed to complete installation. 
 ```
 cp -iv arch/x86/boot/bzImage /boot/vmlinuz-5.19.2-lfs-11.2-systemd
@@ -3253,3 +3255,7 @@ shutdown -r now
 ```
 
 After the system has rebooted it should go to a GRUB screen 
+
+It shouldn't say this :((
+
+![image](https://user-images.githubusercontent.com/61421800/205469712-01c104aa-4bfa-43d4-8bae-8b3f6a3f0052.png)
