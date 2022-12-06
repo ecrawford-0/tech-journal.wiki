@@ -3190,6 +3190,8 @@ grub-install /dev/sda
 ```
 ![image](https://user-images.githubusercontent.com/61421800/205467594-ab0baac2-9bcd-4c88-8db6-be10a3d3381f.png)
 
+⏸️ snapshot taken here
+
 Generate the GRUB configuration file
 ```
 cat > /boot/grub/grub.cfg << "EOF"
@@ -3198,10 +3200,10 @@ set default=0
 set timeout=5
 
 insmod ext2
-set root=(hd1,0)
+set root=(hd1,3)
 
 menuentry "GNU/Linux, Linux 5.19.2-lfs-11.2-systemd" {
-        linux   /vmlinuz-5.19.2-lfs-11.2-systemd root=/dev/sdb2 ro
+        linux   /boot/vmlinuz-5.19.2-lfs-11.2-systemd root=/dev/sdb2  ro
 }
 EOF
 ```
@@ -3259,3 +3261,15 @@ After the system has rebooted it should go to a GRUB screen
 It shouldn't say this :((
 
 ![image](https://user-images.githubusercontent.com/61421800/205469712-01c104aa-4bfa-43d4-8bae-8b3f6a3f0052.png)
+
+(this means the specified hard disk was wrong)
+Or this 
+
+![image](https://user-images.githubusercontent.com/61421800/205764309-8e3e2d35-e88a-47a6-9aae-6ac8ea15f146.png)
+
+(this means it couldn't find the specified kernel file)
+Or this 
+
+![image](https://user-images.githubusercontent.com/61421800/205797377-7afb0e9e-1096-4f5a-8c55-54f316100cae.png)
+
+(This means it couldn't find a working init file)
