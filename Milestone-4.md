@@ -2317,7 +2317,8 @@ make install
 ![image](https://user-images.githubusercontent.com/61421800/205215673-9de95d3c-f3d9-4a38-a3e6-5e3a9ba0fbe9.png)
 
 ### Patch-2.7.6
-Extract the package```
+Extract the package
+```
 tar -xf patch-2.7.6.tar.xz
 cd patch-2.7.6
 ```
