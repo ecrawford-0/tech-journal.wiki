@@ -1,6 +1,6 @@
 ## Introduction
 
-The following will document finishing building linux from scratch.
+The following will document finishing building linux from scratch covering chapter 8-11. 
 
 ## Chapter 8 
 
@@ -864,7 +864,6 @@ cd mpc-1.2.1
 make 
 make html
 ```
-![image](https://user-images.githubusercontent.com/61421800/204563844-51475a81-a393-47f6-bfb9-0c1055205b02.png)
 
 test the results 
 
@@ -1267,8 +1266,8 @@ install -m644 doc/sed.html /usr/share/doc/sed-4.8
 ### Psmisc-23.5
 Extract the psmisc package
 ```
-tar -xf
-cd 
+tar -xf psmisc-23.5.tar.xz
+cd psmisc-23.5
 ```
 
 ![image](https://user-images.githubusercontent.com/61421800/204946455-44f03d2f-1748-4432-a026-85cd4295d6e0.png)
@@ -2110,7 +2109,8 @@ cp    -v doc/{awkforai.txt,*.{eps,pdf,jpg}} /usr/share/doc/gawk-5.1.1
 ![image](https://user-images.githubusercontent.com/61421800/205209838-cfbd0806-9003-402f-a53e-3110712288c8.png)
 
 ### Findutils-4.9.0
-Extract the package```
+Extract the package
+```
 tar -xf findutils-4.9.0.tar.xz
 cd findutils-4.9.0
 ```
