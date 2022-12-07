@@ -2749,66 +2749,7 @@ install-info --dir-file=/usr/share/info/dir /usr/share/info/com_err.info
 
 ##  Stripping
 
-Since this machine is not intended to be used by a programmer then some debugging files can be removed to save space. Run the following command 
-```
-save_usrlib="$(cd /usr/lib; ls ld-linux*[^g])
-             libc.so.6
-             libthread_db.so.1
-             libquadmath.so.0.0.0
-             libstdc++.so.6.0.30
-             libitm.so.1.0.0
-             libatomic.so.1.2.0"
-
-cd /usr/lib
-
-for LIB in $save_usrlib; do
-    objcopy --only-keep-debug $LIB $LIB.dbg
-    cp $LIB /tmp/$LIB
-    strip --strip-unneeded /tmp/$LIB
-    objcopy --add-gnu-debuglink=$LIB.dbg /tmp/$LIB
-    install -vm755 /tmp/$LIB /usr/lib
-    rm /tmp/$LIB
-done
-
-online_usrbin="bash find strip"
-online_usrlib="libbfd-2.39.so
-               libhistory.so.8.1
-               libncursesw.so.6.3
-               libm.so.6
-               libreadline.so.8.1
-               libz.so.1.2.12
-               $(cd /usr/lib; find libnss*.so* -type f)"
-
-for BIN in $online_usrbin; do
-    cp /usr/bin/$BIN /tmp/$BIN
-    strip --strip-unneeded /tmp/$BIN
-    install -vm755 /tmp/$BIN /usr/bin
-    rm /tmp/$BIN
-done
-
-for LIB in $online_usrlib; do
-    cp /usr/lib/$LIB /tmp/$LIB
-    strip --strip-unneeded /tmp/$LIB
-    install -vm755 /tmp/$LIB /usr/lib
-    rm /tmp/$LIB
-done
-
-for i in $(find /usr/lib -type f -name \*.so* ! -name \*dbg) \
-         $(find /usr/lib -type f -name \*.a)                 \
-         $(find /usr/{bin,sbin,libexec} -type f); do
-    case "$online_usrbin $online_usrlib $save_usrlib" in
-        *$(basename $i)* )
-            ;;
-        * ) strip --strip-unneeded $i
-            ;;
-    esac
-done
-
-unset BIN LIB save_usrlib online_usrbin online_usrlib
-```
-The strip errors can be ignored 
-![image](https://user-images.githubusercontent.com/61421800/205456515-1b12ba6f-1c2d-47b9-80d7-9aa26e7433ae.png)
-
+📜 I was having issues later when I would remove some of these files, so I did not remove them.
 ### Cleanup 
 
 Cleanup extra files from tests, remove the partially installed compiler from chapter 6 and 7, and remove the tester user 
@@ -2843,18 +2784,6 @@ EOF
 ```
 ![image](https://user-images.githubusercontent.com/61421800/205459205-6c4899ae-058f-4321-8f12-882f802849bc.png)
 
-Create a static ip configuration file next. For the name I set it to be the link name defined previously.  
-```
-cat > /etc/systemd/network/10-eth-static.network << "EOF"
-[Match]
-Name=ether0
-
-[Network]
-Address=192.168.0.2/24
-Gateway=192.168.0.1
-DNS=192.168.0.1
-Domains=<Your Domain Name>
-EOF
 ```
 Create a basic DHCP configuration with the following command for IPv4
 ```
@@ -3045,7 +2974,8 @@ cat > /etc/fstab << "EOF"
 # file system  mount-point  type     options             dump  fsck
 #                                                              order
 
-/dev/sdba     /            ext4    defaults            1     1
+/dev/sdb3     /            ext4    defaults            1     1
+/dev/sdb4     /home            ext4    defaults            1     1
 /dev/sdb5    swap         swap     pri=1               0     0
 
 # End /etc/fstab
@@ -3058,11 +2988,12 @@ Install the kernel. This can take 1.5 - 130.0 SBU (typically about 12 SBU)
 
 ```
 cd /sources/
-tar -xf 
-cd 
+tar -xf  linux-5.19.2.tar.xz 
+cd  linux-5.19.2.tar.xz 
 
-make mrproper
+time make mrproper
 ```
+⏸️ snapshot taken here
 
 Then go into the menu
 ```
@@ -3126,6 +3057,12 @@ Make sure to enable some additional features for 64-bit systems
 
 ![image](https://user-images.githubusercontent.com/61421800/205464046-f95442a2-b055-4e6d-87e1-ae3eb8ea1f4c.png)
 
+
+A couple other things I tried since I'm running this on vmware.
+![image](https://user-images.githubusercontent.com/61421800/205963356-9dff5ed0-a930-4af1-bb58-7f8e0a06dc96.png)
+
+![image](https://user-images.githubusercontent.com/61421800/205965879-231317a5-a6a4-4eeb-b7c6-0176949095b0.png)
+
 click save then enter a backup filename to be saved
 
 ![image](https://user-images.githubusercontent.com/61421800/205464090-4a27059d-35d8-49f6-a045-ecc07b8e0f79.png)
@@ -3146,8 +3083,11 @@ make modules_install
 ```
 ![image](https://user-images.githubusercontent.com/61421800/205467237-4f7b0882-49db-43b7-9228-7bb77f9ff9c1.png)
 
-⏸️ snapshot taken here
 
+mount the /boot partition in the chroot environment 
+```
+mount /dev/sdb2 /boot
+```
 Some additional steps are needed to complete installation. 
 ```
 cp -iv arch/x86/boot/bzImage /boot/vmlinuz-5.19.2-lfs-11.2-systemd
@@ -3190,8 +3130,6 @@ grub-install /dev/sda
 ```
 ![image](https://user-images.githubusercontent.com/61421800/205467594-ab0baac2-9bcd-4c88-8db6-be10a3d3381f.png)
 
-⏸️ snapshot taken here
-
 Generate the GRUB configuration file
 ```
 cat > /boot/grub/grub.cfg << "EOF"
@@ -3200,10 +3138,10 @@ set default=0
 set timeout=5
 
 insmod ext2
-set root=(hd1,3)
+set root=(hd1,2)
 
 menuentry "GNU/Linux, Linux 5.19.2-lfs-11.2-systemd" {
-        linux   /boot/vmlinuz-5.19.2-lfs-11.2-systemd root=/dev/sdb2  ro
+        linux  /vmlinuz-5.19.2-lfs-11.2-systemd root=/dev/sdb3 ro
 }
 EOF
 ```
@@ -3256,20 +3194,60 @@ Finally shutdown the system
 shutdown -r now
 ```
 
+## Post reboot 
+
 After the system has rebooted it should go to a GRUB screen 
 
-It shouldn't say this :((
+Then if there are no errors it should go to the boot screen and have a prompt to login.  
+
+![image](https://user-images.githubusercontent.com/61421800/206084756-25967869-7dc4-4b94-8d81-7c3950daf7fd.png)
+
+The hostname should be lfs and the user should be root 
+
+![image](https://user-images.githubusercontent.com/61421800/206094090-7d1a1499-06a9-4269-92a0-5991bd065239.png)
+
+Configure the networking, first run an `ip a` command to get the device name and edit the file in `/etc/systemd/network/10-eth-dhcp.network`
+
+![image](https://user-images.githubusercontent.com/61421800/206085611-4456d9b6-3e84-4765-b5a7-8dea228b313c.png)
+
+
+Then restart the network
+```
+systemctl restart systemd-networkd
+```
+In my case there was a failure with networkd
+
+![egg](https://user-images.githubusercontent.com/61421800/206092989-589a5b91-ed00-4351-8eb0-2627ede1ac12.jpg)
+
+To fix it I added the `system-network` user which was referenced in the `/usr/lib/systemd/system/system-networkd.service`
+
+![image](https://user-images.githubusercontent.com/61421800/206093252-dde27980-16f2-4bc0-8034-2a057baf05be.png)
+
+![image](https://user-images.githubusercontent.com/61421800/206093381-3504e83c-dc8b-4e8d-999d-1352c5134f1f.png)
+
+Then checking the ip address again will show it changed 
+
+![image](https://user-images.githubusercontent.com/61421800/206093800-d3e4a8c1-02c6-458b-82ef-add69ee071f8.png)
+
+The machine has internet access as well
+
+![image](https://user-images.githubusercontent.com/61421800/206093866-46f60ded-1aee-4c16-a70b-0d10daba006c.png)
+
+
+## Errors encountered and what they mean 
 
 ![image](https://user-images.githubusercontent.com/61421800/205469712-01c104aa-4bfa-43d4-8bae-8b3f6a3f0052.png)
 
-(this means the specified hard disk was wrong)
-Or this 
+This means the specified hard disk was wrong, go back to the grub file and select it to the correct one. 
+
 
 ![image](https://user-images.githubusercontent.com/61421800/205764309-8e3e2d35-e88a-47a6-9aae-6ac8ea15f146.png)
 
-(this means it couldn't find the specified kernel file)
-Or this 
+This means it couldn't find the specified kernel file, again this could mean the grub file is wrong and needs to be corrected. 
+
 
 ![image](https://user-images.githubusercontent.com/61421800/205797377-7afb0e9e-1096-4f5a-8c55-54f316100cae.png)
 
-(This means it couldn't find a working init file)
+This means it couldn't find a working init file/kernel config is wrong. The kernel config could be wrong, vmware might not be mounting the disks correctly. 
+
+To conclude it seemed there were errors with the fstab, the config file and the grub file. After everything was fixed, I was able to boot 🎊. 
