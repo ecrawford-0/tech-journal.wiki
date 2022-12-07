@@ -2785,7 +2785,7 @@ EOF
 ```
 ![image](https://user-images.githubusercontent.com/61421800/205459205-6c4899ae-058f-4321-8f12-882f802849bc.png)
 
-```
+
 Create a basic DHCP configuration with the following command for IPv4
 ```
 cat > /etc/systemd/network/10-eth-dhcp.network << "EOF"
