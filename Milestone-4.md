@@ -3163,6 +3163,24 @@ The machine has internet access as well
 
 ![image](https://user-images.githubusercontent.com/61421800/206093866-46f60ded-1aee-4c16-a70b-0d10daba006c.png)
 
+To be able to ping by hostname 
+Go into the file located at `/usr/lib/systemd/systemd-resolved.service`, and take note of the user specified. In this case it is `systemd-resolve`
+
+![image](https://user-images.githubusercontent.com/61421800/206277297-9dd7ff95-1ae6-43e4-9ca5-0e16e819b337.png)
+
+Add the user
+```
+useradd systemd-resolve
+```
+![image](https://user-images.githubusercontent.com/61421800/206277920-c7935e20-28ae-4b0f-8e1a-82031fdf6c14.png)
+
+Then restart the service 
+```
+systemctl restart systemd-resolved.service
+```
+Then ping google
+
+![image](https://user-images.githubusercontent.com/61421800/206278816-3aa2b97d-68db-468a-83d8-8c6201a7a458.png)
 
 ## Biggest errors encountered and what they mean 
 
