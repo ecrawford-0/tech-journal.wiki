@@ -2994,89 +2994,18 @@ cd  linux-5.19.2.tar.xz
 
 time make mrproper
 ```
-⏸️ snapshot taken here
 
-Then go into the menu
-```
-make menuconfig
-```
+At this point when I tried to select all the correct options as stated in the LFS documentation, it wouldn't result in a successful boot. Instead I copied over the working config from [devin](https://raw.githubusercontent.com/gmcyber/lfs-share/main/config-5.19.2) and used that one. 
 
-![image](https://user-images.githubusercontent.com/61421800/205463164-655ac8ee-5b6d-4354-8ee0-90150fa49230.png)
-
-![image](https://user-images.githubusercontent.com/61421800/205463329-1a1d6d54-93ae-4321-b234-2de51c651bf7.png)
-
-![image](https://user-images.githubusercontent.com/61421800/205464217-97e5d6d9-da66-4aa7-b926-e1d05d645386.png)
+![image](https://user-images.githubusercontent.com/61421800/206225206-9ef7a668-8652-44db-96f7-ae5b17d6d9e4.png)
 
 
-![image](https://user-images.githubusercontent.com/61421800/205463316-e1fb2b07-95ad-4aa6-a3f5-d565b36e20a2.png)
-
-![image](https://user-images.githubusercontent.com/61421800/205464281-2dd6c7f5-1263-4f2c-90f4-127d01b53a65.png)
-
-
-![image](https://user-images.githubusercontent.com/61421800/205463391-6a8d0d19-e6dd-4370-b75f-f56a97bc05db.png)
-![image](https://user-images.githubusercontent.com/61421800/205463402-d04fae65-aa4f-4d2b-9ebf-5157e5370652.png)
-![image](https://user-images.githubusercontent.com/61421800/205463414-57a10272-f01f-4246-aa06-93d041aad987.png)
-![image](https://user-images.githubusercontent.com/61421800/205463430-f6f272c4-1a65-4e15-a88d-48cf6f6df3cd.png)
-![image](https://user-images.githubusercontent.com/61421800/205463493-b138ad29-0423-456f-b887-90b556d0a5ff.png)
-![image](https://user-images.githubusercontent.com/61421800/205463521-b97b0c41-7ee7-4377-8db6-109f19cc0a49.png)
-![image](https://user-images.githubusercontent.com/61421800/205463534-61c5ad1a-5187-4e9b-b7a4-05285c7248ee.png)
-![image](https://user-images.githubusercontent.com/61421800/205463546-e6fc3dff-9bcf-418a-9989-2e1e0b036d33.png)
-![image](https://user-images.githubusercontent.com/61421800/205463559-e937cd97-6b38-488f-bd9e-de18c0fc19bb.png)
-![image](https://user-images.githubusercontent.com/61421800/205463625-c6c39fb4-a4c4-45a7-aeef-dc80b4335000.png)
-![image](https://user-images.githubusercontent.com/61421800/205463647-0df094b4-f194-4adc-b707-128636c7b4cd.png)
-![image](https://user-images.githubusercontent.com/61421800/205463659-4a260c98-48ef-4a29-bbfe-f4350ba7e750.png)
-![image](https://user-images.githubusercontent.com/61421800/205463675-43370eb6-fb00-4419-9b20-9e0d527ba1c6.png)
-![image](https://user-images.githubusercontent.com/61421800/205463683-0f2d3e21-852e-4351-8b0c-1776fe9ea56a.png)
-![image](https://user-images.githubusercontent.com/61421800/205463699-72b20d59-272f-49dc-921a-65db41815f84.png)
-![image](https://user-images.githubusercontent.com/61421800/205463763-2213a9dc-43eb-4259-b15e-c5b133c42c9e.png)
-![image](https://user-images.githubusercontent.com/61421800/205463775-ec8753a4-46ef-40a4-be45-6acd12faeaae.png)
-![image](https://user-images.githubusercontent.com/61421800/205463789-c9c6384e-66fd-49db-a38f-84f93328e428.png)
-![image](https://user-images.githubusercontent.com/61421800/205463800-07b777ab-85f2-410e-a05d-f9f4f49a0a06.png)
-![image](https://user-images.githubusercontent.com/61421800/205463822-4183a39a-5e93-4dc4-b928-2befd95a3176.png)
-![image](https://user-images.githubusercontent.com/61421800/205463825-47b85f29-56e2-4409-a920-0d526b043968.png)
-![image](https://user-images.githubusercontent.com/61421800/205463842-f8a8a8a3-e50d-4688-b447-dd9f7a0e8949.png)
-![image](https://user-images.githubusercontent.com/61421800/205463852-ac0051cb-a91a-4eab-b2c8-53aa2ecd078f.png)
-![image](https://user-images.githubusercontent.com/61421800/205463859-b88d904d-7b34-4d32-b0c0-e3dd064c3e09.png)
-
-Make sure to enable some additional features for 64-bit systems 
-
-![image](https://user-images.githubusercontent.com/61421800/205463893-d1ae71ec-ba6e-4c78-ba76-d251f9b34179.png)
-
-![image](https://user-images.githubusercontent.com/61421800/205463887-b1475fea-1b14-4f17-b462-f6153ba99747.png)
-
-![image](https://user-images.githubusercontent.com/61421800/205463901-064ebc43-496c-45ec-8b3d-cb86f03dc129.png)
-
-![image](https://user-images.githubusercontent.com/61421800/205463947-44bf2ea0-9b9e-405e-b82a-6f54c777f182.png)
-
-![image](https://user-images.githubusercontent.com/61421800/205463959-89054a94-5aca-44e8-add8-4fcb1a89f4f6.png)
-
-![image](https://user-images.githubusercontent.com/61421800/205463969-d3e46b63-7b00-4d22-a4ff-283520fb4c3f.png)
-
-![image](https://user-images.githubusercontent.com/61421800/205463996-ce6c69ec-ab17-4053-b2f9-174739bf3fc1.png)
-
-![image](https://user-images.githubusercontent.com/61421800/205464038-a208fd08-67b5-4703-acd9-e2b7cfb829e2.png)
-
-![image](https://user-images.githubusercontent.com/61421800/205464046-f95442a2-b055-4e6d-87e1-ae3eb8ea1f4c.png)
-
-
-A couple other things I tried since I'm running this on vmware.
-![image](https://user-images.githubusercontent.com/61421800/205963356-9dff5ed0-a930-4af1-bb58-7f8e0a06dc96.png)
-
-![image](https://user-images.githubusercontent.com/61421800/205965879-231317a5-a6a4-4eeb-b7c6-0176949095b0.png)
-
-click save then enter a backup filename to be saved
-
-![image](https://user-images.githubusercontent.com/61421800/205464090-4a27059d-35d8-49f6-a045-ecc07b8e0f79.png)
-
-Then press escape until you see this screen and select yes
-![image](https://user-images.githubusercontent.com/61421800/205464683-55cc6624-f388-4b97-a30d-686bf0c7c465.png)
-
-Compile the kernel image and modules
+Compile the kernel image and modules. This can take 1.5 - 130.0 SBU (typically about 12 SBU) 
 ```
 time make 
 ```
 
-![image](https://user-images.githubusercontent.com/61421800/205467212-ee96189e-1d2b-4d8b-9945-2140a7a219a5.png)
+![image](https://user-images.githubusercontent.com/61421800/206225120-ca1ca6f0-6fd9-4d01-b22b-f18c94ce6b0c.png)
 
 Then install the modules
 ```
@@ -3235,7 +3164,7 @@ The machine has internet access as well
 ![image](https://user-images.githubusercontent.com/61421800/206093866-46f60ded-1aee-4c16-a70b-0d10daba006c.png)
 
 
-## Errors encountered and what they mean 
+## Biggest errors encountered and what they mean 
 
 ![image](https://user-images.githubusercontent.com/61421800/205469712-01c104aa-4bfa-43d4-8bae-8b3f6a3f0052.png)
 
